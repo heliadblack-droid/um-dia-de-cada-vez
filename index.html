@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Um Dia de Cada Vez — Devocional</title>
+<meta name="description" content="Devocional diário autoral feito com carinho.">
+<meta name="theme-color" content="#fdf3e3">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Um Dia de Cada Vez">
+<style>
+:root{
+  --creme:#fdf6e9; --creme2:#fbeed3; --dourado:#e9a13b; --dourado2:#f5c542;
+  --terracota:#c96f4a; --vinho:#7a2e35; --salvia:#7a8f6a; --salvia2:#5a744f;
+  --texto:#4a3428; --suave:#8a6f5c; --cartao:#fffdf7;
+  --sombra:0 18px 45px rgba(122,46,53,.14),0 4px 14px rgba(201,111,74,.10);
+  --raio:26px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--texto); min-height:100vh;
+  background:linear-gradient(180deg,#fdeeda 0%,var(--creme) 38%,#f7ecd7 100%);
+  transition:background 1.2s ease;
+}
+body.tarde{background:linear-gradient(180deg,#fbe3c2 0%,#fdf0da 40%,#f6e3c8 100%)}
+body.noite{background:linear-gradient(180deg,#2e2a3d 0%,#4a3a4a 45%,#6b4a4a 100%);color:#f7ead9}
+body.noite .suave,body.noite .data{color:#d9c3ae}
+body.noite .cartao{background:#3d3348;color:#f7ead9}
+body.noite .reflexao{color:#efe0cd}
+body.noite textarea{background:#463b55;color:#f7ead9;border-color:#5d4f6e}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px calc(96px + env(safe-area-inset-bottom))}
+header{padding:calc(22px + env(safe-area-inset-top)) 4px 0;text-align:center;position:relative}
+.marca{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--terracota);font-weight:700}
+body.noite .marca{color:var(--dourado2)}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:34px;line-height:1.12;margin:8px 0 4px;color:var(--vinho)}
+body.noite h1{color:#fbeed3}
+.subtitulo{font-family:Georgia,serif;font-style:italic;color:var(--suave);font-size:15px}
+.amanhecer{display:block;margin:14px auto 2px;width:min(340px,86vw);height:auto}
+.saudacao{font-family:Georgia,serif;font-size:27px;margin:10px 0 2px;color:var(--vinho)}
+body.noite .saudacao{color:#fbeed3}
+.data{color:var(--suave);font-size:14px;text-transform:capitalize}
+.personalizar{margin-top:8px;border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:700;color:var(--terracota);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px 8px}
+body.noite .personalizar{color:var(--dourado2)}
+.nome-form{margin:10px auto 0;max-width:340px;display:flex;gap:8px}
+.nome-form input{flex:1;min-width:0;border:1.5px solid #ecd9ba;border-radius:999px;background:var(--cartao);padding:11px 16px;font:inherit;font-size:15px;color:var(--texto)}
+body.noite .nome-form input{background:#463b55;color:#f7ead9;border-color:#5d4f6e}
+.nome-form input:focus{outline:2px solid var(--dourado2);border-color:transparent}
+.nome-form button{border:0;cursor:pointer;border-radius:999px;padding:11px 18px;font:inherit;font-size:14px;font-weight:700;background:linear-gradient(135deg,var(--dourado2),var(--dourado));color:#4a2c14}
+.cartao{background:var(--cartao);border-radius:var(--raio);box-shadow:var(--sombra);padding:26px 24px 22px;margin-top:20px;position:relative;overflow:hidden}
+.cartao::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--salvia),var(--dourado2),var(--terracota))}
+.tema{display:inline-block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--salvia2);background:#eef2e4;border-radius:999px;padding:5px 12px}
+body.noite .tema{background:#4c5a43;color:#dcebcf}
+.titulo-dia{font-family:Georgia,serif;font-size:26px;line-height:1.2;margin:14px 0 14px;color:var(--vinho)}
+body.noite .titulo-dia{color:#fbeed3}
+.versiculo{font-family:Georgia,serif;font-size:19px;line-height:1.55;font-style:italic;margin:0;padding:16px 18px;background:linear-gradient(135deg,#fdf3df,#fbeed3);border-left:4px solid var(--dourado);border-radius:0 16px 16px 0;color:#5d4030}
+body.noite .versiculo{background:#4a3d55;color:#f3e4cb}
+.ref{display:block;margin-top:8px;font-style:normal;font-size:13px;letter-spacing:.06em;color:var(--terracota);font-weight:700}
+.reflexao{font-size:16.5px;line-height:1.72;color:#5a4436;margin:18px 2px 0}
+.frase{margin-top:20px;text-align:center;font-family:Georgia,serif;font-size:18px;line-height:1.45;color:var(--vinho);padding:16px 10px 4px;border-top:1px dashed #e8d3b5}
+body.noite .frase{color:var(--dourado2);border-color:#5d4f6e}
+.acoes{display:flex;gap:10px;margin-top:18px}
+.btn{flex:1;border:0;cursor:pointer;border-radius:999px;padding:14px 12px;font-size:15px;font-weight:700;font-family:inherit;text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-ouca{background:linear-gradient(135deg,var(--dourado2),var(--dourado));color:#4a2c14;box-shadow:0 8px 20px rgba(233,161,59,.35)}
+.btn-fav{flex:0 0 54px;background:#f7ecd7;color:var(--terracota);font-size:20px}
+body.noite .btn-fav{background:#4a3d55}
+.btn:active{transform:scale(.98)}
+.faixa-nota{text-align:center;font-size:13px;color:var(--suave);margin-top:10px}
+h2.secao{font-family:Georgia,serif;font-size:21px;color:var(--vinho);margin:30px 2px 6px}
+body.noite h2.secao{color:#fbeed3}
+.ajuda{color:var(--suave);font-size:14px;margin:0 2px 12px}
+textarea{width:100%;min-height:104px;resize:vertical;border:1.5px solid #ecd9ba;border-radius:18px;background:var(--cartao);padding:15px 16px;font:inherit;font-size:16px;line-height:1.55;color:var(--texto);box-shadow:0 6px 18px rgba(122,46,53,.07)}
+textarea:focus{outline:2px solid var(--dourado2);border-color:transparent}
+.salvo{font-size:12.5px;color:var(--salvia2);min-height:18px;margin:7px 4px 0}
+.lista{display:grid;gap:12px;margin-top:14px}
+.item{background:var(--cartao);border-radius:20px;box-shadow:0 8px 22px rgba(122,46,53,.09);padding:17px 18px;cursor:pointer;border:1px solid rgba(233,161,59,.14);text-align:left;width:100%;font:inherit;color:inherit}
+.item:active{transform:scale(.99)}
+.item .tema{margin-bottom:8px}
+.item h3{font-family:Georgia,serif;font-size:19px;margin:4px 0 5px;color:var(--vinho)}
+body.noite .item h3{color:#fbeed3}
+.item p{margin:0;color:var(--suave);font-size:14px;line-height:1.5}
+.vazio{text-align:center;color:var(--suave);padding:34px 18px;font-family:Georgia,serif;font-style:italic;font-size:16px;line-height:1.6}
+footer{text-align:center;color:var(--suave);font-size:12.5px;line-height:1.65;margin:36px 10px 0}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,251,242,.92);backdrop-filter:blur(14px);border-top:1px solid #f0dec0;padding:9px 14px calc(9px + env(safe-area-inset-bottom))}
+body.noite nav{background:rgba(46,42,61,.92);border-color:#5d4f6e}
+nav .linha{max-width:560px;margin:0 auto;display:flex;gap:8px}
+nav button{flex:1;border:0;background:transparent;font:inherit;font-size:13px;font-weight:700;color:var(--suave);padding:9px 4px;border-radius:999px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button .icone{font-size:19px;line-height:1}
+nav button.ativo{background:linear-gradient(135deg,#fbeed3,#f7dfae);color:var(--vinho)}
+body.noite nav button.ativo{background:#4a3d55;color:var(--dourado2)}
+.oculto{display:none!important}
+@media (max-width:380px){h1{font-size:29px}.saudacao{font-size:24px}.cartao{padding:23px 19px 19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="marca">Devocional diário</div>
+    <h1>Um Dia de Cada Vez</h1>
+    <div class="subtitulo">feito com carinho, para começar o dia em paz</div>
+    <!-- Sol nascendo atrás das colinas: assinatura visual do app -->
+    <svg class="amanhecer" viewBox="0 0 340 118" role="img" aria-label="Sol nascendo atrás das colinas">
+      <defs>
+        <radialGradient id="sol" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffe9a8"/><stop offset="62%" stop-color="#f5c542"/><stop offset="100%" stop-color="#e9a13b"/>
+        </radialGradient>
+      </defs>
+      <circle cx="170" cy="86" r="58" fill="#f5c542" opacity=".22"/>
+      <circle cx="170" cy="86" r="42" fill="#f5c542" opacity=".28"/>
+      <circle cx="170" cy="86" r="30" fill="url(#sol)"/>
+      <g stroke="#e9a13b" stroke-width="3" stroke-linecap="round" opacity=".75">
+        <line x1="170" y1="34" x2="170" y2="22"/><line x1="128" y1="46" x2="120" y2="36"/>
+        <line x1="212" y1="46" x2="220" y2="36"/><line x1="104" y1="74" x2="92" y2="70"/>
+        <line x1="236" y1="74" x2="248" y2="70"/>
+      </g>
+      <path d="M0 118 L0 96 Q70 66 150 92 T340 88 L340 118 Z" fill="#7a8f6a"/>
+      <path d="M0 118 L0 106 Q110 82 205 102 T340 100 L340 118 Z" fill="#5a744f"/>
+      <path d="M158 118 Q166 104 170 96 Q174 104 182 118 Z" fill="#fdf6e9" opacity=".9"/>
+    </svg>
+    <div class="saudacao" id="saudacao">Bom dia</div>
+    <div class="data" id="dataHoje"></div>
+    <button class="personalizar" id="btnPersonalizar" type="button">Quer seu nome aqui? Toque para personalizar</button>
+    <form class="nome-form oculto" id="formNome">
+      <input id="inputNome" type="text" maxlength="30" autocomplete="given-name" placeholder="Como quer ser chamado?">
+      <button type="submit">Salvar</button>
+    </form>
+  </header>
+
+  <main>
+    <section id="tela-hoje">
+      <article class="cartao" aria-live="polite">
+        <span class="tema" id="diaTema"></span>
+        <h2 class="titulo-dia" id="diaTitulo"></h2>
+        <blockquote class="versiculo">
+          <span id="diaVersiculo"></span>
+          <span class="ref" id="diaRef"></span>
+        </blockquote>
+        <p class="reflexao" id="diaReflexao"></p>
+        <div class="frase" id="diaFrase"></div>
+        <div class="acoes">
+          <a class="btn btn-ouca" id="btnOuca" href="https://heliadblack-droid.github.io/coletanea/" target="_blank" rel="noopener">▶&nbsp; Ouça também</a>
+          <button class="btn btn-fav" id="btnFav" type="button" aria-label="Guardar nos favoritos">♡</button>
+        </div>
+        <div class="faixa-nota" id="diaFaixa"></div>
+      </article>
+
+      <h2 class="secao">O que Jeová me lembrou hoje</h2>
+      <p class="ajuda">Escreva com calma. Fica guardado só neste aparelho.</p>
+      <textarea id="anotacao" placeholder="Hoje eu quero lembrar que..."></textarea>
+      <div class="salvo" id="salvo"></div>
+    </section>
+
+    <section id="tela-anteriores" class="oculto">
+      <h2 class="secao">Dias anteriores</h2>
+      <p class="ajuda">Toque num dia para reler com calma.</p>
+      <div class="lista" id="listaAnteriores"></div>
+    </section>
+
+    <section id="tela-favoritos" class="oculto">
+      <h2 class="secao">Favoritos</h2>
+      <p class="ajuda">Os dias que você guardou no coração.</p>
+      <div class="lista" id="listaFavoritos"></div>
+    </section>
+  </main>
+
+  <footer>
+    Um Dia de Cada Vez — devocional autoral feito com carinho.<br>
+    Não é uma publicação oficial das Testemunhas de Jeová.<br>
+    Versículos citados da Tradução do Novo Mundo, com referência.
+  </footer>
+</div>
+
+<nav aria-label="Navegação do devocional">
+  <div class="linha">
+    <button type="button" data-tela="hoje" class="ativo"><span class="icone">☀</span>Hoje</button>
+    <button type="button" data-tela="anteriores"><span class="icone">☰</span>Dias anteriores</button>
+    <button type="button" data-tela="favoritos"><span class="icone">♥</span>Favoritos</button>
+  </div>
+</nav>
+
+<script>
+"use strict";
+/* Amostra de 7 dias para aprovação de voz. ATENÇÃO: conferir a redação
+   exata de cada versículo na Tradução do Novo Mundo (JW Library)
+   antes de publicar — não fechar de memória. */
+const DIAS = [
+ {tema:"Confiança", titulo:"Entregar sem medo",
+  versiculo:"“Confie em Jeová de todo o seu coração e não se apoie no seu próprio entendimento.”",
+  ref:"Provérbios 3:5",
+  reflexao:"Tem dia em que a gente tenta resolver tudo por conta própria e o cansaço só aumenta. Confiar em Jeová não é fechar os olhos para os problemas; é lembrar que você não carrega o dia nas costas sem ajuda. Faça a sua parte com calma, entregue o resto em oração e descanse o coração. Quem confia nele nunca caminha sem direção.",
+  frase:"Hoje, eu entrego e descanso: Jeová cuida de mim.",
+  faixa:"Faixa 9 da coletânea — “Confiança”"},
+ {tema:"Gratidão", titulo:"Obrigado pelas pequenas coisas",
+  versiculo:"“Deem graças por tudo. Essa é a vontade de Deus para vocês em união com Cristo Jesus.”",
+  ref:"1 Tessalonicenses 5:18",
+  reflexao:"Nem todo dia traz uma grande notícia, mas todo dia traz alguma coisa boa escondida: um cuidado, uma conversa, um momento de paz. Quando a gente agradece pelas pequenas coisas, o coração percebe o quanto Jeová já tem feito. A gratidão não apaga a dor, mas muda o jeito de olhar para o dia.",
+  frase:"Obrigado, Jeová, pelo cuidado de hoje.",
+  faixa:"Faixa 8 da coletânea — “Gratidão”"},
+ {tema:"Cansaço", titulo:"Força para continuar",
+  versiculo:"“Os que esperam em Jeová recuperarão as forças. Voarão alto como águias.”",
+  ref:"Isaías 40:31",
+  reflexao:"Se hoje o corpo acordou pesado, não se cobre como se fosse um dia comum. Jeová conhece os seus altos e baixos e não espera de você mais do que você pode dar. Esperar nele também é descansar sem culpa, sabendo que a força volta no tempo certo. Um dia de cada vez, sem pressa e sem vergonha de parar.",
+  frase:"Descansar também é confiar em Jeová.",
+  faixa:"Faixa 1 da coletânea — “Um Dia de Cada Vez”"},
+ {tema:"Família espiritual", titulo:"Ninguém caminha sozinho",
+  versiculo:"“Vejam como é bom e agradável irmãos viverem juntos em união!”",
+  ref:"Salmo 133:1",
+  reflexao:"Jeová nos deu uma família espiritual para os dias bons e, principalmente, para os dias difíceis. Uma mensagem, uma oração, uma visita curta: são jeitos simples de ele cuidar da gente por meio dos irmãos. Se hoje você estiver sem forças, deixe alguém segurar a sua mão. E quando estiver forte, seja você esse abraço para outra pessoa.",
+  frase:"Na família espiritual, ninguém fica para trás.",
+  faixa:"Faixa 4 da coletânea — “Família Espiritual”"},
+ {tema:"Novo mundo", titulo:"A esperança que renova",
+  versiculo:"“Ele enxugará dos seus olhos toda lágrima, e não haverá mais morte, nem tristeza, nem choro, nem dor.”",
+  ref:"Apocalipse 21:4",
+  reflexao:"A esperança do novo mundo não é um sonho distante para esquecer o presente; é a certeza de que a dor de hoje não é o fim da história. Jeová prometeu um tempo sem doença, sem separação e sem lágrimas. Guardar essa promessa no coração dá força para atravessar os dias difíceis sem perder a alegria.",
+  frase:"O melhor ainda está por vir, e Jeová prometeu.",
+  faixa:"Faixa 3 da coletânea — “Novo Mundo”"},
+ {tema:"Oração", titulo:"Falar com Jeová acalma",
+  versiculo:"“Não fiquem ansiosos por coisa alguma, mas em tudo tornem os seus pedidos conhecidos a Deus; e a paz de Deus guardará o seu coração.”",
+  ref:"Filipenses 4:6, 7",
+  reflexao:"A ansiedade faz barulho por dentro, mas a oração coloca cada preocupação no lugar certo: nas mãos de Jeová. Você não precisa de palavras bonitas nem de força para orar; basta falar com sinceridade, do jeito que está. A paz dele não depende de tudo se resolver na hora — ela guarda o coração enquanto a gente espera.",
+  frase:"Em oração, meu coração encontra paz.",
+  faixa:"Faixa 6 da coletânea — “Volta Pra Casa”"},
+ {tema:"Não desistir", titulo:"Continue, no seu ritmo",
+  versiculo:"“Não desistamos de fazer o que é bom, pois colheremos no tempo devido, se não desanimarmos.”",
+  ref:"Gálatas 6:9",
+  reflexao:"Perseverar não é nunca cansar; é continuar mesmo com cansaço, no ritmo que dá. Jeová vê cada esforço pequeno que ninguém mais vê: a oração curta, o passo devagar, a decisão de não desistir. A colheita tem tempo certo, e ele não se esquece de quem segue firme com o coração nele.",
+  frase:"Não desista de você: Jeová segura a sua mão.",
+  faixa:"Faixa 7 da coletânea — “Não Desista de Você”"}
+];
+
+const $ = id => document.getElementById(id);
+const hoje = new Date();
+const inicioAno = new Date(hoje.getFullYear(),0,0);
+const diaDoAno = Math.floor((hoje - inicioAno) / 86400000);
+let indiceAtual = ((diaDoAno - 1) % DIAS.length + DIAS.length) % DIAS.length;
+const chaveData = hoje.toISOString().slice(0,10);
+
+function saudacaoPorHora(){
+  const h = hoje.getHours();
+  let base = "Boa noite";
+  if(h >= 5 && h < 12) base = "Bom dia";
+  else if(h >= 12 && h < 18) base = "Boa tarde";
+  const nome = (localStorage.getItem("devocional-nome") || "").trim();
+  return nome ? base + ", " + nome : base;
+}
+function atualizarSaudacao(){
+  $("saudacao").textContent = saudacaoPorHora();
+  const nome = (localStorage.getItem("devocional-nome") || "").trim();
+  $("btnPersonalizar").textContent = nome
+    ? "Trocar o nome da saudação"
+    : "Quer seu nome aqui? Toque para personalizar";
+}
+function climaVisual(){
+  const h = hoje.getHours();
+  document.body.classList.toggle("tarde", h >= 16 && h < 19);
+  document.body.classList.toggle("noite", h >= 19 || h < 5);
+}
+function favoritos(){
+  try{ return JSON.parse(localStorage.getItem("devocional-favs") || "[]"); }
+  catch(e){ return []; }
+}
+function salvarFavoritos(f){ localStorage.setItem("devocional-favs", JSON.stringify(f)); }
+
+function mostrarDia(i){
+  indiceAtual = i;
+  const d = DIAS[i];
+  $("diaTema").textContent = d.tema;
+  $("diaTitulo").textContent = d.titulo;
+  $("diaVersiculo").textContent = d.versiculo;
+  $("diaRef").textContent = d.ref;
+  $("diaReflexao").textContent = d.reflexao;
+  $("diaFrase").textContent = d.frase;
+  $("diaFaixa").textContent = d.faixa + " · toca no app da coletânea";
+  const fav = favoritos().includes(i);
+  $("btnFav").textContent = fav ? "♥" : "♡";
+  $("btnFav").setAttribute("aria-label", fav ? "Tirar dos favoritos" : "Guardar nos favoritos");
+}
+function cartaoDia(i){
+  const d = DIAS[i];
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "item";
+  b.innerHTML = '<span class="tema"></span><h3></h3><p></p>';
+  b.querySelector(".tema").textContent = d.tema;
+  b.querySelector("h3").textContent = d.titulo;
+  b.querySelector("p").textContent = d.frase;
+  b.addEventListener("click", () => { mostrarDia(i); trocarTela("hoje"); window.scrollTo({top:0,behavior:"smooth"}); });
+  return b;
+}
+function montarListas(){
+  const ant = $("listaAnteriores"); ant.innerHTML = "";
+  for(let k=1;k<DIAS.length;k++) ant.appendChild(cartaoDia((indiceAtual - k + DIAS.length) % DIAS.length));
+  const favBox = $("listaFavoritos"); favBox.innerHTML = "";
+  const favs = favoritos();
+  if(!favs.length){
+    favBox.innerHTML = '<div class="vazio">Nenhum favorito ainda.<br>Toque no coração do dia para guardar aqui.</div>';
+  } else favs.forEach(i => favBox.appendChild(cartaoDia(i)));
+}
+function trocarTela(nome){
+  ["hoje","anteriores","favoritos"].forEach(t =>
+    $("tela-"+t).classList.toggle("oculto", t !== nome));
+  document.querySelectorAll("nav button").forEach(b =>
+    b.classList.toggle("ativo", b.dataset.tela === nome));
+  if(nome !== "hoje") montarListas();
+}
+
+atualizarSaudacao();
+$("btnPersonalizar").addEventListener("click", () => {
+  const form = $("formNome");
+  form.classList.toggle("oculto");
+  if(!form.classList.contains("oculto")){
+    $("inputNome").value = localStorage.getItem("devocional-nome") || "";
+    $("inputNome").focus();
+  }
+});
+$("formNome").addEventListener("submit", e => {
+  e.preventDefault();
+  const nome = $("inputNome").value.trim().slice(0,30);
+  if(nome) localStorage.setItem("devocional-nome", nome);
+  else localStorage.removeItem("devocional-nome");
+  $("formNome").classList.add("oculto");
+  atualizarSaudacao();
+});
+$("dataHoje").textContent = hoje.toLocaleDateString("pt-BR",
+  {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+climaVisual();
+mostrarDia(indiceAtual);
+montarListas();
+
+$("btnFav").addEventListener("click", () => {
+  let f = favoritos();
+  f = f.includes(indiceAtual) ? f.filter(x => x !== indiceAtual) : [...f, indiceAtual];
+  salvarFavoritos(f); mostrarDia(indiceAtual);
+});
+document.querySelectorAll("nav button").forEach(b =>
+  b.addEventListener("click", () => trocarTela(b.dataset.tela)));
+
+const anot = $("anotacao");
+anot.value = localStorage.getItem("devocional-nota-" + chaveData) || "";
+let timerNota;
+anot.addEventListener("input", () => {
+  clearTimeout(timerNota);
+  timerNota = setTimeout(() => {
+    localStorage.setItem("devocional-nota-" + chaveData, anot.value);
+    $("salvo").textContent = anot.value.trim() ? "Guardado neste aparelho ✓" : "";
+  }, 450);
+});
+</script>
+</body>
+</html>
