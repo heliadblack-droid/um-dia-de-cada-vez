@@ -155,7 +155,7 @@ body.noite .btn-outra{color:var(--dourado2)}
 .convite-instalar{display:inline-flex;align-items:center;gap:7px;margin-top:12px;border:1.5px dashed rgba(201,111,74,.45);border-radius:999px;padding:9px 18px;font-size:13.5px;font-weight:700;color:var(--terracota);text-decoration:none;background:linear-gradient(135deg,rgba(245,197,66,.16),rgba(201,111,74,.10))}
 body.noite .convite-instalar{color:var(--dourado2);border-color:rgba(245,197,66,.45)}
 .convite-instalar:active{transform:scale(.98)}
-/* ---- Ouvir o devocional (voz do aparelho) ---- */
+/* ---- Ouvir o devocional (áudio gravado do dia) ---- */
 .ouvir-linha{display:flex;gap:10px;margin-top:16px}
 .btn-ouvir{background:linear-gradient(135deg,#e3ecd2,#cfe0b8);border:1.5px solid var(--salvia);color:var(--salvia2)}
 body.noite .btn-ouvir{background:linear-gradient(135deg,#54684a,#42543a);color:#e6f2d8;border-color:rgba(185,211,168,.5)}
@@ -225,9 +225,10 @@ body.noite .diario-texto{color:#efe0cd}
         </blockquote>
         <p class="reflexao" id="diaReflexao"></p>
         <div class="frase" id="diaFrase"></div>
-        <div class="ouvir-linha oculto" id="ouvirLinha">
+        <div class="ouvir-linha" id="ouvirLinha">
           <button class="btn btn-ouvir" id="btnOuvir" type="button">🔊&nbsp; Ouvir o devocional</button>
           <button class="btn btn-parar oculto" id="btnPararLeitura" type="button">⏹ Parar</button>
+          <audio id="audioDevocional" preload="none"></audio>
         </div>
         <div class="anotacao-box">
           <h3>O que Jeová me lembrou hoje?</h3>
@@ -2984,171 +2985,104 @@ $("btnOutraEmocao").addEventListener("click", () => {
   if(!instalado) $("conviteInstalar").classList.remove("oculto");
 })();
 
-/* ---- Ouvir o devocional: voz do próprio aparelho (speechSynthesis) ----
-   Robusto para iOS Safari: o primeiro speak() sai sincronamente dentro do
-   gesto do toque (sem await/setTimeout antes), uma frase curta por vez,
-   encadeada pelo onend — nada de enfileirar tudo de uma vez. */
-let leituraEstado = "parado"; /* parado | lendo | pausado */
-let leituraSessao = 0;        /* invalida callbacks de leituras antigas */
-let leituraFrases = [];
-let leituraIndice = 0;
-let leituraVoz = null;
-let vozCache = null;
-function vozPtBr(){
-  try{
-    const vozes = window.speechSynthesis.getVoices() || [];
-    return vozes.find(v => /^pt[-_]BR/i.test(v.lang || ""))
-        || vozes.find(v => /^pt/i.test(v.lang || ""))
-        || null;
-  }catch(e){ return null; }
+/* ---- Ouvir o devocional: áudio gravado de cada dia (audio/dia-NNN.mp3) ----
+   A leitura é gravada em levas de 30 dias. Dia ainda sem áudio mostra
+   "Áudio deste dia em breve 💛" em vez de falhar calado. */
+let leituraEstado = "parado"; /* parado | carregando | lendo | pausado | embreve */
+let audioDiaCarregado = -1;   /* dia (1-366) do MP3 que está no <audio> */
+function arquivoAudioDoDia(i){
+  return "audio/dia-" + String(i + 1).padStart(3, "0") + ".mp3";
 }
 function atualizarBotaoOuvir(){
   const btn = $("btnOuvir");
   if(leituraEstado === "lendo"){
-    btn.innerHTML = "🔊&nbsp; Lendo...";
+    btn.innerHTML = "🔊&nbsp; Tocando...";
     btn.setAttribute("aria-label", "Pausar a leitura");
+  } else if(leituraEstado === "carregando"){
+    btn.innerHTML = "🔊&nbsp; Carregando...";
+    btn.setAttribute("aria-label", "Carregando o áudio");
   } else if(leituraEstado === "pausado"){
     btn.innerHTML = "▶&nbsp; Continuar";
     btn.setAttribute("aria-label", "Continuar a leitura");
+  } else if(leituraEstado === "embreve"){
+    btn.innerHTML = "Áudio deste dia em breve 💛";
+    btn.setAttribute("aria-label", "Áudio deste dia em breve");
   } else {
     btn.innerHTML = "🔊&nbsp; Ouvir o devocional";
     btn.setAttribute("aria-label", "Ouvir o devocional");
   }
-  $("btnPararLeitura").classList.toggle("oculto", leituraEstado === "parado");
+  $("btnPararLeitura").classList.toggle("oculto",
+    leituraEstado !== "lendo" && leituraEstado !== "pausado" && leituraEstado !== "carregando");
 }
 function pararLeitura(){
-  if(!("speechSynthesis" in window)) return;
-  leituraSessao++;
-  leituraFrases = [];
-  leituraIndice = 0;
-  const estavaAtiva = leituraEstado !== "parado";
-  leituraEstado = "parado";
-  try{ window.speechSynthesis.cancel(); }catch(e){}
-  if(estavaAtiva) atualizarBotaoOuvir();
-}
-function frasesCurtas(partes){
-  const frases = [];
-  partes.forEach(parte => {
-    (parte.match(/[^.!?…]+[.!?…]+["”']?\s*|[^.!?…]+$/g) || [parte])
-      .map(f => f.trim()).filter(Boolean)
-      .forEach(frase => {
-        /* Frase longa demais: quebra nas vírgulas em pedaços curtos */
-        while(frase.length > 160){
-          let corte = frase.lastIndexOf(",", 160);
-          if(corte < 60) corte = frase.lastIndexOf(" ", 160);
-          if(corte < 60) break;
-          frases.push(frase.slice(0, corte + 1).trim());
-          frase = frase.slice(corte + 1).trim();
-        }
-        if(frase) frases.push(frase);
-      });
-  });
-  return frases;
-}
-function falarFraseAtual(sessao){
-  if(sessao !== leituraSessao || leituraEstado === "parado") return;
-  if(leituraIndice >= leituraFrases.length){
-    leituraEstado = "parado";
-    leituraFrases = [];
-    leituraIndice = 0;
-    atualizarBotaoOuvir();
-    return;
+  const audio = $("audioDevocional");
+  if(audio){
+    try{ audio.pause(); }catch(e){}
+    try{ audio.currentTime = 0; }catch(e){}
   }
-  const fala = new SpeechSynthesisUtterance(leituraFrases[leituraIndice]);
-  fala.lang = "pt-BR";
-  if(leituraVoz){ try{ fala.voice = leituraVoz; }catch(e){} }
-  fala.rate = 0.95;
-  fala.pitch = 1;
-  fala.volume = 1;
-  fala.onend = () => {
-    if(sessao !== leituraSessao) return;
-    leituraIndice++;
-    falarFraseAtual(sessao);
-  };
-  fala.onerror = (ev) => {
-    if(sessao !== leituraSessao) return;
-    const erro = ev && ev.error;
-    if(erro === "interrupted" || erro === "canceled" || erro === "cancelled"){
-      leituraEstado = "parado";
-      leituraFrases = [];
-      leituraIndice = 0;
-      atualizarBotaoOuvir();
-      return;
-    }
-    /* Erro numa frase: pula para a próxima em vez de travar a leitura */
-    leituraIndice++;
-    falarFraseAtual(sessao);
-  };
-  try{
-    window.speechSynthesis.speak(fala);
-  }catch(e){
+  if(leituraEstado !== "parado"){
     leituraEstado = "parado";
-    leituraFrases = [];
-    leituraIndice = 0;
     atualizarBotaoOuvir();
   }
+}
+function audioEmBreve(){
+  leituraEstado = "embreve";
+  audioDiaCarregado = -1;
+  atualizarBotaoOuvir();
 }
 function iniciarLeitura(){
-  const d = DIAS[indiceAtual];
-  const frases = frasesCurtas([
-    d.titulo + ".",
-    d.versiculo.replace(/[“”"]/g, ""),
-    d.ref + ".",
-    d.reflexao,
-    d.frase
-  ]);
-  if(!frases.length) return;
-  leituraSessao++;
-  const sessao = leituraSessao;
-  leituraFrases = frases;
-  leituraIndice = 0;
-  /* Voz escolhida de forma síncrona; se getVoices() ainda vier vazio
-     (vozes carregam async no iOS), fala só com lang pt-BR, sem esperar. */
-  leituraVoz = vozPtBr() || vozCache;
-  leituraEstado = "lendo";
+  const audio = $("audioDevocional");
+  const dia = indiceAtual + 1;
+  if(audioDiaCarregado !== dia){
+    audio.src = arquivoAudioDoDia(indiceAtual);
+    audioDiaCarregado = dia;
+  }
+  leituraEstado = "carregando";
   atualizarBotaoOuvir();
-  /* iOS: cancel() e o primeiro speak() imediatos, ainda dentro do toque */
-  try{ window.speechSynthesis.cancel(); }catch(e){}
-  falarFraseAtual(sessao);
+  const promessa = audio.play();
+  if(promessa && promessa.catch){
+    promessa.catch(erro => {
+      /* Arquivo ainda não publicado (404) ou formato não suportado:
+         aviso gentil. Bloqueio de reprodução automática não vira "em breve". */
+      if(audio.error || (erro && erro.name === "NotSupportedError")) audioEmBreve();
+      else if(leituraEstado === "carregando"){
+        leituraEstado = "parado";
+        atualizarBotaoOuvir();
+      }
+    });
+  }
 }
-function pausarLeitura(){
-  try{
-    window.speechSynthesis.pause();
-    /* No iOS o pause() pode falhar em silêncio: se continua falando
-       e não pausou, parar limpa o estado em vez de travar o botão. */
-    if(window.speechSynthesis.speaking && !window.speechSynthesis.paused){
-      pararLeitura();
-      return;
-    }
-    leituraEstado = "pausado";
-    atualizarBotaoOuvir();
-  }catch(e){ pararLeitura(); }
-}
-function continuarLeitura(){
-  try{
-    window.speechSynthesis.resume();
-    if(window.speechSynthesis.paused){
-      pararLeitura();
-      return;
-    }
+(function(){
+  const audio = $("audioDevocional");
+  audio.addEventListener("playing", () => {
     leituraEstado = "lendo";
     atualizarBotaoOuvir();
-  }catch(e){ pararLeitura(); }
-}
-if("speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined"){
-  $("ouvirLinha").classList.remove("oculto");
-  /* Dispara o carregamento das vozes já na abertura da página */
-  vozCache = vozPtBr();
-  if(window.speechSynthesis.onvoiceschanged !== undefined){
-    window.speechSynthesis.onvoiceschanged = () => { vozCache = vozPtBr(); };
-  }
+  });
+  audio.addEventListener("waiting", () => {
+    if(leituraEstado === "lendo" || leituraEstado === "carregando"){
+      leituraEstado = "carregando";
+      atualizarBotaoOuvir();
+    }
+  });
+  audio.addEventListener("ended", () => {
+    leituraEstado = "parado";
+    try{ audio.currentTime = 0; }catch(e){}
+    atualizarBotaoOuvir();
+  });
+  audio.addEventListener("error", () => {
+    if(audioDiaCarregado !== -1) audioEmBreve();
+  });
   $("btnOuvir").addEventListener("click", () => {
-    if(leituraEstado === "lendo") pausarLeitura();
-    else if(leituraEstado === "pausado") continuarLeitura();
-    else iniciarLeitura();
+    if(leituraEstado === "lendo"){
+      audio.pause();
+      leituraEstado = "pausado";
+      atualizarBotaoOuvir();
+    } else if(leituraEstado === "pausado" || leituraEstado === "parado" || leituraEstado === "embreve"){
+      iniciarLeitura();
+    }
   });
   $("btnPararLeitura").addEventListener("click", () => pararLeitura());
-}
+})();
 
 /* ---- Meu diário: as anotações diárias viram lembranças guardadas ---- */
 function indiceDaData(data){

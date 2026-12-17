@@ -9,6 +9,7 @@
 // esqueleto já guarda todos os dias, frases e a anotação fica no aparelho.
 
 var SHELL_CACHE = 'devocional-shell-v2';
+var AUDIO_CACHE = 'devocional-audio-v1';
 var SHELL_FILES = ['index.html', 'instalar.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', function (event) {
@@ -71,5 +72,25 @@ self.addEventListener('fetch', function (event) {
       })
     );
   }
+  // Áudios do devocional (audio/dia-NNN.mp3): cache-first. Ouviu uma vez
+  // com internet, toca offline depois. Dia ainda sem áudio (404) não entra
+  // no cache, pra o aviso "em breve" não ficar preso quando a leva sair.
+  if (/\/audio\/dia-\d{3}\.mp3$/.test(url.pathname) && !request.headers.get('range')) {
+    event.respondWith(
+      caches.open(AUDIO_CACHE).then(function (cache) {
+        return cache.match(request, { ignoreSearch: true }).then(function (cached) {
+          if (cached) return cached;
+          return fetch(request).then(function (response) {
+            if (response && response.status === 200) {
+              cache.put(request, response.clone());
+            }
+            return response;
+          });
+        });
+      })
+    );
+    return;
+  }
+
   // Qualquer outra coisa: comportamento normal do navegador.
 });
