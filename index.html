@@ -226,6 +226,32 @@ body.noite .familia-pergunta h3{color:var(--dourado2)}
 body.noite .familia-pergunta p{color:#efe0cd}
 .familia-rodape{font-size:13px;color:var(--suave);line-height:1.55;margin-top:16px;text-align:center}
 body.noite .familia-rodape{color:#d9c3ae}
+
+/* ---- Volta pra casa / De volta ao trabalho pra Jeová ----
+   Encorajamento e fortalecimento, sem rotular ninguém:
+   entrada gentil na tela Hoje, fora da navegação principal. */
+.caminho-entrada{display:grid;gap:12px;margin-top:14px}
+.caminho-cartao-entrada{border-radius:22px;box-shadow:0 10px 26px rgba(122,46,53,.10);padding:20px 20px 18px;border:1px solid rgba(233,161,59,.26);text-align:left;width:100%;font:inherit;color:inherit;cursor:pointer}
+.caminho-cartao-entrada:active{transform:scale(.99)}
+.caminho-cartao-entrada.volta{background:linear-gradient(150deg,#fdf0d8,#f8ddba 60%,#f3cdb2)}
+.caminho-cartao-entrada.trabalho{background:linear-gradient(150deg,#f2f5e6,#e2ebcc 60%,#f7e3c2)}
+body.noite .caminho-cartao-entrada.volta{background:linear-gradient(150deg,#54405a,#4a3542)}
+body.noite .caminho-cartao-entrada.trabalho{background:linear-gradient(150deg,#3d4a3f,#3d3348)}
+body.noite .caminho-cartao-entrada{border-color:rgba(245,197,66,.26)}
+.caminho-cartao-entrada h3{font-family:Georgia,serif;font-size:21px;line-height:1.25;margin:0 0 6px;color:var(--vinho)}
+body.noite .caminho-cartao-entrada h3{color:#fbeed3}
+.caminho-cartao-entrada p{margin:0;font-size:14.5px;line-height:1.6;color:#5a4436}
+body.noite .caminho-cartao-entrada p{color:#efe0cd}
+.caminho-abrir{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--terracota)}
+body.noite .caminho-abrir{color:var(--dourado2)}
+.caminho-boasvindas{background:linear-gradient(150deg,rgba(245,197,66,.26),rgba(201,111,74,.14));border:1px solid rgba(233,161,59,.38);border-radius:22px;padding:20px 20px 18px;margin-top:14px;font-size:16px;line-height:1.72;color:#5a4436}
+body.noite .caminho-boasvindas{background:linear-gradient(150deg,rgba(245,197,66,.16),rgba(201,111,74,.20));border-color:rgba(245,197,66,.36);color:#efe0cd}
+.caminho-passo{margin-top:20px;background:linear-gradient(150deg,rgba(227,236,210,.80),rgba(253,238,196,.70));border:1px solid rgba(122,143,106,.38);border-left:5px solid var(--salvia);border-radius:0 18px 18px 0;padding:18px 20px 16px}
+.caminho-passo h3{font-family:Georgia,serif;font-size:19px;line-height:1.35;color:var(--salvia2);margin:0 0 8px}
+.caminho-passo p{margin:0;font-size:16px;line-height:1.72;color:#5a4436}
+body.noite .caminho-passo{background:linear-gradient(150deg,rgba(84,104,74,.42),rgba(93,68,56,.42));border-color:rgba(185,211,168,.38)}
+body.noite .caminho-passo h3{color:#b9d3a8}
+body.noite .caminho-passo p{color:#efe0cd}
 </style>
 </head>
 <body>
@@ -339,6 +365,20 @@ body.noite .familia-rodape{color:#d9c3ae}
         <p class="reflexao" id="reflexaoEmocao"></p>
         <button class="btn btn-outra" id="btnOutraEmocao" type="button">Escrever outra emoção</button>
       </div>
+      <h2 class="secao">Uma palavra para você</h2>
+      <p class="ajuda">Sem pressa e sem sermão — só encorajamento, um dia de cada vez.</p>
+      <div class="caminho-entrada">
+        <button class="caminho-cartao-entrada volta" id="btnVoltaCasa" type="button">
+          <h3>🏠 Volta pra casa</h3>
+          <p>Para quem sente saudade de Jeová e quer encontrar o caminho de volta.</p>
+          <span class="caminho-abrir">Ler com calma →</span>
+        </button>
+        <button class="caminho-cartao-entrada trabalho" id="btnDeVoltaTrabalho" type="button">
+          <h3>🌅 De volta ao trabalho pra Jeová</h3>
+          <p>Para quem está cansado ou fraco, mas quer buscar forças e servir de novo, no seu ritmo.</p>
+          <span class="caminho-abrir">Ler com calma →</span>
+        </button>
+      </div>
     </section>
 
     <section id="tela-anteriores" class="oculto">
@@ -372,6 +412,29 @@ body.noite .familia-rodape{color:#d9c3ae}
         </div>
         <div class="familia-rodape">Leiam juntos, cada um responde do seu jeito — e terminem com uma oração em família. 🙏</div>
       </article>
+    </section>
+
+
+    <section id="tela-volta" class="oculto">
+      <button class="voltar-hoje" type="button" data-voltar-hoje>← Voltar para hoje</button>
+      <h2 class="secao">🏠 Volta pra casa</h2>
+      <div class="caminho-boasvindas" id="voltaBoasVindas"></div>
+      <div id="listaVolta"></div>
+      <div class="caminho-passo">
+        <h3>Quando o coração pedir</h3>
+        <p id="voltaPasso"></p>
+      </div>
+    </section>
+
+    <section id="tela-trabalho" class="oculto">
+      <button class="voltar-hoje" type="button" data-voltar-hoje>← Voltar para hoje</button>
+      <h2 class="secao">🌅 De volta ao trabalho pra Jeová</h2>
+      <div class="caminho-boasvindas" id="trabalhoBoasVindas"></div>
+      <div id="listaTrabalho"></div>
+      <div class="caminho-passo">
+        <h3>Um passo de cada vez</h3>
+        <p id="trabalhoPasso"></p>
+      </div>
     </section>
 
     <section id="tela-favoritos" class="oculto">
@@ -2760,7 +2823,7 @@ function montarListas(){
   } else favs.forEach(i => favBox.appendChild(cartaoDia(i)));
 }
 function trocarTela(nome){
-  ["hoje","anteriores","diario","familia","favoritos"].forEach(t =>
+  ["hoje","anteriores","diario","familia","favoritos","volta","trabalho"].forEach(t =>
     $("tela-"+t).classList.toggle("oculto", t !== nome));
   document.querySelectorAll("nav button").forEach(b =>
     b.classList.toggle("ativo", b.dataset.tela === nome));
@@ -3469,6 +3532,103 @@ $("formAmanhecer").addEventListener("submit", e => {
     : "Guardado neste aparelho ✓ Ao abrir o app a partir das " + valor + "h, seu devocional te espera em destaque. 🌅";
 });
 aplicarAmanhecer();
+
+
+/* ---- Volta pra casa / De volta ao trabalho pra Jeová ----
+   Encorajamento e fortalecimento, seguindo o arranjo de Jeová:
+   quem foi removido é guiado sempre até os anciãos para voltar;
+   quem está inativo (fraco, não afastado) é convidado a se juntar
+   aos irmãos e aos anciãos para buscar forças e servir de novo.
+   Sem substituir ancião, sem promessa fácil, sem atalho.
+   Versículos completos, sem reticências, na redação da Tradução
+   do Novo Mundo já conferida neste app. Textos autorais.
+   Estrutura pronta para crescer em levas: basta acrescentar
+   devocionais aos arrays abaixo. */
+const VOLTA_CASA = {
+ boasVindas:"Se você chegou até aqui, respira. Esta parte do devocional foi feita pensando em você, sem pressa e sem sermão. Jeová conhece a sua história inteira — e o coração dele continua voltado para quem quer voltar. Aqui você vai encontrar encorajamento para fortalecer a fé e dar, no seu tempo, os passos do caminho de volta: orar, assistir às reuniões e procurar os anciãos, que são quem Jeová usa para ajudar nessa volta. Você não precisa resolver tudo hoje. Um dia de cada vez.",
+ devocionais:[
+  {tema:"O pai que corre", titulo:"O pai que corre ao encontro",
+   versiculo:"“Jeová é misericordioso e compassivo, vagaroso em irar-se e cheio de amor leal.”",
+   ref:"Salmo 103:8",
+   reflexao:"Jesus contou de um filho que foi embora, gastou tudo e, um dia, caiu em si e decidiu voltar. Antes mesmo de ele chegar, o pai o avistou de longe e correu ao encontro dele, abraçando-o com ternura. Esse pai é o retrato de Jeová: ele não fica esperando de braços cruzados nem com uma lista de cobranças. O coração dele se alegra quando alguém decide voltar para casa.",
+   aplicacao:"Jeová quer que você saiba, hoje, que a decisão de voltar já alegra o coração dele. Ore contando a ele, com as suas palavras, o que você sente — saudade, vergonha, vontade de recomeçar. Depois, quando o coração pedir, dê o passo seguinte do caminho: assista a uma reunião e procure os anciãos. É com eles que essa volta se completa, com calma e com ajuda."},
+  {tema:"Coração quebrantado", titulo:"Ele não rejeita o coração quebrantado",
+   versiculo:"“Os sacrifícios que agradam a Deus são um espírito quebrantado; um coração quebrantado e esmagado, ó Deus, não rejeitarás.”",
+   ref:"Salmo 51:17",
+   reflexao:"Quem quer voltar costuma carregar um coração pesado: arrependimento, culpa, medo de não ser aceito. Mas Jeová não despreza um coração assim — pelo contrário, é esse coração sincero que ele acolhe. Arrependimento genuíno não é se punir sem fim; é reconhecer, mudar de direção e se achegar a quem pode ajudar.",
+   aplicacao:"Jeová quer que você transforme esse peso em passo, não em prisão. Hoje, fale com ele em oração sobre o que você reconhece e quer deixar para trás. E não carregue isso sozinho: os anciãos estão aí para ouvir, orientar e ajudar você a mostrar, com o tempo, esse arrependimento de verdade. Procurar os anciãos faz parte do caminho de volta."},
+  {tema:"Paciência de Jeová", titulo:"Ele deseja que você volte",
+   versiculo:"“Jeová não é vagaroso com relação a sua promessa, como alguns pensam, mas ele é paciente com vocês, porque não deseja que ninguém seja destruído, mas deseja que todos alcancem o arrependimento.”",
+   ref:"2 Pedro 3:9",
+   reflexao:"Jeová é paciente porque o desejo dele é que as pessoas alcancem o arrependimento e voltem para ele. Se passou muito tempo, isso não fechou a porta: a paciência de Jeová é justamente o espaço para o coração mudar. Ninguém está longe demais para ser procurado pelo amor dele.",
+   aplicacao:"Jeová quer que você use esse tempo de paciência a seu favor, sem adiar para sempre. Hoje, releia um versículo que um dia te fortaleceu e ore pedindo coragem. Quando estiver pronto, procure os anciãos — uma carta ou uma conversa sincera já é um começo. Eles vão te guiar nos próximos passos, no ritmo certo."},
+  {tema:"Perto de você", titulo:"Jeová está perto",
+   versiculo:"“Jeová está perto dos que têm coração quebrantado, ele salva os que têm espírito esmagado.”",
+   ref:"Salmo 34:18",
+   reflexao:"A sensação de distância pode ser grande, mas a Bíblia diz que Jeová está perto de quem tem o coração quebrantado. Ele vê a dor, a saudade da congregação e a vontade de voltar, mesmo quando você ainda não sabe por onde começar. Perto não é uma promessa vazia: é o jeito de Jeová cuidar de quem se achega a ele.",
+   aplicacao:"Jeová quer que você se achegue hoje do jeito que der: uma oração curta e sincera já é um passo. Depois, assista a uma reunião para ouvir a Palavra dele de novo e, quando o coração pedir, procure os anciãos para conversar sobre a sua volta. Você não precisa ter todas as respostas — precisa só dar o próximo passo."}
+ ],
+ passo:"Ore, contando a Jeová o que está no seu coração. Assista a uma reunião, para ouvir a Palavra dele e sentir de novo o calor da congregação. E procure os anciãos — uma carta ou uma conversa sincera — porque são eles que Jeová usa para ajudar quem quer voltar. Sem atalho e sem promessa fácil: só o caminho, um passo de cada vez, com Jeová do seu lado."
+};
+const DE_VOLTA_TRABALHO = {
+ boasVindas:"Você não está afastado — talvez só esteja cansado, fraco ou machucado. E Jeová sabe disso. Esta parte foi feita para te fortalecer, sem culpa e sem cobrança: uma palavra de cada vez, para você buscar forças junto dos irmãos e dos anciãos e, no seu ritmo, voltar a trabalhar pra Jeová com alegria. Tem um lugar esperando por você — Jeová conta com você, fazendo a obra você o deixa feliz.",
+ devocionais:[
+  {tema:"Forças renovadas", titulo:"Poder para o cansado",
+   versiculo:"“Ele dá poder ao cansado e enche de vigor aquele que está sem forças.”",
+   ref:"Isaías 40:29",
+   reflexao:"Jeová não espera que você volte cheio de forças para então te ajudar; é justamente ao cansado que ele dá poder. Se a rotina espiritual ficou pesada ou parou por um tempo, isso não apaga o seu valor para ele. A força para recomeçar vem dele, um dia de cada vez.",
+   aplicacao:"Jeová quer que você peça forças a ele hoje, sem vergonha de estar fraco. Ore contando onde dói e o que pesa. Depois, achegue-se aos irmãos e aos anciãos: uma conversa sincera pode ser o começo da sua recuperação espiritual. Você não precisa voltar no ritmo de antes — precisa só voltar, no seu ritmo."},
+  {tema:"Juntos de novo", titulo:"Encorajando uns aos outros",
+   versiculo:"“E pensemos uns nos outros para nos estimular ao amor e às boas obras, não deixando de nos reunir, como é costume de alguns, mas nos encorajando uns aos outros, e ainda mais ao passo que vocês veem chegar o dia.”",
+   ref:"Hebreus 10:24, 25",
+   reflexao:"A reunião não é uma cobrança: é onde a gente recebe encorajamento e também encoraja. Quem está fraco sente falta justamente disso — de estar junto, ouvir a Palavra e lembrar que faz parte de uma família. Voltar a se reunir, mesmo quietinho no começo, já aquece o coração.",
+   aplicacao:"Jeová quer que você se junte aos irmãos de novo, do jeito que der hoje. Escolha a próxima reunião e vá, sem se cobrar perfeição. Se quiser, conte a um ancião como você está e peça ajuda para retomar o ritmo. Estar junto é parte do remédio que Jeová preparou para fortalecer você."},
+  {tema:"Não desistir", titulo:"Continue, no seu ritmo",
+   versiculo:"“Assim, não desistamos de fazer o que é bom, pois colheremos no tempo devido, se não desanimarmos.”",
+   ref:"Gálatas 6:9",
+   reflexao:"Fazer o que é bom cansa, e tem época em que o desânimo fala mais alto. Mas Jeová promete colheita no tempo devido para quem não desiste. Um passo pequeno e constante vale mais do que uma correria que apaga em uma semana. O seu ritmo, com Jeová, é suficiente.",
+   aplicacao:"Jeová quer que você retome hoje uma coisinha boa e simples: uma oração, uma leitura curta, uma reunião. Conte aos anciãos que você quer voltar a servir e peça orientação para recomeçar sem se sobrecarregar. Colheita vem no tempo de Jeová — a sua parte é não desistir."},
+  {tema:"Trabalho com alegria", titulo:"De toda a alma, para Jeová",
+   versiculo:"“O que for que fizerem, trabalhem nisso de toda a alma, como para Jeová, e não para homens.”",
+   ref:"Colossenses 3:23",
+   reflexao:"Trabalhar pra Jeová não é peso: é privilégio que devolve alegria e sentido aos dias. Não importa se o começo é pequeno — um comentário, uma ajuda, uma parte simples. Quando o trabalho é para Jeová, ele enxerga o coração por trás de cada esforço.",
+   aplicacao:"Jeová quer que você volte a trabalhar para ele com alegria, começando pelo que cabe na sua vida hoje. Fale com os anciãos sobre o seu desejo de servir de novo e deixe eles te ajudarem a encontrar o seu lugar. Jeová conta com você — fazendo a obra, você o deixa feliz a cada passo."}
+ ],
+ passo:"Ore pedindo forças, sem vergonha de estar fraco. Chegue perto dos irmãos — uma reunião, uma conversa, um abraço. E conte aos anciãos como você está, pedindo ajuda para voltar a servir no seu ritmo. Jeová não espera perfeição: ele fortalece quem se achega."
+};
+function cartaoCaminho(d){
+  const artigo = document.createElement("article");
+  artigo.className = "cartao";
+  artigo.innerHTML =
+    '<div><span class="tema"></span></div>' +
+    '<h2 class="titulo-dia"></h2>' +
+    '<blockquote class="versiculo"><span class="v"></span><span class="ref"></span></blockquote>' +
+    '<p class="reflexao"></p>' +
+    '<div class="aplicacao"><h3>Como aplicar o devocional no dia de hoje?</h3><p></p></div>';
+  artigo.querySelector(".tema").textContent = d.tema;
+  artigo.querySelector(".titulo-dia").textContent = d.titulo;
+  artigo.querySelector(".v").textContent = d.versiculo;
+  artigo.querySelector(".ref").textContent = d.ref;
+  artigo.querySelector(".reflexao").textContent = d.reflexao;
+  artigo.querySelector(".aplicacao p").textContent = d.aplicacao;
+  return artigo;
+}
+function montarCaminho(secao, idBoasVindas, idLista, idPasso){
+  $(idBoasVindas).textContent = secao.boasVindas;
+  const lista = $(idLista); lista.innerHTML = "";
+  secao.devocionais.forEach(d => lista.appendChild(cartaoCaminho(d)));
+  $(idPasso).textContent = secao.passo;
+}
+montarCaminho(VOLTA_CASA, "voltaBoasVindas", "listaVolta", "voltaPasso");
+montarCaminho(DE_VOLTA_TRABALHO, "trabalhoBoasVindas", "listaTrabalho", "trabalhoPasso");
+function abrirCaminho(nome){
+  trocarTela(nome);
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+$("btnVoltaCasa").addEventListener("click", () => abrirCaminho("volta"));
+$("btnDeVoltaTrabalho").addEventListener("click", () => abrirCaminho("trabalho"));
+document.querySelectorAll("[data-voltar-hoje]").forEach(b =>
+  b.addEventListener("click", () => abrirCaminho("hoje")));
 
 /* ---- Offline: guarda o app para ler sem internet ---- */
 if("serviceWorker" in navigator){
