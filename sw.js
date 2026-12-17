@@ -9,7 +9,9 @@
 // esqueleto já guarda todos os dias, frases e a anotação fica no aparelho.
 
 var SHELL_CACHE = 'devocional-shell-v2';
-var AUDIO_CACHE = 'devocional-audio-v1';
+// v2: áudios da leva 1 regravados com o bloco de aplicação — cache novo
+// para quem já ouviu a versão antiga receber a nova ao publicar.
+var AUDIO_CACHE = 'devocional-audio-v2';
 var SHELL_FILES = ['index.html', 'instalar.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', function (event) {
@@ -25,7 +27,7 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys().then(function (names) {
       return Promise.all(names.map(function (name) {
-        if (name !== SHELL_CACHE) return caches.delete(name);
+        if (name !== SHELL_CACHE && name !== AUDIO_CACHE) return caches.delete(name);
       }));
     }).then(function () { return self.clients.claim(); })
   );
