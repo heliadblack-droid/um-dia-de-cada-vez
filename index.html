@@ -2984,82 +2984,170 @@ $("btnOutraEmocao").addEventListener("click", () => {
   if(!instalado) $("conviteInstalar").classList.remove("oculto");
 })();
 
-/* ---- Ouvir o devocional: voz do próprio aparelho (speechSynthesis) ---- */
+/* ---- Ouvir o devocional: voz do próprio aparelho (speechSynthesis) ----
+   Robusto para iOS Safari: o primeiro speak() sai sincronamente dentro do
+   gesto do toque (sem await/setTimeout antes), uma frase curta por vez,
+   encadeada pelo onend — nada de enfileirar tudo de uma vez. */
 let leituraEstado = "parado"; /* parado | lendo | pausado */
+let leituraSessao = 0;        /* invalida callbacks de leituras antigas */
+let leituraFrases = [];
+let leituraIndice = 0;
+let leituraVoz = null;
+let vozCache = null;
 function vozPtBr(){
-  const vozes = window.speechSynthesis.getVoices() || [];
-  return vozes.find(v => /^pt[-_]BR/i.test(v.lang))
-      || vozes.find(v => /^pt/i.test(v.lang))
-      || null;
+  try{
+    const vozes = window.speechSynthesis.getVoices() || [];
+    return vozes.find(v => /^pt[-_]BR/i.test(v.lang || ""))
+        || vozes.find(v => /^pt/i.test(v.lang || ""))
+        || null;
+  }catch(e){ return null; }
 }
 function atualizarBotaoOuvir(){
   const btn = $("btnOuvir");
-  if(leituraEstado === "lendo") btn.innerHTML = "⏸&nbsp; Pausar";
-  else if(leituraEstado === "pausado") btn.innerHTML = "▶&nbsp; Continuar";
-  else btn.innerHTML = "🔊&nbsp; Ouvir o devocional";
+  if(leituraEstado === "lendo"){
+    btn.innerHTML = "🔊&nbsp; Lendo...";
+    btn.setAttribute("aria-label", "Pausar a leitura");
+  } else if(leituraEstado === "pausado"){
+    btn.innerHTML = "▶&nbsp; Continuar";
+    btn.setAttribute("aria-label", "Continuar a leitura");
+  } else {
+    btn.innerHTML = "🔊&nbsp; Ouvir o devocional";
+    btn.setAttribute("aria-label", "Ouvir o devocional");
+  }
   $("btnPararLeitura").classList.toggle("oculto", leituraEstado === "parado");
 }
 function pararLeitura(){
   if(!("speechSynthesis" in window)) return;
-  if(leituraEstado !== "parado"){
+  leituraSessao++;
+  leituraFrases = [];
+  leituraIndice = 0;
+  const estavaAtiva = leituraEstado !== "parado";
+  leituraEstado = "parado";
+  try{ window.speechSynthesis.cancel(); }catch(e){}
+  if(estavaAtiva) atualizarBotaoOuvir();
+}
+function frasesCurtas(partes){
+  const frases = [];
+  partes.forEach(parte => {
+    (parte.match(/[^.!?…]+[.!?…]+["”']?\s*|[^.!?…]+$/g) || [parte])
+      .map(f => f.trim()).filter(Boolean)
+      .forEach(frase => {
+        /* Frase longa demais: quebra nas vírgulas em pedaços curtos */
+        while(frase.length > 160){
+          let corte = frase.lastIndexOf(",", 160);
+          if(corte < 60) corte = frase.lastIndexOf(" ", 160);
+          if(corte < 60) break;
+          frases.push(frase.slice(0, corte + 1).trim());
+          frase = frase.slice(corte + 1).trim();
+        }
+        if(frase) frases.push(frase);
+      });
+  });
+  return frases;
+}
+function falarFraseAtual(sessao){
+  if(sessao !== leituraSessao || leituraEstado === "parado") return;
+  if(leituraIndice >= leituraFrases.length){
     leituraEstado = "parado";
-    window.speechSynthesis.cancel();
+    leituraFrases = [];
+    leituraIndice = 0;
+    atualizarBotaoOuvir();
+    return;
+  }
+  const fala = new SpeechSynthesisUtterance(leituraFrases[leituraIndice]);
+  fala.lang = "pt-BR";
+  if(leituraVoz){ try{ fala.voice = leituraVoz; }catch(e){} }
+  fala.rate = 0.95;
+  fala.pitch = 1;
+  fala.volume = 1;
+  fala.onend = () => {
+    if(sessao !== leituraSessao) return;
+    leituraIndice++;
+    falarFraseAtual(sessao);
+  };
+  fala.onerror = (ev) => {
+    if(sessao !== leituraSessao) return;
+    const erro = ev && ev.error;
+    if(erro === "interrupted" || erro === "canceled" || erro === "cancelled"){
+      leituraEstado = "parado";
+      leituraFrases = [];
+      leituraIndice = 0;
+      atualizarBotaoOuvir();
+      return;
+    }
+    /* Erro numa frase: pula para a próxima em vez de travar a leitura */
+    leituraIndice++;
+    falarFraseAtual(sessao);
+  };
+  try{
+    window.speechSynthesis.speak(fala);
+  }catch(e){
+    leituraEstado = "parado";
+    leituraFrases = [];
+    leituraIndice = 0;
     atualizarBotaoOuvir();
   }
 }
 function iniciarLeitura(){
   const d = DIAS[indiceAtual];
-  const partes = [
+  const frases = frasesCurtas([
     d.titulo + ".",
     d.versiculo.replace(/[“”"]/g, ""),
     d.ref + ".",
     d.reflexao,
     d.frase
-  ];
-  /* Frases separadas: evita o corte de textos longos em alguns aparelhos */
-  const frases = [];
-  partes.forEach(parte => {
-    (parte.match(/[^.!?…]+[.!?…]+["”']?\s*|[^.!?…]+$/g) || [parte])
-      .map(f => f.trim()).filter(Boolean).forEach(f => frases.push(f));
-  });
-  window.speechSynthesis.cancel();
+  ]);
+  if(!frases.length) return;
+  leituraSessao++;
+  const sessao = leituraSessao;
+  leituraFrases = frases;
+  leituraIndice = 0;
+  /* Voz escolhida de forma síncrona; se getVoices() ainda vier vazio
+     (vozes carregam async no iOS), fala só com lang pt-BR, sem esperar. */
+  leituraVoz = vozPtBr() || vozCache;
   leituraEstado = "lendo";
   atualizarBotaoOuvir();
-  const voz = vozPtBr();
-  frases.forEach((frase, idx) => {
-    const fala = new SpeechSynthesisUtterance(frase);
-    fala.lang = "pt-BR";
-    if(voz) fala.voice = voz;
-    fala.rate = 1;
-    fala.pitch = 1;
-    if(idx === frases.length - 1){
-      fala.onend = () => {
-        if(leituraEstado !== "parado"){ leituraEstado = "parado"; atualizarBotaoOuvir(); }
-      };
-      fala.onerror = fala.onend;
+  /* iOS: cancel() e o primeiro speak() imediatos, ainda dentro do toque */
+  try{ window.speechSynthesis.cancel(); }catch(e){}
+  falarFraseAtual(sessao);
+}
+function pausarLeitura(){
+  try{
+    window.speechSynthesis.pause();
+    /* No iOS o pause() pode falhar em silêncio: se continua falando
+       e não pausou, parar limpa o estado em vez de travar o botão. */
+    if(window.speechSynthesis.speaking && !window.speechSynthesis.paused){
+      pararLeitura();
+      return;
     }
-    window.speechSynthesis.speak(fala);
-  });
+    leituraEstado = "pausado";
+    atualizarBotaoOuvir();
+  }catch(e){ pararLeitura(); }
+}
+function continuarLeitura(){
+  try{
+    window.speechSynthesis.resume();
+    if(window.speechSynthesis.paused){
+      pararLeitura();
+      return;
+    }
+    leituraEstado = "lendo";
+    atualizarBotaoOuvir();
+  }catch(e){ pararLeitura(); }
 }
 if("speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined"){
   $("ouvirLinha").classList.remove("oculto");
+  /* Dispara o carregamento das vozes já na abertura da página */
+  vozCache = vozPtBr();
   if(window.speechSynthesis.onvoiceschanged !== undefined){
-    window.speechSynthesis.onvoiceschanged = () => {};
+    window.speechSynthesis.onvoiceschanged = () => { vozCache = vozPtBr(); };
   }
   $("btnOuvir").addEventListener("click", () => {
-    if(leituraEstado === "lendo"){
-      window.speechSynthesis.pause();
-      leituraEstado = "pausado";
-      atualizarBotaoOuvir();
-    } else if(leituraEstado === "pausado"){
-      window.speechSynthesis.resume();
-      leituraEstado = "lendo";
-      atualizarBotaoOuvir();
-    } else {
-      iniciarLeitura();
-    }
+    if(leituraEstado === "lendo") pausarLeitura();
+    else if(leituraEstado === "pausado") continuarLeitura();
+    else iniciarLeitura();
   });
-  $("btnPararLeitura").addEventListener("click", pararLeitura);
+  $("btnPararLeitura").addEventListener("click", () => pararLeitura());
 }
 
 /* ---- Meu diário: as anotações diárias viram lembranças guardadas ---- */
