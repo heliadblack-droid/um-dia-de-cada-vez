@@ -130,6 +130,23 @@ nav button.ativo{background:linear-gradient(135deg,#fbeed3,#f7dfae);color:var(--
 body.noite nav button.ativo{background:#4a3d55;color:var(--dourado2)}
 .oculto{display:none!important}
 @media (max-width:380px){h1{font-size:29px}.saudacao{font-size:24px}.cartao{padding:23px 19px 19px}}
+
+.anotacao-box{margin-top:20px;text-align:left}
+.anotacao-box h3{font-family:Georgia,serif;font-size:19px;color:var(--vinho);margin:0 2px 4px}
+body.noite .anotacao-box h3{color:#fbeed3}
+.anotacao-box .ajuda{margin:0 2px 10px}
+.emocao-form{display:flex;gap:8px;margin-top:12px}
+.emocao-form input{flex:1;min-width:0;border:1.5px solid #ecd9ba;border-radius:999px;background:linear-gradient(160deg,#fff8ea,#fdeeda);padding:13px 17px;font:inherit;font-size:16px;color:var(--texto)}
+body.noite .emocao-form input{background:#463b55;color:#f7ead9;border-color:#5d4f6e}
+.emocao-form input:focus{outline:2px solid var(--dourado2);border-color:transparent}
+.emocao-form button{border:0;cursor:pointer;border-radius:999px;padding:13px 20px;font:inherit;font-size:15px;font-weight:700;background:linear-gradient(135deg,var(--dourado2),var(--dourado));color:#4a2c14}
+.resultado-emocao{margin-top:16px;background:linear-gradient(160deg,#fff8ea,#fdeeda 55%,#fbe3c2);border:1px solid rgba(233,161,59,.30);border-radius:var(--raio);box-shadow:var(--sombra);padding:22px 22px 18px;position:relative;overflow:hidden}
+.resultado-emocao::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--salvia),var(--dourado2),var(--terracota))}
+body.noite .resultado-emocao{background:linear-gradient(160deg,#463a55,#3d3348 55%,#4a3542);color:#f7ead9}
+.acolhimento{font-family:Georgia,serif;font-style:italic;font-size:16px;color:var(--vinho);margin:4px 2px 14px}
+body.noite .acolhimento{color:var(--dourado2)}
+.btn-outra{margin-top:14px;background:transparent;border:1.5px solid var(--dourado);color:var(--vinho)}
+body.noite .btn-outra{color:var(--dourado2)}
 </style>
 </head>
 <body>
@@ -180,6 +197,12 @@ body.noite nav button.ativo{background:#4a3d55;color:var(--dourado2)}
         </blockquote>
         <p class="reflexao" id="diaReflexao"></p>
         <div class="frase" id="diaFrase"></div>
+        <div class="anotacao-box">
+          <h3>O que Jeová me lembrou hoje</h3>
+          <p class="ajuda">Escreva com calma. Fica guardado só neste aparelho.</p>
+          <textarea id="anotacao" placeholder="Hoje eu quero lembrar que..."></textarea>
+          <div class="salvo" id="salvo"></div>
+        </div>
         <div class="acoes">
           <a class="btn btn-ouca" id="btnOuca" href="https://heliadblack-droid.github.io/coletanea/" target="_blank" rel="noopener">▶&nbsp; Ouça também</a>
           <button class="btn btn-fav" id="btnFav" type="button" aria-label="Guardar nos favoritos">♡</button>
@@ -193,10 +216,20 @@ body.noite nav button.ativo{background:#4a3d55;color:var(--dourado2)}
       <p class="ajuda">Toque no que você está sentindo e receba uma palavra para esse momento.</p>
       <div class="sentimentos" id="sentimentos"></div>
 
-      <h2 class="secao">O que Jeová me lembrou hoje</h2>
-      <p class="ajuda">Escreva com calma. Fica guardado só neste aparelho.</p>
-      <textarea id="anotacao" placeholder="Hoje eu quero lembrar que..."></textarea>
-      <div class="salvo" id="salvo"></div>
+      <h2 class="secao">Ou escreva o que você está sentindo</h2>
+      <p class="ajuda">Com as suas palavras — e receba um versículo para esse momento.</p>
+      <form class="emocao-form" id="formEmocao">
+        <input id="inputEmocao" type="text" maxlength="60" autocomplete="off" placeholder="Ex.: quebrado, alegre, sozinho...">
+        <button type="submit">Receber</button>
+      </form>
+      <div class="resultado-emocao oculto" id="resultadoEmocao" aria-live="polite">
+        <p class="acolhimento" id="acolhimentoEmocao"></p>
+        <blockquote class="versiculo">
+          <span id="versiculoEmocao"></span>
+          <span class="ref" id="refEmocao"></span>
+        </blockquote>
+        <button class="btn btn-outra" id="btnOutraEmocao" type="button">Escrever outra emoção</button>
+      </div>
     </section>
 
     <section id="tela-anteriores" class="oculto">
@@ -792,6 +825,71 @@ function marcarSequencia(){
   caixa.classList.remove("oculto");
 }
 marcarSequencia();
+
+
+/* ---- Caixinha de emoção livre: um versículo responde tudo ----
+   Versículos na redação da Tradução do Novo Mundo, reaproveitando os
+   já conferidos nos 30 dias e citações confirmadas (ex.: Jeremias
+   29:11, 12 e Salmo 56:8 em A Sentinela n.º 3 de 2018). */
+const EMOCOES = [
+ {chaves:["quebrado","quebrada","destruido","destruida","despedaçado","despedacado"], dia:9},
+ {chaves:["alegre","feliz","alegria","contente","animado","animada"], dia:27},
+ {chaves:["triste","tristeza","abatido","abatida","pra baixo","para baixo"], dia:9},
+ {chaves:["ansioso","ansiosa","ansiedade","nervoso","nervosa"], dia:10},
+ {chaves:["medo","assustado","assustada","pavor","temor","apavorado","apavorada"], dia:8},
+ {chaves:["cansado","cansada","cansaco","exausto","exausta","esgotado","esgotada"], dia:2},
+ {chaves:["sozinho","sozinha","solidao","abandonado","abandonada"], dia:11},
+ {chaves:["saudade","luto","perdi alguem","perda"], dia:16},
+ {chaves:["raiva","irado","irada","odio","revolta","revoltado","revoltada","magua","magoado","magoada"], dia:19},
+ {chaves:["culpado","culpada","culpa","arrependido","arrependida"], dia:19},
+ {chaves:["envergonhado","envergonhada","vergonha","humilhado","humilhada"], dia:9},
+ {chaves:["doente","doenca","enfermo","enferma","mal de saude"], dia:17},
+ {chaves:["sem forcas","fraco","fraca","fraqueza","sem vigor"], dia:14},
+ {chaves:["desanimado","desanimada","desanimo","querendo desistir","desistir"], dia:6},
+ {chaves:["preocupado","preocupada","preocupacao"], dia:7},
+ {chaves:["grato","grata","gratidao","agradecido","agradecida"], dia:1},
+ {chaves:["em paz","paz","tranquilo","tranquila","calmo","calma"], dia:5},
+ {chaves:["confuso","confusa","perdido","perdida","sem rumo","indeciso","indecisa"], dia:23},
+ {chaves:["dor","doendo","sofrendo","sofrimento","sofrer"], dia:4},
+ {chaves:["chorando","choro","lagrimas","chorar"],
+  versiculo:"“Por favor, recolhe as minhas lágrimas no teu odre. Não estão registradas no teu livro?”",
+  ref:"Salmo 56:8"},
+ {chaves:["sem esperanca","desesperado","desesperada","desespero","sem futuro"],
+  versiculo:"“‘Pois eu sei muito bem o que tenho em mente para vocês’, diz Jeová. ‘Quero que tenham paz, não calamidade. Quero dar a vocês um futuro e uma esperança. E vocês me chamarão e virão a mim em oração, e eu vou escutá-los.’”",
+  ref:"Jeremias 29:11, 12"},
+ {chaves:["estressado","estressada","estresse","sobrecarregado","sobrecarregada","pressao"], dia:7},
+ {chaves:["insonia","sem dormir","nao consigo dormir","acordado","acordada","noite sem sono"], dia:5},
+ {chaves:["perdao","precisando de perdao","perdoar","perdoado","perdoada"], dia:19}
+];
+function normalizar(t){
+  return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+}
+$("formEmocao").addEventListener("submit", e => {
+  e.preventDefault();
+  const texto = normalizar($("inputEmocao").value);
+  if(!texto) return;
+  let achada = null;
+  for(const em of EMOCOES){
+    if(em.chaves.some(c => texto.includes(normalizar(c)))){ achada = em; break; }
+  }
+  /* Fora do banco: consolo amplo, nunca no vácuo (Salmo 34:18) */
+  const fonte = achada || {dia:9};
+  const versiculo = fonte.versiculo || DIAS[fonte.dia].versiculo;
+  const ref = fonte.ref || DIAS[fonte.dia].ref;
+  const nome = (localStorage.getItem("devocional-nome") || "").trim();
+  $("acolhimentoEmocao").textContent = nome
+    ? nome + ", Jeová tem uma palavra para você:"
+    : "Jeová tem uma palavra para você:";
+  $("versiculoEmocao").textContent = versiculo;
+  $("refEmocao").textContent = ref;
+  $("resultadoEmocao").classList.remove("oculto");
+  $("resultadoEmocao").scrollIntoView({behavior:"smooth", block:"center"});
+});
+$("btnOutraEmocao").addEventListener("click", () => {
+  $("inputEmocao").value = "";
+  $("resultadoEmocao").classList.add("oculto");
+  $("inputEmocao").focus();
+});
 
 /* ---- Offline: guarda o app para ler sem internet ---- */
 if("serviceWorker" in navigator){
