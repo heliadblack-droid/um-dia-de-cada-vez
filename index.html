@@ -46,6 +46,11 @@ body.noite .saudacao{color:#fbeed3}
 .data{color:var(--suave);font-size:14px;text-transform:capitalize}
 .frase-motivacional{margin:14px auto 2px;max-width:440px;font-family:Georgia,serif;font-style:italic;font-size:16.5px;line-height:1.55;color:var(--vinho);background:linear-gradient(135deg,rgba(245,197,66,.20),rgba(201,111,74,.12));border:1px solid rgba(233,161,59,.30);border-radius:18px;padding:13px 18px}
 body.noite .frase-motivacional{color:var(--dourado2);background:linear-gradient(135deg,rgba(245,197,66,.14),rgba(201,111,74,.16));border-color:rgba(245,197,66,.30)}
+
+.sequencia{margin:14px auto 0;max-width:440px;background:linear-gradient(135deg,rgba(122,143,106,.20),rgba(245,197,66,.18));border:1px solid rgba(122,143,106,.35);border-radius:18px;padding:12px 18px;font-size:14.5px;line-height:1.55;color:var(--texto)}
+.sequencia strong{color:var(--salvia2)}
+body.noite .sequencia{color:#f7ead9;background:linear-gradient(135deg,rgba(122,143,106,.25),rgba(245,197,66,.12));border-color:rgba(245,197,66,.30)}
+body.noite .sequencia strong{color:#b9d3a8}
 .personalizar{margin-top:8px;border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:700;color:var(--terracota);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px 8px}
 body.noite .personalizar{color:var(--dourado2)}
 .nome-form{margin:10px auto 0;max-width:340px;display:flex;gap:8px}
@@ -155,6 +160,7 @@ body.noite nav button.ativo{background:#4a3d55;color:var(--dourado2)}
     <div class="saudacao" id="saudacao">Bom dia</div>
     <div class="data" id="dataHoje"></div>
     <div class="frase-motivacional" id="fraseMotivacional" aria-live="polite"></div>
+    <div class="sequencia oculto" id="sequencia" aria-live="polite"></div>
     <button class="personalizar" id="btnPersonalizar" type="button">Quer seu nome aqui? Toque para personalizar</button>
     <form class="nome-form oculto" id="formNome">
       <input id="inputNome" type="text" maxlength="30" autocomplete="given-name" placeholder="Como quer ser chamado?">
@@ -223,7 +229,7 @@ body.noite nav button.ativo{background:#4a3d55;color:var(--dourado2)}
 
 <script>
 "use strict";
-/* Amostra de 7 dias para aprovação de voz. Versículos conferidos na
+/* 30 dias girando pela data. Versículos conferidos na
    redação da Tradução do Novo Mundo (edição brasileira), em citações
    de publicações TJ — não é paráfrase nem outra tradução. */
 const DIAS = [
@@ -269,6 +275,145 @@ const DIAS = [
   reflexao:"Perseverar não é nunca cansar; é continuar mesmo com cansaço, no ritmo que dá. Jeová vê cada esforço pequeno que ninguém mais vê: a oração curta, o passo devagar, a decisão de não desistir. A colheita tem tempo certo, e ele não se esquece de quem segue firme com o coração nele.",
   frase:"Não desista de você: Jeová segura a sua mão.",
   faixa:"Faixa 7 da coletânea — “Não Desista de Você”"}
+ ,{tema:"Ansiedade", titulo:"Lance o fardo sobre Jeová",
+  versiculo:"“Lance seu fardo sobre Jeová, e ele amparará você. Nunca permitirá que o justo venha a cair.”",
+  ref:"Salmo 55:22",
+  reflexao:"Tem peso que não foi feito para você carregar sozinho o dia inteiro. Jeová não pede que você seja forte o tempo todo; ele convida você a lançar o fardo sobre ele, em oração, com sinceridade. Faça isso hoje, um peso de cada vez, e perceba como o coração fica mais leve quando quem sustenta é Jeová.",
+  frase:"Meu fardo está nas mãos de Jeová.",
+  faixa:"Faixa 9 da coletânea — “Confiança”"},
+ {tema:"Coragem", titulo:"Não tenha medo, estou com você",
+  versiculo:"“Não tenha medo, pois estou com você. Não fique ansioso, pois eu sou o seu Deus. Vou fortalecê-lo, sim, vou ajudá-lo. Vou segurá-lo firmemente com a minha mão direita de justiça.”",
+  ref:"Isaías 41:10",
+  reflexao:"O medo diminui quando a gente lembra quem está do nosso lado. Jeová não promete um caminho sem dificuldades, mas promete a presença dele em cada passo. Se hoje algo te assusta, respire fundo e repita essa promessa no coração: você não está sozinho, e a mão dele segura você firmemente.",
+  frase:"Com Jeová ao meu lado, eu sigo sem medo.",
+  faixa:"Faixa 7 da coletânea — “Não Desista de Você”"},
+ {tema:"Consolo", titulo:"Perto do coração quebrantado",
+  versiculo:"“Jeová está perto dos que têm coração quebrantado, ele salva os que têm espírito esmagado.”",
+  ref:"Salmo 34:18",
+  reflexao:"Nos dias em que o coração parece quebrado, Jeová não se afasta: ele chega mais perto. Ele entende a dor que ninguém vê e trata com carinho quem está com o espírito esmagado. Se hoje você só conseguir chorar e orar baixinho, saiba que isso já é muito — e que ele está bem aí, do seu lado.",
+  frase:"Jeová está perto, mesmo na dor.",
+  faixa:"Faixa 7 da coletânea — “Não Desista de Você”"},
+ {tema:"Ansiedade", titulo:"Ele cuida de você",
+  versiculo:"“Lancem sobre ele toda a sua ansiedade, porque ele cuida de vocês.”",
+  ref:"1 Pedro 5:7",
+  reflexao:"Ansiedade guardada por dentro só cresce. Jeová convida você a lançar sobre ele toda ela — não só um pedaço, toda. E o motivo é simples e lindo: ele cuida de você. Hoje, em oração, entregue uma preocupação de cada vez e descanse nesse cuidado que nunca falha.",
+  frase:"Entrego a ansiedade a quem cuida de mim.",
+  faixa:"Faixa 9 da coletânea — “Confiança”"},
+ {tema:"Presença de Jeová", titulo:"Nunca abandonado",
+  versiculo:"“Eu nunca deixarei você e nunca o abandonarei.”",
+  ref:"Hebreus 13:5",
+  reflexao:"Pessoas podem falhar, planos podem mudar, mas a promessa de Jeová permanece: ele nunca deixa você. Nos dias de solidão, lembre que a presença dele não depende do seu humor nem da sua força. Ele fica. E quem tem Jeová por perto nunca está realmente sozinho.",
+  frase:"Jeová nunca me deixa. Nunca.",
+  faixa:"Faixa 6 da coletânea — “Volta Pra Casa”"},
+ {tema:"Coragem", titulo:"Seja corajoso e forte",
+  versiculo:"“Não lhe ordenei que seja corajoso e forte? Não fique apavorado nem tenha medo, pois Jeová, seu Deus, estará com você aonde quer que você for.”",
+  ref:"Josué 1:9",
+  reflexao:"Coragem não é ausência de medo; é dar o passo mesmo com o coração acelerado, confiando em quem vai junto. Jeová estará com você aonde quer que você for — no trabalho, em casa, na reunião, no caminho difícil. Hoje, dê o próximo passo com ele ao seu lado.",
+  frase:"Coragem: Jeová vai comigo.",
+  faixa:"Faixa 7 da coletânea — “Não Desista de Você”"},
+ {tema:"Refúgio", titulo:"Ajuda prontamente disponível",
+  versiculo:"“Deus é nosso refúgio e nossa força, uma ajuda encontrada prontamente em tempos de aflição.”",
+  ref:"Salmo 46:1",
+  reflexao:"Quando a aflição aperta, a gente procura um lugar seguro para respirar. Jeová é esse refúgio: não distante, mas prontamente disponível, bem na hora da necessidade. Corra para ele em oração hoje e descanse um pouco na força dele, antes de tentar resolver tudo sozinho.",
+  frase:"Jeová é o meu refúgio e a minha força.",
+  faixa:"Faixa 1 da coletânea — “Um Dia de Cada Vez”"},
+ {tema:"Força", titulo:"Força para todas as coisas",
+  versiculo:"“Para todas as coisas tenho força graças àquele que me dá o poder.”",
+  ref:"Filipenses 4:13",
+  reflexao:"A força que Jeová dá não é para fazer tudo de uma vez, mas para atravessar cada coisa no seu tempo: o dia de trabalho, a noite difícil, a espera longa. Se hoje você se sente sem vigor, peça essa força a ele. Ele dá com generosidade a quem confia.",
+  frase:"A força de hoje vem de Jeová.",
+  faixa:"Faixa 7 da coletânea — “Não Desista de Você”"},
+ {tema:"Cuidado", titulo:"Nada me faltará",
+  versiculo:"“Jeová é o meu Pastor. Nada me faltará.”",
+  ref:"Salmo 23:1",
+  reflexao:"Um pastor conhece cada ovelha pelo nome e percebe quando uma está cansada. É assim que Jeová cuida de você: de perto, com atenção, suprindo o necessário no tempo certo. Hoje, descanse nessa certeza simples e poderosa: com Jeová como Pastor, nada do que você realmente precisa vai faltar.",
+  frase:"Jeová cuida de mim como um Pastor.",
+  faixa:"Faixa 1 da coletânea — “Um Dia de Cada Vez”"},
+ {tema:"Ressurreição", titulo:"A esperança de rever quem amamos",
+  versiculo:"“E eu tenho esperança em Deus, esperança que esses homens também têm, de que haverá uma ressurreição tanto de justos como de injustos.”",
+  ref:"Atos 24:15",
+  reflexao:"A saudade de quem dormiu na morte dói, mas não é uma despedida para sempre. Jeová prometeu a ressurreição, e ele cumpre tudo o que promete. Guardar essa esperança no coração transforma o luto em espera confiante: um dia, o abraço vai acontecer de novo, sem dor e sem separação.",
+  frase:"Até logo — Jeová prometeu o reencontro.",
+  faixa:"Faixa 10 da coletânea — “Até Logo”"},
+ {tema:"Novo mundo", titulo:"Ninguém dirá: estou doente",
+  versiculo:"“E nenhum habitante dirá: ‘Estou doente.’ O povo que mora nesta terra terá o seu erro perdoado.”",
+  ref:"Isaías 33:24",
+  reflexao:"Imagine acordar num mundo onde ninguém diz “estou doente”. Essa é a promessa de Jeová para o novo mundo: saúde plena, perdão e vida em paz. Nos dias em que o corpo pesa, essa esperança renova o coração. O que hoje dói não vai durar para sempre.",
+  frase:"No novo mundo, a dor terá fim.",
+  faixa:"Faixa 3 da coletânea — “Novo Mundo”"},
+ {tema:"Sabedoria", titulo:"Peça sabedoria a Jeová",
+  versiculo:"“Portanto, se falta sabedoria a algum de vocês, que ele persista em pedi-la a Deus — pois ele dá a todos generosamente, sem censurar —, e ela lhe será dada.”",
+  ref:"Tiago 1:5",
+  reflexao:"Nem sempre a gente sabe o que fazer, e tudo bem admitir isso. Jeová não censura quem pede sabedoria; ele dá generosamente. Antes de decidir hoje, pare um instante, ore pedindo direção e observe como ele clareia o caminho, um passo de cada vez.",
+  frase:"Jeová dá sabedoria a quem pede.",
+  faixa:"Faixa 5 da coletânea — “Felicidade Eterna”"},
+ {tema:"Perdão", titulo:"Bondade que perdoa",
+  versiculo:"“Mas sejam bondosos uns com os outros, ternamente compassivos, perdoando liberalmente uns aos outros, assim como Deus os perdoou liberalmente por Cristo.”",
+  ref:"Efésios 4:32",
+  reflexao:"Perdoar nem sempre é fácil, mas é um caminho de paz para o coração. Jeová nos perdoou liberalmente, e esse amor nos ensina a tratar os outros com bondade e compaixão. Hoje, se houver alguém para perdoar — ou para pedir perdão —, dê esse passo com calma. A família espiritual floresce assim.",
+  frase:"Perdoar liberta o coração.",
+  faixa:"Faixa 4 da coletânea — “Família Espiritual”"},
+ {tema:"Confiança", titulo:"Entregue o seu caminho",
+  versiculo:"“Entregue o seu caminho a Jeová; confie nele, e ele agirá em seu favor.”",
+  ref:"Salmo 37:5",
+  reflexao:"Entregar o caminho a Jeová é mais do que pedir ajuda numa emergência: é confiar a ele a direção da vida, dia após dia. Ele age em favor de quem confia, no tempo certo e do melhor jeito. Hoje, entregue os planos, os medos e as esperas — e caminhe em paz.",
+  frase:"Meu caminho está nas mãos de Jeová.",
+  faixa:"Faixa 9 da coletânea — “Confiança”"},
+ {tema:"Oração", titulo:"Perto de quem o invoca",
+  versiculo:"“Jeová está perto de todos os que o invocam, de todos os que o invocam em verdade.”",
+  ref:"Salmo 145:18",
+  reflexao:"Você não precisa gritar para ser ouvido por Jeová. Ele está perto de quem o invoca em verdade, com coração sincero. A oração de hoje, mesmo curta e simples, chega até ele. Fale com ele como quem fala com um Pai amoroso que sempre escuta.",
+  frase:"Jeová escuta cada oração sincera.",
+  faixa:"Faixa 1 da coletânea — “Um Dia de Cada Vez”"},
+ {tema:"Reunião", titulo:"Encorajando uns aos outros",
+  versiculo:"“E pensemos uns nos outros para nos estimular ao amor e às boas obras, não deixando de nos reunir, como é costume de alguns, mas nos encorajando uns aos outros, e ainda mais ao passo que vocês veem chegar o dia.”",
+  ref:"Hebreus 10:24, 25",
+  reflexao:"A reunião é um presente: um lugar para receber encorajamento e também para oferecer. Às vezes, uma palavra sua depois da reunião é exatamente o que um irmão precisava ouvir. Não deixe de se reunir — a família espiritual se fortalece quando está junta, e Jeová abençoa esse esforço.",
+  frase:"Juntos, somos mais fortes.",
+  faixa:"Faixa 4 da coletânea — “Família Espiritual”"},
+ {tema:"Palavra de Jeová", titulo:"Luz para o caminho",
+  versiculo:"“Tua palavra é lâmpada para o meu pé, e luz para o meu caminho.”",
+  ref:"Salmo 119:105",
+  reflexao:"Quando o caminho parece escuro, a Palavra de Jeová acende a luz bem onde o pé vai pisar. Não é preciso enxergar a estrada inteira; basta luz para o próximo passo. Reserve um momento hoje para ler a Bíblia com calma e deixar Jeová guiar o seu dia.",
+  frase:"A Palavra de Jeová ilumina meu passo.",
+  faixa:"Faixa 2 da coletânea — “Bolsa no Ombro”"},
+ {tema:"Sem medo", titulo:"Jeová é a minha luz",
+  versiculo:"“Jeová é a minha luz e a minha salvação. De quem terei medo? Jeová é a fortaleza da minha vida. De quem terei pavor?”",
+  ref:"Salmo 27:1",
+  reflexao:"Com Jeová como luz e fortaleza, o medo perde a força. Não porque os problemas somem, mas porque você sabe quem guarda a sua vida. Hoje, quando a insegurança bater, lembre dessa verdade e siga de cabeça erguida: a sua fortaleza é Jeová.",
+  frase:"Jeová é a minha fortaleza.",
+  faixa:"Faixa 9 da coletânea — “Confiança”"},
+ {tema:"Mão de Jeová", titulo:"Ele segura a sua mão",
+  versiculo:"“Pois eu, Jeová, seu Deus, seguro a sua mão direita; sou aquele que lhe diz: ‘Não tenha medo. Eu o ajudarei.’”",
+  ref:"Isaías 41:13",
+  reflexao:"Imagine Jeová segurando a sua mão e dizendo baixinho: “Não tenha medo. Eu o ajudarei.” É exatamente isso que ele promete. Nos momentos em que você se sente pequeno diante do problema, lembre que a mão dele é maior — e ele não solta a sua.",
+  frase:"Jeová segura a minha mão.",
+  faixa:"Faixa 7 da coletânea — “Não Desista de Você”"},
+ {tema:"Achegar-se a Jeová", titulo:"Um passo em direção a ele",
+  versiculo:"“Acheguem-se a Deus, e ele se achegará a vocês.”",
+  ref:"Tiago 4:8",
+  reflexao:"Jeová não está longe esperando você ficar perfeito para se aproximar. Um passo sincero em direção a ele — uma oração, uma reunião, uma mudança pequena — e ele se achega a você. Hoje é um ótimo dia para dar esse passo, do jeito que você está.",
+  frase:"Um passo para Jeová, e ele se achega.",
+  faixa:"Faixa 6 da coletânea — “Volta Pra Casa”"},
+ {tema:"Alegria", titulo:"A alegria que fortalece",
+  versiculo:"“Não fiquem tristes, pois a alegria que vem de Jeová é a fortaleza de vocês.”",
+  ref:"Neemias 8:10",
+  reflexao:"A alegria que vem de Jeová não depende de tudo estar perfeito; ela nasce da confiança nele e vira força para continuar. Mesmo num dia comum, há motivos para sorrir: o cuidado dele, a família espiritual, a esperança do novo mundo. Deixe essa alegria fortalecer você hoje.",
+  frase:"A alegria de Jeová me fortalece.",
+  faixa:"Faixa 5 da coletânea — “Felicidade Eterna”"},
+ {tema:"Oração", titulo:"Derrame o coração",
+  versiculo:"“Confie sempre nele, ó povo. Derramem o coração diante dele. Deus é um refúgio para nós.”",
+  ref:"Salmo 62:8",
+  reflexao:"Jeová não quer orações ensaiadas; ele quer o seu coração derramado diante dele, do jeito que está: alegre, cansado, confuso ou grato. Ele é um refúgio seguro para todos os sentimentos. Hoje, fale tudo para ele, sem esconder nada, e descanse nesse refúgio.",
+  frase:"Meu coração está seguro em Jeová.",
+  faixa:"Faixa 9 da coletânea — “Confiança”"},
+ {tema:"Companhia", titulo:"Melhor dois do que um",
+  versiculo:"“Melhor dois do que um… Pois, se um deles cai, o outro pode ajudar seu companheiro a se levantar.”",
+  ref:"Eclesiastes 4:9, 10",
+  reflexao:"Jeová nos fez para caminhar acompanhados. Na família espiritual, quando um cai, o outro ajuda a levantar — e amanhã pode ser o contrário. Se hoje você precisa de ajuda, peça sem vergonha. Se está forte, olhe ao redor: talvez alguém precise da sua mão estendida.",
+  frase:"Na família espiritual, um levanta o outro.",
+  faixa:"Faixa 4 da coletânea — “Família Espiritual”"}
+
 ];
 
 const $ = id => document.getElementById(id);
@@ -379,7 +524,7 @@ function cartaoDia(i){
 }
 function montarListas(){
   const ant = $("listaAnteriores"); ant.innerHTML = "";
-  for(let k=1;k<DIAS.length;k++) ant.appendChild(cartaoDia((indiceHoje - k + DIAS.length) % DIAS.length));
+  for(let k=1;k<Math.min(DIAS.length,15);k++) ant.appendChild(cartaoDia((indiceHoje - k + DIAS.length) % DIAS.length));
   const favBox = $("listaFavoritos"); favBox.innerHTML = "";
   const favs = favoritos();
   if(!favs.length){
@@ -616,6 +761,44 @@ $("btnCompartilhar").addEventListener("click", async () => {
     btn.disabled = false; btn.innerHTML = rotulo;
   }
 });
+
+/* ---- Sequência gentil: marca o dia ao abrir, sem culpa se faltar ---- */
+function chaveDiaLocal(d){
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function marcarSequencia(){
+  let lidos = [];
+  try{ lidos = JSON.parse(localStorage.getItem("devocional-dias-lidos") || "[]"); }catch(e){}
+  const hojeChave = chaveDiaLocal(hoje);
+  const jaLidoHoje = lidos.includes(hojeChave);
+  if(!jaLidoHoje){ lidos.push(hojeChave); localStorage.setItem("devocional-dias-lidos", JSON.stringify(lidos)); }
+  const conjunto = new Set(lidos);
+  let sequencia = 0;
+  const cursor = new Date(hoje);
+  while(conjunto.has(chaveDiaLocal(cursor))){
+    sequencia++;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  const ontem = new Date(hoje); ontem.setDate(ontem.getDate() - 1);
+  const faltouOntem = lidos.length > 1 && !conjunto.has(chaveDiaLocal(ontem));
+  const total = lidos.length;
+  let msg;
+  if(total === 1) msg = "🌱 <strong>Primeiro dia!</strong> Que bom começar com você. Um dia de cada vez.";
+  else if(faltouOntem && !jaLidoHoje) msg = "💛 <strong>Que bom te ver de novo!</strong> Sem culpa por ontem — hoje é um novo dia com Jeová. Já são " + total + " dias de devocional.";
+  else if(sequencia >= 2) msg = "☀️ <strong>" + sequencia + " dias seguidos</strong> começando com Jeová · " + total + " dias no total. Continue, no seu ritmo.";
+  else msg = "☀️ Já são <strong>" + total + " dias</strong> de devocional. Um dia de cada vez, com Jeová.";
+  const caixa = $("sequencia");
+  caixa.innerHTML = msg;
+  caixa.classList.remove("oculto");
+}
+marcarSequencia();
+
+/* ---- Offline: guarda o app para ler sem internet ---- */
+if("serviceWorker" in navigator){
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
 </script>
 </body>
 </html>

@@ -1,0 +1,73 @@
+// Service Worker do devocional "Um Dia de Cada Vez" — leitura offline.
+//
+// Mesmo padrão da coletânea:
+// - index.html / navegação / manifest / ícones: NETWORK-FIRST. Online, sempre
+//   busca a versão nova no servidor (mudança entra sozinha, sem reinstalar);
+//   a cópia em cache só é usada sem internet, pra ler offline.
+// - sw.js: nunca interceptado, nunca em cache.
+// O conteúdo dos 30 dias vai dentro do próprio index.html, então guardar o
+// esqueleto já guarda todos os dias, frases e a anotação fica no aparelho.
+
+var SHELL_CACHE = 'devocional-shell-v1';
+var SHELL_FILES = ['index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+
+self.addEventListener('install', function (event) {
+  event.waitUntil(
+    caches.open(SHELL_CACHE)
+      .then(function (cache) { return cache.addAll(SHELL_FILES); })
+      .catch(function () {})
+      .then(function () { return self.skipWaiting(); })
+  );
+});
+
+self.addEventListener('activate', function (event) {
+  event.waitUntil(
+    caches.keys().then(function (names) {
+      return Promise.all(names.map(function (name) {
+        if (name !== SHELL_CACHE) return caches.delete(name);
+      }));
+    }).then(function () { return self.clients.claim(); })
+  );
+});
+
+function isShell(pathname) {
+  return /\/(index\.html|manifest\.webmanifest|icon-(180|192|512)\.png)$/.test(pathname) ||
+    pathname.endsWith('/');
+}
+
+self.addEventListener('fetch', function (event) {
+  var request = event.request;
+  if (request.method !== 'GET') return;
+
+  var url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  // O próprio sw.js: rede sempre, sem cache, sem interceptar.
+  if (/\/sw\.js$/.test(url.pathname)) return;
+
+  // Esqueleto do app: network-first (versão nova sempre que houver internet),
+  // cache apenas como fallback pra abrir e ler offline.
+  if (request.mode === 'navigate' || isShell(url.pathname)) {
+    var key = request.mode === 'navigate' ? 'index.html' : url.pathname;
+    event.respondWith(
+      fetch(request).then(function (response) {
+        if (response && response.ok) {
+          var copy = response.clone();
+          caches.open(SHELL_CACHE).then(function (cache) { cache.put(key, copy); });
+        }
+        return response;
+      }).catch(function () {
+        return caches.open(SHELL_CACHE).then(function (cache) {
+          return cache.match(key, { ignoreSearch: true });
+        }).then(function (cached) {
+          if (cached) return cached;
+          return new Response('Sem internet no momento. Abra o app conectado uma vez para ele ficar guardado no aparelho.', {
+            status: 503,
+            headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+          });
+        });
+      })
+    );
+  }
+  // Qualquer outra coisa: comportamento normal do navegador.
+});
