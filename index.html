@@ -2838,7 +2838,7 @@ const JA_LIDO_HOJE_ANTES = (() => {
 function saudacaoPorHora(){
   const h = hoje.getHours();
   let base = "Boa noite";
-  if(h >= 5 && h < 12) base = "Bom dia";
+  if(h >= 4 && h < 12) base = "Bom dia";
   else if(h >= 12 && h < 18) base = "Boa tarde";
   const nome = (localStorage.getItem("devocional-nome") || "").trim();
   return nome ? base + ", " + nome : base;
