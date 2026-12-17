@@ -184,48 +184,48 @@ body.noite nav button.ativo{background:#4a3d55;color:var(--dourado2)}
 
 <script>
 "use strict";
-/* Amostra de 7 dias para aprovação de voz. ATENÇÃO: conferir a redação
-   exata de cada versículo na Tradução do Novo Mundo (JW Library)
-   antes de publicar — não fechar de memória. */
+/* Amostra de 7 dias para aprovação de voz. Versículos conferidos na
+   redação da Tradução do Novo Mundo (edição brasileira), em citações
+   de publicações TJ — não é paráfrase nem outra tradução. */
 const DIAS = [
  {tema:"Confiança", titulo:"Entregar sem medo",
-  versiculo:"“Confie em Jeová de todo o seu coração e não se apoie no seu próprio entendimento.”",
+  versiculo:"“Confie em Jeová de todo o seu coração; não confie no seu próprio entendimento.”",
   ref:"Provérbios 3:5",
   reflexao:"Tem dia em que a gente tenta resolver tudo por conta própria e o cansaço só aumenta. Confiar em Jeová não é fechar os olhos para os problemas; é lembrar que você não carrega o dia nas costas sem ajuda. Faça a sua parte com calma, entregue o resto em oração e descanse o coração. Quem confia nele nunca caminha sem direção.",
   frase:"Hoje, eu entrego e descanso: Jeová cuida de mim.",
   faixa:"Faixa 9 da coletânea — “Confiança”"},
  {tema:"Gratidão", titulo:"Obrigado pelas pequenas coisas",
-  versiculo:"“Deem graças por tudo. Essa é a vontade de Deus para vocês em união com Cristo Jesus.”",
+  versiculo:"“Deem graças por todas as coisas. Essa é a vontade de Deus para vocês em Cristo Jesus.”",
   ref:"1 Tessalonicenses 5:18",
   reflexao:"Nem todo dia traz uma grande notícia, mas todo dia traz alguma coisa boa escondida: um cuidado, uma conversa, um momento de paz. Quando a gente agradece pelas pequenas coisas, o coração percebe o quanto Jeová já tem feito. A gratidão não apaga a dor, mas muda o jeito de olhar para o dia.",
   frase:"Obrigado, Jeová, pelo cuidado de hoje.",
   faixa:"Faixa 8 da coletânea — “Gratidão”"},
  {tema:"Cansaço", titulo:"Força para continuar",
-  versiculo:"“Os que esperam em Jeová recuperarão as forças. Voarão alto como águias.”",
+  versiculo:"“Mas os que esperam em Jeová recuperarão as forças. Voarão alto como as águias. Correrão e não ficarão exaustos; andarão e não se cansarão.”",
   ref:"Isaías 40:31",
   reflexao:"Se hoje o corpo acordou pesado, não se cobre como se fosse um dia comum. Jeová conhece os seus altos e baixos e não espera de você mais do que você pode dar. Esperar nele também é descansar sem culpa, sabendo que a força volta no tempo certo. Um dia de cada vez, sem pressa e sem vergonha de parar.",
   frase:"Descansar também é confiar em Jeová.",
   faixa:"Faixa 1 da coletânea — “Um Dia de Cada Vez”"},
  {tema:"Família espiritual", titulo:"Ninguém caminha sozinho",
-  versiculo:"“Vejam como é bom e agradável irmãos viverem juntos em união!”",
+  versiculo:"“Vejam! Como é bom, como é agradável irmãos viverem juntos em união!”",
   ref:"Salmo 133:1",
   reflexao:"Jeová nos deu uma família espiritual para os dias bons e, principalmente, para os dias difíceis. Uma mensagem, uma oração, uma visita curta: são jeitos simples de ele cuidar da gente por meio dos irmãos. Se hoje você estiver sem forças, deixe alguém segurar a sua mão. E quando estiver forte, seja você esse abraço para outra pessoa.",
   frase:"Na família espiritual, ninguém fica para trás.",
   faixa:"Faixa 4 da coletânea — “Família Espiritual”"},
  {tema:"Novo mundo", titulo:"A esperança que renova",
-  versiculo:"“Ele enxugará dos seus olhos toda lágrima, e não haverá mais morte, nem tristeza, nem choro, nem dor.”",
+  versiculo:"“Ele enxugará dos seus olhos toda lágrima, e não haverá mais morte, nem haverá mais tristeza, nem choro, nem dor. As coisas anteriores já passaram.”",
   ref:"Apocalipse 21:4",
   reflexao:"A esperança do novo mundo não é um sonho distante para esquecer o presente; é a certeza de que a dor de hoje não é o fim da história. Jeová prometeu um tempo sem doença, sem separação e sem lágrimas. Guardar essa promessa no coração dá força para atravessar os dias difíceis sem perder a alegria.",
   frase:"O melhor ainda está por vir, e Jeová prometeu.",
   faixa:"Faixa 3 da coletânea — “Novo Mundo”"},
  {tema:"Oração", titulo:"Falar com Jeová acalma",
-  versiculo:"“Não fiquem ansiosos por coisa alguma, mas em tudo tornem os seus pedidos conhecidos a Deus; e a paz de Deus guardará o seu coração.”",
+  versiculo:"“Não fiquem ansiosos por causa de coisa alguma, mas em tudo, por orações e súplicas, junto com agradecimentos, tornem os seus pedidos conhecidos a Deus; e a paz de Deus, que está além de toda compreensão, guardará o seu coração e a sua mente por meio de Cristo Jesus.”",
   ref:"Filipenses 4:6, 7",
   reflexao:"A ansiedade faz barulho por dentro, mas a oração coloca cada preocupação no lugar certo: nas mãos de Jeová. Você não precisa de palavras bonitas nem de força para orar; basta falar com sinceridade, do jeito que está. A paz dele não depende de tudo se resolver na hora — ela guarda o coração enquanto a gente espera.",
   frase:"Em oração, meu coração encontra paz.",
   faixa:"Faixa 6 da coletânea — “Volta Pra Casa”"},
  {tema:"Não desistir", titulo:"Continue, no seu ritmo",
-  versiculo:"“Não desistamos de fazer o que é bom, pois colheremos no tempo devido, se não desanimarmos.”",
+  versiculo:"“Assim, não desistamos de fazer o que é bom, pois colheremos no tempo devido, se não desanimarmos.”",
   ref:"Gálatas 6:9",
   reflexao:"Perseverar não é nunca cansar; é continuar mesmo com cansaço, no ritmo que dá. Jeová vê cada esforço pequeno que ninguém mais vê: a oração curta, o passo devagar, a decisão de não desistir. A colheita tem tempo certo, e ele não se esquece de quem segue firme com o coração nele.",
   frase:"Não desista de você: Jeová segura a sua mão.",
