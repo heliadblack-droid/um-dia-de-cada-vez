@@ -47,10 +47,23 @@ body.noite .saudacao{color:#fbeed3}
 .frase-motivacional{margin:14px auto 2px;max-width:440px;font-family:Georgia,serif;font-style:italic;font-size:16.5px;line-height:1.55;color:var(--vinho);background:linear-gradient(135deg,rgba(245,197,66,.20),rgba(201,111,74,.12));border:1px solid rgba(233,161,59,.30);border-radius:18px;padding:13px 18px}
 body.noite .frase-motivacional{color:var(--dourado2);background:linear-gradient(135deg,rgba(245,197,66,.14),rgba(201,111,74,.16));border-color:rgba(245,197,66,.30)}
 
-.sequencia{margin:14px auto 0;max-width:440px;background:linear-gradient(135deg,rgba(122,143,106,.20),rgba(245,197,66,.18));border:1px solid rgba(122,143,106,.35);border-radius:18px;padding:12px 18px;font-size:14.5px;line-height:1.55;color:var(--texto)}
+.sequencia{margin:14px auto 0;max-width:440px;background:linear-gradient(135deg,rgba(122,143,106,.20),rgba(245,197,66,.18));border:1px solid rgba(122,143,106,.35);border-radius:18px;padding:14px 18px;font-size:14.5px;line-height:1.55;color:var(--texto)}
 .sequencia strong{color:var(--salvia2)}
 body.noite .sequencia{color:#f7ead9;background:linear-gradient(135deg,rgba(122,143,106,.25),rgba(245,197,66,.12));border-color:rgba(245,197,66,.30)}
 body.noite .sequencia strong{color:#b9d3a8}
+/* ---- Celebração diária: todo dia é um marco ---- */
+.jornada-titulo{font-family:Georgia,serif;font-size:18.5px;font-weight:600;line-height:1.35;color:var(--vinho)}
+body.noite .jornada-titulo{color:#fbeed3}
+.jornada-frase{font-family:Georgia,serif;font-style:italic;font-size:15px;line-height:1.55;margin-top:4px;color:#5a4436}
+body.noite .jornada-frase{color:#efe0cd}
+.jornada-nota{font-size:13px;line-height:1.5;margin-top:6px;color:var(--suave)}
+body.noite .jornada-nota{color:#d9c3ae}
+.sequencia.marco{background:linear-gradient(140deg,rgba(245,197,66,.38),rgba(201,111,74,.20) 55%,rgba(122,143,106,.26));border:2px solid var(--dourado);box-shadow:0 12px 30px rgba(233,161,59,.28);padding:18px 20px}
+.sequencia.marco .jornada-titulo{font-size:21px}
+.sequencia.marco .jornada-frase{font-size:16px}
+.jornada-marco{font-weight:700;font-size:14.5px;line-height:1.5;margin-top:8px;color:var(--terracota)}
+body.noite .sequencia.marco{background:linear-gradient(140deg,rgba(245,197,66,.24),rgba(201,111,74,.22) 55%,rgba(122,143,106,.30));border-color:var(--dourado2)}
+body.noite .jornada-marco{color:var(--dourado2)}
 .personalizar{margin-top:8px;border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:700;color:var(--terracota);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px 8px}
 body.noite .personalizar{color:var(--dourado2)}
 .nome-form{margin:10px auto 0;max-width:340px;display:flex;gap:8px}
@@ -2690,6 +2703,7 @@ $("formNome").addEventListener("submit", e => {
   else localStorage.removeItem("devocional-nome");
   $("formNome").classList.add("oculto");
   atualizarSaudacao();
+  marcarSequencia();
 });
 $("dataHoje").textContent = hoje.toLocaleDateString("pt-BR",
   {weekday:"long", day:"numeric", month:"long", year:"numeric"});
@@ -2897,17 +2911,67 @@ $("btnCompartilhar").addEventListener("click", async () => {
   }
 });
 
-/* ---- Sequência gentil: marca o dia ao abrir, sem culpa se faltar ---- */
+/* ---- Celebração diária: todo dia é um marco ----
+   Reaproveita os dias lidos da sequência gentil: a contagem é o número
+   de dias distintos de leitura, só soma e nunca zera nem pune se faltar.
+   A celebração é nossa — sem colocar palavra na boca de Jeová. */
+const FRASES_VITORIA = [
+ "Mais um amanhecer com Jeová. Isso já é vitória.",
+ "Você voltou. E voltar é o que mantém a fé viva.",
+ "Hoje você escolheu começar com Jeová. Que escolha bonita.",
+ "Um dia de cada vez — e hoje esse dia chegou.",
+ "Sua constância silenciosa também é uma forma de adoração.",
+ "Jeová caminhou com você até aqui. E continua do seu lado.",
+ "Pequenos passos, feitos com fé, viram uma grande jornada.",
+ "Você abriu espaço para Jeová no seu dia. Isso importa.",
+ "A fé cresce assim: um amanhecer de cada vez.",
+ "Hoje, de novo, você disse sim para Jeová.",
+ "Não foi sorte: foi você voltando, dia após dia.",
+ "Cada dia com Jeová é um tijolinho na sua fé.",
+ "Você está construindo algo eterno, um dia de cada vez.",
+ "O coração que busca Jeová nunca volta de mãos vazias.",
+ "Mais um dia guardado no coração de Jeová — e no seu.",
+ "Sua perseverança de hoje pode inspirar alguém amanhã.",
+ "Começar com Jeová muda o tom de tudo o que vem depois.",
+ "Você não desistiu. Isso, por si só, já é um testemunho.",
+ "Jeová se alegra com quem o busca de coração sincero.",
+ "Hoje a sua fé amanheceu junto com você.",
+ "Um passo de cada vez, sempre na direção certa.",
+ "A jornada é longa, mas você não caminha sozinho.",
+ "Voltar para Jeová é sempre uma decisão vencedora.",
+ "Seu dia já começou melhor: começou com ele.",
+ "A constância de hoje é a força de amanhã.",
+ "Jeová vê cada esforço seu, mesmo os que ninguém nota.",
+ "Mais um dia de mãos dadas com Jeová. Segue firme.",
+ "Você está exatamente onde precisa estar: perto dele.",
+ "A fé que se renova todo dia não se apaga fácil.",
+ "Hoje você plantou de novo. Jeová cuida da colheita.",
+ "Que bonito é ver você continuando, no seu ritmo.",
+ "Cada amanhecer com Jeová é um presente que você abriu.",
+ "Sua história com Jeová ganhou mais um capítulo hoje.",
+ "Não subestime o poder de simplesmente continuar.",
+ "Você chegou até aqui com Jeová. Imagine onde ainda vai chegar.",
+ "Um dia de cada vez, com Jeová, você chega lá."
+];
+const MARCOS_JORNADA = {
+ 7:"✨ Marco de 7 dias: uma semana inteira de amanheceres com Jeová.",
+ 30:"✨ Marco de 30 dias: um mês caminhando, um dia de cada vez.",
+ 100:"✨ Marco de 100 dias: sua constância virou um testemunho silencioso.",
+ 366:"✨ Marco de 366 dias: um ano inteiro de mãos dadas com Jeová."
+};
 function chaveDiaLocal(d){
   return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
 }
 function marcarSequencia(){
   let lidos = [];
   try{ lidos = JSON.parse(localStorage.getItem("devocional-dias-lidos") || "[]"); }catch(e){}
+  if(!Array.isArray(lidos)) lidos = [];
+  lidos = lidos.filter(x => typeof x === "string");
   const hojeChave = chaveDiaLocal(hoje);
   const jaLidoHoje = lidos.includes(hojeChave);
   if(!jaLidoHoje){ lidos.push(hojeChave); localStorage.setItem("devocional-dias-lidos", JSON.stringify(lidos)); }
   const conjunto = new Set(lidos);
+  const total = conjunto.size; /* dias distintos: só soma, nunca zera */
   let sequencia = 0;
   const cursor = new Date(hoje);
   while(conjunto.has(chaveDiaLocal(cursor))){
@@ -2915,15 +2979,35 @@ function marcarSequencia(){
     cursor.setDate(cursor.getDate() - 1);
   }
   const ontem = new Date(hoje); ontem.setDate(ontem.getDate() - 1);
-  const faltouOntem = lidos.length > 1 && !conjunto.has(chaveDiaLocal(ontem));
-  const total = lidos.length;
-  let msg;
-  if(total === 1) msg = "🌱 <strong>Primeiro dia!</strong> Que bom começar com você. Um dia de cada vez.";
-  else if(faltouOntem && !jaLidoHoje) msg = "💛 <strong>Que bom te ver de novo!</strong> Sem culpa por ontem — hoje é um novo dia com Jeová. Já são " + total + " dias de devocional.";
-  else if(sequencia >= 2) msg = "☀️ <strong>" + sequencia + " dias seguidos</strong> começando com Jeová · " + total + " dias no total. Continue, no seu ritmo.";
-  else msg = "☀️ Já são <strong>" + total + " dias</strong> de devocional. Um dia de cada vez, com Jeová.";
+  const faltouOntem = total > 1 && !conjunto.has(chaveDiaLocal(ontem));
+  const nome = (localStorage.getItem("devocional-nome") || "").trim();
   const caixa = $("sequencia");
-  caixa.innerHTML = msg;
+  caixa.innerHTML = "";
+  caixa.classList.toggle("marco", !!MARCOS_JORNADA[total]);
+  const titulo = document.createElement("div");
+  titulo.className = "jornada-titulo";
+  titulo.textContent = (nome ? nome + ", dia " : "Dia ") + total + " caminhando com Jeová 🌅";
+  caixa.appendChild(titulo);
+  const frase = document.createElement("div");
+  frase.className = "jornada-frase";
+  frase.textContent = FRASES_VITORIA[(total - 1) % FRASES_VITORIA.length];
+  caixa.appendChild(frase);
+  if(MARCOS_JORNADA[total]){
+    const marco = document.createElement("div");
+    marco.className = "jornada-marco";
+    marco.textContent = MARCOS_JORNADA[total];
+    caixa.appendChild(marco);
+  }
+  let nota = "";
+  if(total === 1) nota = "🌱 Primeiro dia! Que bom começar com você.";
+  else if(faltouOntem && !jaLidoHoje) nota = "💛 Que bom te ver de novo! Sem culpa por ontem — hoje é um novo dia com Jeová.";
+  else if(sequencia >= 2) nota = "☀️ " + sequencia + " dias seguidos começando com Jeová. Continue, no seu ritmo.";
+  if(nota){
+    const notaEl = document.createElement("div");
+    notaEl.className = "jornada-nota";
+    notaEl.textContent = nota;
+    caixa.appendChild(notaEl);
+  }
   caixa.classList.remove("oculto");
 }
 marcarSequencia();
