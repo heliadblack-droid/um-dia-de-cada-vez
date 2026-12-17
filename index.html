@@ -193,6 +193,39 @@ body.noite .diario-data{color:var(--dourado2)}
 body.noite .diario-item h3{color:#fbeed3}
 .diario-texto{margin:0;font-size:15.5px;line-height:1.65;color:#5a4436;white-space:pre-wrap;word-break:break-word}
 body.noite .diario-texto{color:#efe0cd}
+
+/* ---- Amanhecer personalizado: ritual de abertura ---- */
+.amanhecer-destaque{margin:14px auto 0;max-width:440px;background:linear-gradient(140deg,rgba(245,197,66,.42),rgba(201,111,74,.24) 60%,rgba(122,143,106,.28));border:2px solid var(--dourado);border-radius:20px;padding:16px 20px;box-shadow:0 14px 34px rgba(233,161,59,.30)}
+.amanhecer-destaque .titulo-amanhecer{font-family:Georgia,serif;font-size:20px;font-weight:600;color:var(--vinho);line-height:1.35}
+.amanhecer-destaque .texto-amanhecer{font-size:14.5px;line-height:1.55;margin-top:4px;color:#5a4436}
+body.noite .amanhecer-destaque{background:linear-gradient(140deg,rgba(245,197,66,.26),rgba(201,111,74,.24) 60%,rgba(122,143,106,.30));border-color:var(--dourado2)}
+body.noite .amanhecer-destaque .titulo-amanhecer{color:#fbeed3}
+body.noite .amanhecer-destaque .texto-amanhecer{color:#efe0cd}
+.saudacao.destaque-amanhecer{font-size:31px;text-shadow:0 2px 18px rgba(245,197,66,.55)}
+.frase-motivacional.destaque-amanhecer{border:2px solid var(--dourado);box-shadow:0 12px 30px rgba(233,161,59,.32)}
+.amanhecer-form{margin:10px auto 0;max-width:380px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.amanhecer-form label{font-size:13.5px;font-weight:700;color:var(--suave)}
+body.noite .amanhecer-form label{color:#d9c3ae}
+.amanhecer-form select{border:1.5px solid #ecd9ba;border-radius:999px;background:linear-gradient(160deg,#fff8ea,#fdeeda);padding:10px 14px;font:inherit;font-size:15px;color:var(--texto)}
+body.noite .amanhecer-form select{background:#463b55;color:#f7ead9;border-color:#5d4f6e}
+.amanhecer-form select:focus{outline:2px solid var(--dourado2);border-color:transparent}
+.amanhecer-form button{border:0;cursor:pointer;border-radius:999px;padding:10px 18px;font:inherit;font-size:14px;font-weight:700;background:linear-gradient(135deg,var(--dourado2),var(--dourado));color:#4a2c14}
+.amanhecer-nota{font-size:12.5px;color:var(--suave);margin-top:6px;min-height:16px}
+body.noite .amanhecer-nota{color:#d9c3ae}
+/* ---- Estudo em família: devocional curtinho da semana ---- */
+.familia-cartao{background:linear-gradient(160deg,#f2f5e6 0%,#fdf3dc 55%,#fbe3c2 100%);border:1px solid rgba(122,143,106,.38);border-radius:var(--raio);box-shadow:var(--sombra);padding:26px 24px 22px;margin-top:16px;position:relative;overflow:hidden}
+.familia-cartao::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--dourado2),var(--salvia),var(--terracota))}
+body.noite .familia-cartao{background:linear-gradient(160deg,#3d4a3f,#3d3348 55%,#4a3542);color:#f7ead9;border-color:rgba(185,211,168,.35)}
+.familia-semana{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--salvia2);margin-bottom:10px}
+body.noite .familia-semana{color:#b9d3a8}
+.familia-pergunta{margin-top:20px;background:linear-gradient(150deg,rgba(245,197,66,.28),rgba(201,111,74,.16));border:1px solid rgba(233,161,59,.40);border-left:5px solid var(--dourado);border-radius:0 18px 18px 0;padding:16px 18px 15px}
+.familia-pergunta h3{font-family:Georgia,serif;font-size:18px;line-height:1.35;color:var(--vinho);margin:0 0 8px}
+.familia-pergunta p{margin:0;font-size:16.5px;line-height:1.65;color:#5a4436}
+body.noite .familia-pergunta{background:linear-gradient(150deg,rgba(245,197,66,.18),rgba(201,111,74,.20));border-color:rgba(245,197,66,.38)}
+body.noite .familia-pergunta h3{color:var(--dourado2)}
+body.noite .familia-pergunta p{color:#efe0cd}
+.familia-rodape{font-size:13px;color:var(--suave);line-height:1.55;margin-top:16px;text-align:center}
+body.noite .familia-rodape{color:#d9c3ae}
 </style>
 </head>
 <body>
@@ -224,12 +257,31 @@ body.noite .diario-texto{color:#efe0cd}
     <div class="data" id="dataHoje"></div>
     <div class="frase-motivacional" id="fraseMotivacional" aria-live="polite"></div>
     <div class="sequencia oculto" id="sequencia" aria-live="polite"></div>
+    <div class="amanhecer-destaque oculto" id="amanhecerDestaque" aria-live="polite">
+      <div class="titulo-amanhecer" id="tituloAmanhecer"></div>
+      <div class="texto-amanhecer">Seu devocional de hoje está logo abaixo, esperando por você. 🌅</div>
+    </div>
     <button class="personalizar" id="btnPersonalizar" type="button">Quer seu nome aqui? Toque para personalizar</button>
     <form class="nome-form oculto" id="formNome">
       <input id="inputNome" type="text" maxlength="30" autocomplete="given-name" placeholder="Como quer ser chamado?">
       <button type="submit">Salvar</button>
     </form>
     <div><a class="convite-instalar oculto" id="conviteInstalar" href="instalar.html">📲&nbsp; Instalar no celular</a></div>
+    <div><button class="personalizar" id="btnAmanhecer" type="button">🌅 Meu amanhecer: desligado</button></div>
+    <form class="amanhecer-form oculto" id="formAmanhecer">
+      <label for="selectAmanhecer">Hora do meu devocional</label>
+      <select id="selectAmanhecer">
+        <option value="">Desligado</option>
+        <option value="5">5h</option>
+        <option value="6">6h</option>
+        <option value="7">7h</option>
+        <option value="8">8h</option>
+        <option value="9">9h</option>
+        <option value="10">10h</option>
+      </select>
+      <button type="submit">Salvar</button>
+    </form>
+    <div class="amanhecer-nota" id="amanhecerNota" aria-live="polite"></div>
   </header>
 
   <main>
@@ -302,6 +354,26 @@ body.noite .diario-texto{color:#efe0cd}
       <div class="lista" id="listaDiario"></div>
     </section>
 
+    <section id="tela-familia" class="oculto">
+      <h2 class="secao">Estudo em família</h2>
+      <p class="ajuda">Um devocional curtinho da semana para ler junto, com calma — na mesa, no sofá, onde a família estiver.</p>
+      <article class="familia-cartao" aria-live="polite">
+        <div class="familia-semana" id="familiaSemana"></div>
+        <div><span class="tema" id="familiaTema"></span></div>
+        <h2 class="titulo-dia" id="familiaTitulo"></h2>
+        <blockquote class="versiculo">
+          <span id="familiaVersiculo"></span>
+          <span class="ref" id="familiaRef"></span>
+        </blockquote>
+        <p class="reflexao" id="familiaReflexao"></p>
+        <div class="familia-pergunta">
+          <h3>Para conversar em família 💬</h3>
+          <p id="familiaPergunta"></p>
+        </div>
+        <div class="familia-rodape">Leiam juntos, cada um responde do seu jeito — e terminem com uma oração em família. 🙏</div>
+      </article>
+    </section>
+
     <section id="tela-favoritos" class="oculto">
       <h2 class="secao">Favoritos</h2>
       <p class="ajuda">Os dias que você guardou no coração.</p>
@@ -321,6 +393,7 @@ body.noite .diario-texto{color:#efe0cd}
     <button type="button" data-tela="hoje" class="ativo"><span class="icone">☀</span>Hoje</button>
     <button type="button" data-tela="anteriores"><span class="icone">☰</span>Anteriores</button>
     <button type="button" data-tela="diario"><span class="icone">✎</span>Diário</button>
+    <button type="button" data-tela="familia"><span class="icone">⌂</span>Família</button>
     <button type="button" data-tela="favoritos"><span class="icone">♥</span>Favoritos</button>
   </div>
 </nav>
@@ -2567,6 +2640,14 @@ const diaDoAno = Math.floor((hoje - inicioAno) / 86400000);
 const indiceHoje = ((diaDoAno - 1) % DIAS.length + DIAS.length) % DIAS.length;
 let indiceAtual = indiceHoje;
 const chaveData = hoje.toISOString().slice(0,10);
+/* Amanhecer personalizado: saber se a pessoa já tinha lido hoje ANTES
+   de a sequência gentil marcar o dia como lido nesta abertura. */
+const JA_LIDO_HOJE_ANTES = (() => {
+  try{
+    const lidos = JSON.parse(localStorage.getItem("devocional-dias-lidos") || "[]");
+    return Array.isArray(lidos) && lidos.includes(chaveDiaLocal(hoje));
+  }catch(e){ return false; }
+})();
 
 function saudacaoPorHora(){
   const h = hoje.getHours();
@@ -2679,7 +2760,7 @@ function montarListas(){
   } else favs.forEach(i => favBox.appendChild(cartaoDia(i)));
 }
 function trocarTela(nome){
-  ["hoje","anteriores","diario","favoritos"].forEach(t =>
+  ["hoje","anteriores","diario","familia","favoritos"].forEach(t =>
     $("tela-"+t).classList.toggle("oculto", t !== nome));
   document.querySelectorAll("nav button").forEach(b =>
     b.classList.toggle("ativo", b.dataset.tela === nome));
@@ -3260,6 +3341,134 @@ function montarDiario(){
   });
 }
 montarDiario();
+
+
+/* ---- Estudo em família: devocional curtinho da semana ----
+   Estrutura pronta para 52 semanas; por enquanto as primeiras 8,
+   rodando pela semana do ano (passou das 8, volta ao início).
+   Versículos completos, sem reticências, na redação da Tradução
+   do Novo Mundo já conferida neste app. Reflexões autorais. */
+const ESTUDOS_FAMILIA = [
+ {tema:"Bondade", titulo:"Bondade que abraça a casa",
+  versiculo:"“Mas sejam bondosos uns com os outros, ternamente compassivos, perdoando liberalmente uns aos outros, assim como Deus os perdoou liberalmente por Cristo.”",
+  ref:"Efésios 4:32",
+  reflexao:"Uma casa fica leve quando a bondade aparece nas coisas pequenas: um tom de voz calmo, um obrigado sincero, um perdão sem demora. Jeová trata a gente com ternura todos os dias, e esse carinho pode morar também na nossa mesa, na nossa sala, no nosso jeito de falar um com o outro.",
+  pergunta:"Qual gesto de bondade podemos fazer um pelo outro ainda esta semana?"},
+ {tema:"Palavras", titulo:"Palavras que acalmam",
+  versiculo:"“Uma resposta branda acalma o furor, mas uma palavra dura atiça a ira.”",
+  ref:"Provérbios 15:1",
+  reflexao:"Nem toda conversa difícil precisa virar discussão. Uma resposta branda não é fraqueza: é sabedoria que protege a paz da casa. Quando cada um respira antes de responder, Jeová ajuda a família a se ouvir com respeito, mesmo nos dias cansativos.",
+  pergunta:"Quando a conversa esquenta em casa, o que ajuda a gente a responder com brandura?"},
+ {tema:"Gratidão", titulo:"Obrigado, Jeová, por tudo",
+  versiculo:"“Deem graças por todas as coisas. Essa é a vontade de Deus para vocês em Cristo Jesus.”",
+  ref:"1 Tessalonicenses 5:18",
+  reflexao:"A gratidão muda o clima da casa. Quando a família percebe as coisas boas do dia — a comida, o cuidado, a companhia um do outro — o coração fica mais leve e a oração fica mais sincera. Agradecer juntos ensina todo mundo a enxergar a mão de Jeová nos detalhes.",
+  pergunta:"Pelo que cada um de nós quer agradecer a Jeová hoje?"},
+ {tema:"Confiança", titulo:"Confiar juntos, sem medo",
+  versiculo:"“Confie em Jeová de todo o seu coração; não confie no seu próprio entendimento.”",
+  ref:"Provérbios 3:5",
+  reflexao:"Toda família enfrenta decisões e preocupações que parecem maiores que as forças dela. Confiar em Jeová de todo o coração é lembrar, juntos, que vocês não carregam nada sozinhos. Façam a parte de vocês com calma, entreguem o resto em oração e descansem na direção dele.",
+  pergunta:"O que podemos entregar nas mãos de Jeová, em oração, nesta semana?"},
+ {tema:"União", titulo:"Juntos é mais bonito",
+  versiculo:"“Vejam! Como é bom, como é agradável irmãos viverem juntos em união!”",
+  ref:"Salmo 133:1",
+  reflexao:"União não quer dizer pensar igual em tudo, e sim cuidar um do outro com amor, mesmo nas diferenças. Jeová se alegra quando a família se apoia, se escuta e caminha junta. Um tempo simples lado a lado, sem pressa, já fortalece esse laço bonito.",
+  pergunta:"O que podemos fazer juntos esta semana para fortalecer nossa união?"},
+ {tema:"Perdão", titulo:"Perdoar e seguir em paz",
+  versiculo:"“Continuem a suportar uns aos outros e a perdoar uns aos outros liberalmente, mesmo que alguém tenha razão para queixa contra outro. Assim como Jeová os perdoou liberalmente, vocês devem fazer o mesmo.”",
+  ref:"Colossenses 3:13",
+  reflexao:"Em toda casa alguém erra, esquece ou fala sem pensar. O perdão liberal, do jeitinho que Jeová perdoa a gente, impede que mágoas pequenas cresçam e pesem no coração da família. Perdoar rápido é um presente que a gente dá um ao outro — e a si mesmo.",
+  pergunta:"Há alguma mágoa guardada que podemos resolver com perdão e carinho?"},
+ {tema:"Ensino", titulo:"Ensinar com amor, um dia de cada vez",
+  versiculo:"“Eduque a criança no caminho em que ela deve andar; mesmo quando envelhecer, não se desviará dele.”",
+  ref:"Provérbios 22:6",
+  reflexao:"Ensinar sobre Jeová acontece nos momentos simples: numa conversa, num exemplo de bondade, numa oração feita junto. Não precisa ser perfeito, precisa ser constante e cheio de amor. Cada sementinha plantada com paciência fica guardada no coração para a vida toda.",
+  pergunta:"Qual lição sobre Jeová queremos guardar no coração da nossa família?"},
+ {tema:"Esperança", titulo:"A esperança que a família guarda",
+  versiculo:"“Ele enxugará dos seus olhos toda lágrima, e não haverá mais morte, nem haverá mais tristeza, nem choro, nem dor. As coisas anteriores já passaram.”",
+  ref:"Apocalipse 21:4",
+  reflexao:"A esperança do novo mundo é um tesouro para guardar em família. Ela consola nos dias difíceis, dá força para continuar e enche a casa de alegria ao imaginar o que Jeová prometeu: vida sem dor, sem separação e sem lágrimas. Falar dessa esperança juntos renova a fé de todo mundo.",
+  pergunta:"Como imaginamos nossa família no novo mundo que Jeová prometeu?"}
+];
+function semanaDoAno(data){
+  const inicio = new Date(data.getFullYear(), 0, 0);
+  const dia = Math.floor((data - inicio) / 86400000);
+  return Math.min(52, Math.max(1, Math.floor((dia - 1) / 7) + 1));
+}
+function indiceEstudoFamilia(semana, total){
+  return ((semana - 1) % total + total) % total;
+}
+function montarEstudoFamilia(){
+  const semana = semanaDoAno(hoje);
+  const estudo = ESTUDOS_FAMILIA[indiceEstudoFamilia(semana, ESTUDOS_FAMILIA.length)];
+  $("familiaSemana").textContent = "Semana " + semana + " de 52 · estudo em família";
+  $("familiaTema").textContent = estudo.tema;
+  $("familiaTitulo").textContent = estudo.titulo;
+  $("familiaVersiculo").textContent = estudo.versiculo;
+  $("familiaRef").textContent = estudo.ref;
+  $("familiaReflexao").textContent = estudo.reflexao;
+  $("familiaPergunta").textContent = estudo.pergunta;
+}
+montarEstudoFamilia();
+
+/* ---- Amanhecer personalizado: ritual de abertura ----
+   A pessoa escolhe a hora do devocional dela. Ao abrir o app, se já
+   passou dessa hora e ela ainda não tinha lido hoje, o app abre
+   direto no cartão do dia, com a saudação em destaque. Sem push:
+   é o ritual de abertura, guardado só neste aparelho. */
+function deveDestacarAmanhecer(horaSalva, horaAtual, jaLidoHoje){
+  if(horaSalva === null || horaSalva === undefined || horaSalva === "") return false;
+  const hora = Number(horaSalva);
+  if(!Number.isFinite(hora)) return false;
+  return horaAtual >= hora && !jaLidoHoje;
+}
+function horaAmanhecerSalva(){
+  const v = localStorage.getItem("devocional-amanhecer-hora");
+  return (v === null || v === "") ? null : Number(v);
+}
+function atualizarBotaoAmanhecer(){
+  const hora = horaAmanhecerSalva();
+  $("btnAmanhecer").textContent = hora === null
+    ? "🌅 Meu amanhecer: desligado"
+    : "🌅 Meu amanhecer: " + hora + "h";
+}
+function aplicarAmanhecer(){
+  atualizarBotaoAmanhecer();
+  if(!deveDestacarAmanhecer(horaAmanhecerSalva(), hoje.getHours(), JA_LIDO_HOJE_ANTES)) return;
+  const nome = (localStorage.getItem("devocional-nome") || "").trim();
+  $("tituloAmanhecer").textContent = nome
+    ? "🌅 Seu amanhecer, " + nome
+    : "🌅 Seu amanhecer chegou";
+  $("amanhecerDestaque").classList.remove("oculto");
+  $("saudacao").classList.add("destaque-amanhecer");
+  $("fraseMotivacional").classList.add("destaque-amanhecer");
+  /* Abre direto no cartão do dia */
+  requestAnimationFrame(() => {
+    const y = $("cartaoDia").getBoundingClientRect().top + window.scrollY - 14;
+    window.scrollTo({top:y, behavior:"smooth"});
+  });
+}
+$("btnAmanhecer").addEventListener("click", () => {
+  const form = $("formAmanhecer");
+  form.classList.toggle("oculto");
+  if(!form.classList.contains("oculto")){
+    const hora = horaAmanhecerSalva();
+    $("selectAmanhecer").value = hora === null ? "" : String(hora);
+    $("selectAmanhecer").focus();
+  }
+});
+$("formAmanhecer").addEventListener("submit", e => {
+  e.preventDefault();
+  const valor = $("selectAmanhecer").value;
+  if(valor === "") localStorage.removeItem("devocional-amanhecer-hora");
+  else localStorage.setItem("devocional-amanhecer-hora", valor);
+  $("formAmanhecer").classList.add("oculto");
+  atualizarBotaoAmanhecer();
+  $("amanhecerNota").textContent = valor === ""
+    ? "Amanhecer personalizado desligado. Você pode ligar quando quiser. 💛"
+    : "Guardado neste aparelho ✓ Ao abrir o app a partir das " + valor + "h, seu devocional te espera em destaque. 🌅";
+});
+aplicarAmanhecer();
 
 /* ---- Offline: guarda o app para ler sem internet ---- */
 if("serviceWorker" in navigator){
