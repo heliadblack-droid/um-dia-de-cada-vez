@@ -228,6 +228,7 @@ body.noite .btn-outra{color:var(--dourado2)}
           <span id="versiculoEmocao"></span>
           <span class="ref" id="refEmocao"></span>
         </blockquote>
+        <p class="reflexao" id="reflexaoEmocao"></p>
         <button class="btn btn-outra" id="btnOutraEmocao" type="button">Escrever outra emoção</button>
       </div>
     </section>
@@ -827,39 +828,63 @@ function marcarSequencia(){
 marcarSequencia();
 
 
-/* ---- Caixinha de emoção livre: um versículo responde tudo ----
+/* ---- Caixinha de emoção livre: versículo + breve devocional ----
    Versículos na redação da Tradução do Novo Mundo, reaproveitando os
    já conferidos nos 30 dias e citações confirmadas (ex.: Jeremias
    29:11, 12 e Salmo 56:8 em A Sentinela n.º 3 de 2018). */
 const EMOCOES = [
- {chaves:["quebrado","quebrada","destruido","destruida","despedaçado","despedacado"], dia:9},
- {chaves:["alegre","feliz","alegria","contente","animado","animada"], dia:27},
- {chaves:["triste","tristeza","abatido","abatida","pra baixo","para baixo"], dia:9},
- {chaves:["ansioso","ansiosa","ansiedade","nervoso","nervosa"], dia:10},
- {chaves:["medo","assustado","assustada","pavor","temor","apavorado","apavorada"], dia:8},
- {chaves:["cansado","cansada","cansaco","exausto","exausta","esgotado","esgotada"], dia:2},
- {chaves:["sozinho","sozinha","solidao","abandonado","abandonada"], dia:11},
- {chaves:["saudade","luto","perdi alguem","perda"], dia:16},
- {chaves:["raiva","irado","irada","odio","revolta","revoltado","revoltada","magua","magoado","magoada"], dia:19},
- {chaves:["culpado","culpada","culpa","arrependido","arrependida"], dia:19},
- {chaves:["envergonhado","envergonhada","vergonha","humilhado","humilhada"], dia:9},
- {chaves:["doente","doenca","enfermo","enferma","mal de saude"], dia:17},
- {chaves:["sem forcas","fraco","fraca","fraqueza","sem vigor"], dia:14},
- {chaves:["desanimado","desanimada","desanimo","querendo desistir","desistir"], dia:6},
- {chaves:["preocupado","preocupada","preocupacao"], dia:7},
- {chaves:["grato","grata","gratidao","agradecido","agradecida"], dia:1},
- {chaves:["em paz","paz","tranquilo","tranquila","calmo","calma"], dia:5},
- {chaves:["confuso","confusa","perdido","perdida","sem rumo","indeciso","indecisa"], dia:23},
- {chaves:["dor","doendo","sofrendo","sofrimento","sofrer"], dia:4},
+ {chaves:["quebrado","quebrada","destruido","destruida","despedaçado","despedacado"], dia:9,
+  reflexao:"Quando parece que tudo quebrou por dentro, Jeová não se afasta — ele se achega. O Salmo 34:18 garante que ele está perto do coração quebrantado e salva quem está com o espírito esmagado. Você não precisa se consertar sozinho: ele recolhe cada pedaço com carinho."},
+ {chaves:["alegre","feliz","alegria","contente","animado","animada"], dia:27,
+  reflexao:"Que bom ver você assim! Neemias 8:10 lembra que a alegria que vem de Jeová é uma fortaleza — ela protege o coração nos dias bons e nos difíceis. Aproveite esse momento, agradeça a Jeová e, se puder, espalhe um pouco dessa alegria para alguém hoje."},
+ {chaves:["triste","tristeza","abatido","abatida","pra baixo","para baixo"], dia:9,
+  reflexao:"Na tristeza, a gente pode se sentir longe de tudo — mas o Salmo 34:18 diz o contrário: Jeová está perto de quem tem o coração quebrantado. Ele vê a sua dor, entende o que você sente e não desiste de você. Descanse nesse cuidado, um dia de cada vez."},
+ {chaves:["ansioso","ansiosa","ansiedade","nervoso","nervosa"], dia:10,
+  reflexao:"A ansiedade pesa porque a gente tenta carregar tudo sozinho. Em 1 Pedro 5:7, Jeová convida você a lançar sobre ele toda essa preocupação — porque ele cuida de você de verdade. Entregue em oração o que está apertando o seu peito e respire: o cuidado dele é maior que o medo."},
+ {chaves:["medo","assustado","assustada","pavor","temor","apavorado","apavorada"], dia:8,
+  reflexao:"Jeová conhece o seu medo e fala direto ao seu coração em Isaías 41:10: não tenha medo, eu estou com você. Ele promete fortalecer, ajudar e segurar você com a mão direita dele. Você não está enfrentando isso sozinho — o próprio Jeová caminha ao seu lado."},
+ {chaves:["cansado","cansada","cansaco","exausto","exausta","esgotado","esgotada"], dia:2,
+  reflexao:"O cansaço de hoje não é o fim da sua história. Isaías 40:31 promete que os que esperam em Jeová recuperam as forças e voam alto como as águias. Descanse sem culpa: enquanto você para, Jeová renova você por dentro."},
+ {chaves:["sozinho","sozinha","solidao","abandonado","abandonada"], dia:11,
+  reflexao:"Sentir-se sozinho dói, mas sentimento não é fato. Em Hebreus 13:5, Jeová promete nunca deixar nem abandonar você — e a palavra dele não falha. Mesmo no silêncio, ele está presente; e a família espiritual também pode ser um abraço dele para você."},
+ {chaves:["saudade","luto","perdi alguem","perda"], dia:16,
+  reflexao:"A saudade aperta porque o amor continua vivo. Atos 24:15 traz a esperança que consola: haverá ressurreição, e Jeová vai trazer de volta quem dormiu na morte. A despedida não é o fim — é um até logo, com reencontro marcado pela promessa dele."},
+ {chaves:["raiva","irado","irada","odio","revolta","revoltado","revoltada","magua","magoado","magoada"], dia:19,
+  reflexao:"A mágoa guardada pesa mais em quem carrega do que em quem feriu. Efésios 4:32 convida a ser bondoso e perdoar, assim como Jeová perdoou você generosamente. Soltar a raiva não é dizer que não doeu — é deixar Jeová cuidar da justiça e libertar o seu coração."},
+ {chaves:["culpado","culpada","culpa","arrependido","arrependida"], dia:19,
+  reflexao:"A culpa pode fazer a gente achar que Jeová se afastou, mas Efésios 4:32 mostra um Deus que perdoa generosamente. Se o seu coração está arrependido, ele já viu isso — e o perdão dele é maior que o seu erro. Aceite esse perdão e siga em frente, leve."},
+ {chaves:["envergonhado","envergonhada","vergonha","humilhado","humilhada"], dia:9,
+  reflexao:"Jeová não humilha quem já está caído. O Salmo 34:18 diz que ele se achega a quem tem o coração quebrantado e salva quem está com o espírito esmagado. Para ele, o seu valor não diminuiu: você continua precioso aos olhos dele."},
+ {chaves:["doente","doenca","enfermo","enferma","mal de saude"], dia:17,
+  reflexao:"Nos dias em que o corpo pesa, Isaías 33:24 aponta para o novo mundo de Jeová, onde nenhum habitante dirá: estou doente. Essa promessa não é sonho distante — é o futuro que ele preparou. Que essa esperança renove as suas forças hoje."},
+ {chaves:["sem forcas","fraco","fraca","fraqueza","sem vigor"], dia:14,
+  reflexao:"Quando a força acaba, a de Jeová continua. Filipenses 4:13 lembra que você tem força para todas as coisas por meio daquele que lhe dá poder. Não é sobre ser forte sozinho — é sobre se apoiar em quem nunca enfraquece."},
+ {chaves:["desanimado","desanimada","desanimo","querendo desistir","desistir"], dia:6,
+  reflexao:"Gálatas 6:9 foi escrito para dias assim: não desistamos de fazer o que é bom, pois colheremos no tempo devido, se não desanimarmos. O fruto pode demorar, mas ele vem. Continue no seu ritmo — Jeová está vendo cada passo seu."},
+ {chaves:["preocupado","preocupada","preocupacao"], dia:7,
+  reflexao:"Preocupação é fardo pesado demais para carregar sozinho. O Salmo 55:22 convida você a lançar esse fardo sobre Jeová, com a promessa de que ele vai sustentar você. Entregue em oração o que tira o seu sono e confie: ele não deixa o justo cair."},
+ {chaves:["grato","grata","gratidao","agradecido","agradecida"], dia:1,
+  reflexao:"Um coração grato enxerga o cuidado de Jeová nos detalhes. Em 1 Tessalonicenses 5:18, dar graças por todas as coisas é a vontade de Deus para você — e a gratidão protege a alegria. Continue agradecendo: cada obrigado aproxima você dele."},
+ {chaves:["em paz","paz","tranquilo","tranquila","calmo","calma"], dia:5,
+  reflexao:"Essa paz que você sente tem nome e origem. Filipenses 4:6, 7 fala da paz de Deus, que está além de toda compreensão e guarda o coração e a mente. Desfrute esse momento com Jeová e guarde essa sensação para os dias agitados."},
+ {chaves:["confuso","confusa","perdido","perdida","sem rumo","indeciso","indecisa"], dia:23,
+  reflexao:"Quando o caminho parece escuro, o Salmo 119:105 diz que a palavra de Jeová é lâmpada para os pés e luz para o caminho. Você não precisa enxergar a estrada inteira — só o próximo passo. Peça direção a ele em oração e avance com calma."},
+ {chaves:["dor","doendo","sofrendo","sofrimento","sofrer"], dia:4,
+  reflexao:"A sua dor não é invisível para Jeová. Apocalipse 21:4 promete o dia em que ele enxugará toda lágrima e não haverá mais morte, tristeza, choro nem dor. O que hoje machuca tem data para acabar — e essa esperança pode sustentar você até lá."},
  {chaves:["chorando","choro","lagrimas","chorar"],
   versiculo:"“Por favor, recolhe as minhas lágrimas no teu odre. Não estão registradas no teu livro?”",
-  ref:"Salmo 56:8"},
+  ref:"Salmo 56:8",
+  reflexao:"Nenhuma lágrima sua passa despercebida. No Salmo 56:8, Davi pede que Jeová recolha as lágrimas dele — e Jeová registra cada uma. Chore sem vergonha: o seu Pai celestial vê, guarda e vai consolar você."},
  {chaves:["sem esperanca","desesperado","desesperada","desespero","sem futuro"],
   versiculo:"“‘Pois eu sei muito bem o que tenho em mente para vocês’, diz Jeová. ‘Quero que tenham paz, não calamidade. Quero dar a vocês um futuro e uma esperança. E vocês me chamarão e virão a mim em oração, e eu vou escutá-los.’”",
-  ref:"Jeremias 29:11, 12"},
- {chaves:["estressado","estressada","estresse","sobrecarregado","sobrecarregada","pressao"], dia:7},
- {chaves:["insonia","sem dormir","nao consigo dormir","acordado","acordada","noite sem sono"], dia:5},
- {chaves:["perdao","precisando de perdao","perdoar","perdoado","perdoada"], dia:19}
+  ref:"Jeremias 29:11, 12",
+  reflexao:"Mesmo quando tudo parece sem saída, Jeová já tem um futuro em mente para você. Em Jeremias 29:11, 12, ele promete paz, futuro e esperança — e garante que escuta a sua oração. Fale com ele hoje: a história ainda não terminou."},
+ {chaves:["estressado","estressada","estresse","sobrecarregado","sobrecarregada","pressao"], dia:7,
+  reflexao:"Sobrecarga não é sinal de fraqueza — é sinal de que o fardo passou do seu limite. O Salmo 55:22 convida você a lançar esse peso sobre Jeová, e ele promete sustentar você. Respire, priorize o essencial e deixe o resto nas mãos dele."},
+ {chaves:["insonia","sem dormir","nao consigo dormir","acordado","acordada","noite sem sono"], dia:5,
+  reflexao:"Nas noites em que o sono não vem, Filipenses 4:6, 7 aponta o caminho: em vez de ansiedade, oração com agradecimentos. A paz de Deus guarda o coração e a mente — inclusive de madrugada. Fale com Jeová no escuro; ele está acordado com você."},
+ {chaves:["perdao","precisando de perdao","perdoar","perdoado","perdoada"], dia:19,
+  reflexao:"Perdão é o coração do jeito de Jeová lidar conosco. Efésios 4:32 pede que sejamos bondosos e perdoemos uns aos outros, assim como Deus perdoou generosamente. Seja para receber ou para oferecer perdão, Jeová abre esse caminho com amor."}
 ];
 function normalizar(t){
   return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
@@ -873,7 +898,8 @@ $("formEmocao").addEventListener("submit", e => {
     if(em.chaves.some(c => texto.includes(normalizar(c)))){ achada = em; break; }
   }
   /* Fora do banco: consolo amplo, nunca no vácuo (Salmo 34:18) */
-  const fonte = achada || {dia:9};
+  const fonte = achada || {dia:9,
+    reflexao:"Seja o que for que você esteja sentindo, Jeová está perto. O Salmo 34:18 garante que ele se achega a quem tem o coração quebrantado e salva quem está com o espírito esmagado. Você não está sozinho nesse momento — ele cuida de você."};
   const versiculo = fonte.versiculo || DIAS[fonte.dia].versiculo;
   const ref = fonte.ref || DIAS[fonte.dia].ref;
   const nome = (localStorage.getItem("devocional-nome") || "").trim();
@@ -882,6 +908,7 @@ $("formEmocao").addEventListener("submit", e => {
     : "Jeová tem uma palavra para você:";
   $("versiculoEmocao").textContent = versiculo;
   $("refEmocao").textContent = ref;
+  $("reflexaoEmocao").textContent = fonte.reflexao || "";
   $("resultadoEmocao").classList.remove("oculto");
   $("resultadoEmocao").scrollIntoView({behavior:"smooth", block:"center"});
 });
