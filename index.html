@@ -180,7 +180,7 @@ body.noite nav button.ativo{background:#4a3d55;color:var(--dourado2)}
         <div class="compartilhar-nota" id="compartilharNota" aria-live="polite"></div>
       </article>
 
-      <h2 class="secao">Como você está hoje?</h2>
+      <h2 class="secao" id="tituloSentimentos">Como você está hoje?</h2>
       <p class="ajuda">Toque no que você está sentindo e receba uma palavra para esse momento.</p>
       <div class="sentimentos" id="sentimentos"></div>
 
@@ -290,6 +290,10 @@ function atualizarSaudacao(){
   $("btnPersonalizar").textContent = nome
     ? "Trocar o nome da saudação"
     : "Quer seu nome aqui? Toque para personalizar";
+  /* Preocupação pessoal: com nome salvo, a pergunta chama a pessoa pelo nome */
+  $("tituloSentimentos").textContent = nome
+    ? nome + ", como você está hoje?"
+    : "Como você está hoje?";
 }
 function climaVisual(){
   const h = hoje.getHours();
