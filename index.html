@@ -150,6 +150,30 @@ body.noite .resultado-emocao{background:linear-gradient(160deg,#463a55,#3d3348 5
 body.noite .acolhimento{color:var(--dourado2)}
 .btn-outra{margin-top:14px;background:transparent;border:1.5px solid var(--dourado);color:var(--vinho)}
 body.noite .btn-outra{color:var(--dourado2)}
+
+/* ---- Convite de instalação (some quando já está instalado) ---- */
+.convite-instalar{display:inline-flex;align-items:center;gap:7px;margin-top:12px;border:1.5px dashed rgba(201,111,74,.45);border-radius:999px;padding:9px 18px;font-size:13.5px;font-weight:700;color:var(--terracota);text-decoration:none;background:linear-gradient(135deg,rgba(245,197,66,.16),rgba(201,111,74,.10))}
+body.noite .convite-instalar{color:var(--dourado2);border-color:rgba(245,197,66,.45)}
+.convite-instalar:active{transform:scale(.98)}
+/* ---- Ouvir o devocional (voz do aparelho) ---- */
+.ouvir-linha{display:flex;gap:10px;margin-top:16px}
+.btn-ouvir{background:linear-gradient(135deg,#e3ecd2,#cfe0b8);border:1.5px solid var(--salvia);color:var(--salvia2)}
+body.noite .btn-ouvir{background:linear-gradient(135deg,#54684a,#42543a);color:#e6f2d8;border-color:rgba(185,211,168,.5)}
+.btn-parar{flex:0 0 auto;background:transparent;border:1.5px solid var(--terracota);color:var(--terracota)}
+body.noite .btn-parar{color:#f0b49a;border-color:rgba(240,180,154,.55)}
+/* ---- Meu diário (anotações guardadas) ---- */
+.diario-contador{text-align:center;font-family:Georgia,serif;font-style:italic;font-size:15.5px;color:var(--salvia2);margin:4px 0 14px}
+body.noite .diario-contador{color:#b9d3a8}
+.diario-item{background:linear-gradient(150deg,#fff8ea,#fdeeda);border-radius:20px;box-shadow:0 8px 22px rgba(122,46,53,.09);padding:17px 18px;border:1px solid rgba(233,161,59,.14)}
+.diario-item:nth-child(3n+2){background:linear-gradient(150deg,#f2f5e6,#e2ebcc)}
+.diario-item:nth-child(3n){background:linear-gradient(150deg,#fdf0d8,#f8ddba)}
+body.noite .diario-item{background:linear-gradient(150deg,#463b55,#3d3348);border-color:rgba(245,197,66,.20)}
+.diario-data{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--terracota)}
+body.noite .diario-data{color:var(--dourado2)}
+.diario-item h3{font-family:Georgia,serif;font-size:18px;margin:5px 0 7px;color:var(--vinho)}
+body.noite .diario-item h3{color:#fbeed3}
+.diario-texto{margin:0;font-size:15.5px;line-height:1.65;color:#5a4436;white-space:pre-wrap;word-break:break-word}
+body.noite .diario-texto{color:#efe0cd}
 </style>
 </head>
 <body>
@@ -186,6 +210,7 @@ body.noite .btn-outra{color:var(--dourado2)}
       <input id="inputNome" type="text" maxlength="30" autocomplete="given-name" placeholder="Como quer ser chamado?">
       <button type="submit">Salvar</button>
     </form>
+    <div><a class="convite-instalar oculto" id="conviteInstalar" href="instalar.html">📲&nbsp; Instalar no celular</a></div>
   </header>
 
   <main>
@@ -200,6 +225,10 @@ body.noite .btn-outra{color:var(--dourado2)}
         </blockquote>
         <p class="reflexao" id="diaReflexao"></p>
         <div class="frase" id="diaFrase"></div>
+        <div class="ouvir-linha oculto" id="ouvirLinha">
+          <button class="btn btn-ouvir" id="btnOuvir" type="button">🔊&nbsp; Ouvir o devocional</button>
+          <button class="btn btn-parar oculto" id="btnPararLeitura" type="button">⏹ Parar</button>
+        </div>
         <div class="anotacao-box">
           <h3>O que Jeová me lembrou hoje?</h3>
           <p class="ajuda">Escreva com calma. Fica guardado só neste aparelho.</p>
@@ -242,6 +271,13 @@ body.noite .btn-outra{color:var(--dourado2)}
       <div class="lista" id="listaAnteriores"></div>
     </section>
 
+    <section id="tela-diario" class="oculto">
+      <h2 class="secao">Meu diário</h2>
+      <p class="ajuda">O que Jeová te lembrou, dia após dia — guardado só neste aparelho.</p>
+      <div class="diario-contador" id="diarioContador"></div>
+      <div class="lista" id="listaDiario"></div>
+    </section>
+
     <section id="tela-favoritos" class="oculto">
       <h2 class="secao">Favoritos</h2>
       <p class="ajuda">Os dias que você guardou no coração.</p>
@@ -259,7 +295,8 @@ body.noite .btn-outra{color:var(--dourado2)}
 <nav aria-label="Navegação do devocional">
   <div class="linha">
     <button type="button" data-tela="hoje" class="ativo"><span class="icone">☀</span>Hoje</button>
-    <button type="button" data-tela="anteriores"><span class="icone">☰</span>Dias anteriores</button>
+    <button type="button" data-tela="anteriores"><span class="icone">☰</span>Anteriores</button>
+    <button type="button" data-tela="diario"><span class="icone">✎</span>Diário</button>
     <button type="button" data-tela="favoritos"><span class="icone">♥</span>Favoritos</button>
   </div>
 </nav>
@@ -2549,6 +2586,7 @@ function favoritos(){
 function salvarFavoritos(f){ localStorage.setItem("devocional-favs", JSON.stringify(f)); }
 
 function mostrarDia(i){
+  if(i !== indiceAtual) pararLeitura();
   indiceAtual = i;
   const d = DIAS[i];
   $("diaTema").textContent = d.tema;
@@ -2585,11 +2623,11 @@ function montarListas(){
   } else favs.forEach(i => favBox.appendChild(cartaoDia(i)));
 }
 function trocarTela(nome){
-  ["hoje","anteriores","favoritos"].forEach(t =>
+  ["hoje","anteriores","diario","favoritos"].forEach(t =>
     $("tela-"+t).classList.toggle("oculto", t !== nome));
   document.querySelectorAll("nav button").forEach(b =>
     b.classList.toggle("ativo", b.dataset.tela === nome));
-  if(nome !== "hoje") montarListas();
+  if(nome !== "hoje"){ montarListas(); montarDiario(); }
 }
 
 atualizarSaudacao();
@@ -2635,6 +2673,7 @@ anot.addEventListener("input", () => {
   timerNota = setTimeout(() => {
     localStorage.setItem("devocional-nota-" + chaveData, anot.value);
     $("salvo").textContent = anot.value.trim() ? "Guardado neste aparelho ✓" : "";
+    montarDiario();
   }, 450);
 });
 
@@ -2936,6 +2975,143 @@ $("btnOutraEmocao").addEventListener("click", () => {
   $("resultadoEmocao").classList.add("oculto");
   $("inputEmocao").focus();
 });
+
+
+/* ---- Convite de instalação: só aparece fora do app instalado ---- */
+(function(){
+  const instalado = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)
+    || window.navigator.standalone === true;
+  if(!instalado) $("conviteInstalar").classList.remove("oculto");
+})();
+
+/* ---- Ouvir o devocional: voz do próprio aparelho (speechSynthesis) ---- */
+let leituraEstado = "parado"; /* parado | lendo | pausado */
+function vozPtBr(){
+  const vozes = window.speechSynthesis.getVoices() || [];
+  return vozes.find(v => /^pt[-_]BR/i.test(v.lang))
+      || vozes.find(v => /^pt/i.test(v.lang))
+      || null;
+}
+function atualizarBotaoOuvir(){
+  const btn = $("btnOuvir");
+  if(leituraEstado === "lendo") btn.innerHTML = "⏸&nbsp; Pausar";
+  else if(leituraEstado === "pausado") btn.innerHTML = "▶&nbsp; Continuar";
+  else btn.innerHTML = "🔊&nbsp; Ouvir o devocional";
+  $("btnPararLeitura").classList.toggle("oculto", leituraEstado === "parado");
+}
+function pararLeitura(){
+  if(!("speechSynthesis" in window)) return;
+  if(leituraEstado !== "parado"){
+    leituraEstado = "parado";
+    window.speechSynthesis.cancel();
+    atualizarBotaoOuvir();
+  }
+}
+function iniciarLeitura(){
+  const d = DIAS[indiceAtual];
+  const partes = [
+    d.titulo + ".",
+    d.versiculo.replace(/[“”"]/g, ""),
+    d.ref + ".",
+    d.reflexao,
+    d.frase
+  ];
+  /* Frases separadas: evita o corte de textos longos em alguns aparelhos */
+  const frases = [];
+  partes.forEach(parte => {
+    (parte.match(/[^.!?…]+[.!?…]+["”']?\s*|[^.!?…]+$/g) || [parte])
+      .map(f => f.trim()).filter(Boolean).forEach(f => frases.push(f));
+  });
+  window.speechSynthesis.cancel();
+  leituraEstado = "lendo";
+  atualizarBotaoOuvir();
+  const voz = vozPtBr();
+  frases.forEach((frase, idx) => {
+    const fala = new SpeechSynthesisUtterance(frase);
+    fala.lang = "pt-BR";
+    if(voz) fala.voice = voz;
+    fala.rate = 1;
+    fala.pitch = 1;
+    if(idx === frases.length - 1){
+      fala.onend = () => {
+        if(leituraEstado !== "parado"){ leituraEstado = "parado"; atualizarBotaoOuvir(); }
+      };
+      fala.onerror = fala.onend;
+    }
+    window.speechSynthesis.speak(fala);
+  });
+}
+if("speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined"){
+  $("ouvirLinha").classList.remove("oculto");
+  if(window.speechSynthesis.onvoiceschanged !== undefined){
+    window.speechSynthesis.onvoiceschanged = () => {};
+  }
+  $("btnOuvir").addEventListener("click", () => {
+    if(leituraEstado === "lendo"){
+      window.speechSynthesis.pause();
+      leituraEstado = "pausado";
+      atualizarBotaoOuvir();
+    } else if(leituraEstado === "pausado"){
+      window.speechSynthesis.resume();
+      leituraEstado = "lendo";
+      atualizarBotaoOuvir();
+    } else {
+      iniciarLeitura();
+    }
+  });
+  $("btnPararLeitura").addEventListener("click", pararLeitura);
+}
+
+/* ---- Meu diário: as anotações diárias viram lembranças guardadas ---- */
+function indiceDaData(data){
+  const inicio = new Date(data.getFullYear(), 0, 0);
+  const dia = Math.floor((data - inicio) / 86400000);
+  return ((dia - 1) % DIAS.length + DIAS.length) % DIAS.length;
+}
+function montarDiario(){
+  const lista = $("listaDiario");
+  const contador = $("diarioContador");
+  if(!lista || !contador) return;
+  const entradas = [];
+  for(let i = 0; i < localStorage.length; i++){
+    const chave = localStorage.key(i);
+    const m = /^devocional-nota-(\d{4})-(\d{2})-(\d{2})$/.exec(chave || "");
+    if(!m) continue;
+    const texto = (localStorage.getItem(chave) || "").trim();
+    if(!texto) continue;
+    const data = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12);
+    entradas.push({ data, texto });
+  }
+  entradas.sort((a, b) => b.data - a.data);
+  lista.innerHTML = "";
+  if(!entradas.length){
+    contador.textContent = "";
+    lista.innerHTML = '<div class="vazio">Seu diário ainda está em branco.<br>Escreva hoje, no cartão do dia, o que Jeová te lembrou —<br>e ele fica guardado aqui para reler com carinho. 💛</div>';
+    return;
+  }
+  contador.textContent = entradas.length === 1
+    ? "1 lembrança guardada 💛"
+    : entradas.length + " lembranças guardadas 💛";
+  entradas.forEach(e => {
+    const dia = DIAS[indiceDaData(e.data)];
+    const item = document.createElement("article");
+    item.className = "diario-item";
+    const dataEl = document.createElement("div");
+    dataEl.className = "diario-data";
+    dataEl.textContent = e.data.toLocaleDateString("pt-BR",
+      {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+    const tituloEl = document.createElement("h3");
+    tituloEl.textContent = dia ? dia.titulo : "";
+    const textoEl = document.createElement("p");
+    textoEl.className = "diario-texto";
+    textoEl.textContent = e.texto;
+    item.appendChild(dataEl);
+    if(dia) item.appendChild(tituloEl);
+    item.appendChild(textoEl);
+    lista.appendChild(item);
+  });
+}
+montarDiario();
 
 /* ---- Offline: guarda o app para ler sem internet ---- */
 if("serviceWorker" in navigator){

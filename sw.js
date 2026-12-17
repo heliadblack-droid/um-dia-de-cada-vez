@@ -5,11 +5,11 @@
 //   busca a versão nova no servidor (mudança entra sozinha, sem reinstalar);
 //   a cópia em cache só é usada sem internet, pra ler offline.
 // - sw.js: nunca interceptado, nunca em cache.
-// O conteúdo dos 30 dias vai dentro do próprio index.html, então guardar o
+// O conteúdo dos 366 dias vai dentro do próprio index.html, então guardar o
 // esqueleto já guarda todos os dias, frases e a anotação fica no aparelho.
 
-var SHELL_CACHE = 'devocional-shell-v1';
-var SHELL_FILES = ['index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+var SHELL_CACHE = 'devocional-shell-v2';
+var SHELL_FILES = ['index.html', 'instalar.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
@@ -31,7 +31,7 @@ self.addEventListener('activate', function (event) {
 });
 
 function isShell(pathname) {
-  return /\/(index\.html|manifest\.webmanifest|icon-(180|192|512)\.png)$/.test(pathname) ||
+  return /\/(index\.html|instalar\.html|manifest\.webmanifest|icon-(180|192|512)\.png)$/.test(pathname) ||
     pathname.endsWith('/');
 }
 
@@ -48,7 +48,9 @@ self.addEventListener('fetch', function (event) {
   // Esqueleto do app: network-first (versão nova sempre que houver internet),
   // cache apenas como fallback pra abrir e ler offline.
   if (request.mode === 'navigate' || isShell(url.pathname)) {
-    var key = request.mode === 'navigate' ? 'index.html' : url.pathname;
+    var key = request.mode === 'navigate'
+      ? (/\/instalar\.html$/.test(url.pathname) ? 'instalar.html' : 'index.html')
+      : url.pathname;
     event.respondWith(
       fetch(request).then(function (response) {
         if (response && response.ok) {

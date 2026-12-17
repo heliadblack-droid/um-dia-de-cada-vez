@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Instalar o Um Dia de Cada Vez</title>
+<meta name="description" content="Fixe o devocional Um Dia de Cada Vez na tela inicial do celular.">
+<meta name="theme-color" content="#fdf3e3">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Um Dia de Cada Vez">
+<style>
+:root{
+  --creme:#fdf6e9; --dourado:#e9a13b; --dourado2:#f5c542;
+  --terracota:#c96f4a; --vinho:#7a2e35; --salvia:#7a8f6a; --salvia2:#5a744f;
+  --texto:#4a3428; --suave:#8a6f5c;
+  --sombra:0 18px 45px rgba(122,46,53,.14),0 4px 14px rgba(201,111,74,.10);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--texto);min-height:100vh;text-align:center;
+  background:linear-gradient(180deg,#fdeeda 0%,var(--creme) 38%,#f7ecd7 100%);
+  padding:calc(34px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom))}
+.wrap{max-width:520px;margin:0 auto}
+.marca{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--terracota);font-weight:700}
+img.icone{width:104px;height:104px;border-radius:26px;object-fit:cover;margin-top:16px;box-shadow:var(--sombra)}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:31px;line-height:1.15;margin:16px 0 8px;color:var(--vinho)}
+h1 em{color:var(--terracota)}
+p{color:var(--suave);line-height:1.65;margin:0}
+.intro{max-width:430px;margin:0 auto}
+.card{background:linear-gradient(160deg,#fff8ea 0%,#fdeeda 52%,#fbe3c2 100%);
+  border:1px solid rgba(233,161,59,.28);border-radius:24px;box-shadow:var(--sombra);
+  padding:20px 22px;text-align:left;margin:20px 0 0;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;
+  background:linear-gradient(90deg,var(--salvia),var(--dourado2),var(--terracota))}
+.card h2{font-family:Georgia,serif;font-size:19px;color:var(--vinho);margin:2px 0 10px}
+.card p{color:#5a4436;font-size:15.5px}
+.card b{color:var(--vinho)}
+.card .pronto{margin-top:10px;color:var(--salvia2);font-weight:600}
+.btn{display:block;border-radius:999px;padding:16px;font-weight:700;font-size:17px;
+  text-decoration:none;margin-top:16px;background:linear-gradient(135deg,var(--dourado2),var(--dourado));
+  color:#4a2c14;box-shadow:0 8px 20px rgba(233,161,59,.35)}
+.btn:active{transform:scale(.98)}
+.btn-claro{background:linear-gradient(135deg,#e3ecd2,#cfe0b8);color:var(--salvia2);
+  border:1.5px solid var(--salvia);box-shadow:none}
+.dica{font-size:13.5px;margin-top:14px}
+.ja-instalado{display:none;margin:20px auto 0;max-width:430px;
+  background:linear-gradient(135deg,rgba(122,143,106,.20),rgba(245,197,66,.18));
+  border:1px solid rgba(122,143,106,.35);border-radius:18px;padding:13px 18px;
+  font-size:14.5px;line-height:1.55;color:var(--texto)}
+footer{margin-top:30px;font-size:12.5px;line-height:1.65;color:var(--suave)}
+footer .rodape-titulo{display:block;font-family:Georgia,serif;font-size:13.5px;font-weight:600;color:var(--vinho);margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="marca">Devocional diário</div>
+  <img class="icone" src="icon-512.png" alt="Um Dia de Cada Vez">
+  <h1>Instalar o <em>Um Dia de Cada Vez</em></h1>
+  <p class="intro">Fixe o devocional na tela inicial do celular, igualzinho a um app:
+  abre rapidinho, sem procurar o link — e depois da primeira abertura, funciona até sem internet. ☀️</p>
+
+  <div class="ja-instalado" id="jaInstalado">💛 Parece que você já está usando o app instalado. Que bom te ver por aqui!</div>
+
+  <div class="card">
+    <h2>📱 No Android (Chrome)</h2>
+    <p>1. Toque no botão dourado abaixo para abrir o devocional<br>
+    2. Toque nos três pontinhos <b>⋮</b> no canto de cima do Chrome<br>
+    3. Toque em <b>“Instalar app”</b> ou <b>“Adicionar à tela inicial”</b><br>
+    4. Confirme em <b>“Instalar”</b> / <b>“Adicionar”</b></p>
+    <p class="pronto">Pronto! O ícone aparece na sua tela inicial 🎵</p>
+  </div>
+
+  <div class="card">
+    <h2>🍎 No iPhone (Safari)</h2>
+    <p>1. Toque no botão verde abaixo para abrir o devocional<br>
+    2. Toque em <b>Compartilhar</b> (quadradinho com seta para cima)<br>
+    3. Toque em <b>“Adicionar à Tela de Início”</b><br>
+    4. Toque em <b>“Adicionar”</b></p>
+    <p class="pronto">Pronto! O ícone aparece na sua tela inicial 🎵</p>
+  </div>
+
+  <a class="btn" href="./">📱 Android — abrir e instalar</a>
+  <a class="btn btn-claro" href="./">🍎 iPhone — abrir e instalar</a>
+  <p class="dica">Toque no botão do seu celular e siga o passo a passo aqui de cima 👆</p>
+
+  <footer>
+    <span class="rodape-titulo">Um Dia de Cada Vez — Devocional autoral desenvolvido por Heliad Ferreira</span>
+    Este devocional não é uma publicação oficial das Testemunhas de Jeová.<br>
+    Todos os versículos citados são da Tradução do Novo Mundo, com referência.
+  </footer>
+</div>
+<script>
+"use strict";
+if((window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)
+   || window.navigator.standalone === true){
+  document.getElementById("jaInstalado").style.display = "block";
+}
+if("serviceWorker" in navigator){
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  });
+}
+</script>
+</body>
+</html>
