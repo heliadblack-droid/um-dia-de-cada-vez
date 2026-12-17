@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Um Dia de Cada Vez — Devocional</title>
-<meta name="description" content="Devocional diário autoral feito com carinho.">
+<title>Um Dia de Cada Vez — Estudo Bíblico Diário</title>
+<meta name="description" content="Estudo bíblico diário autoral feito com carinho.">
 <meta name="theme-color" content="#fdf3e3">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -174,7 +174,7 @@ body.noite .btn-outra{color:var(--dourado2)}
 .convite-instalar{display:inline-flex;align-items:center;gap:7px;margin-top:12px;border:1.5px dashed rgba(201,111,74,.45);border-radius:999px;padding:9px 18px;font-size:13.5px;font-weight:700;color:var(--terracota);text-decoration:none;background:linear-gradient(135deg,rgba(245,197,66,.16),rgba(201,111,74,.10))}
 body.noite .convite-instalar{color:var(--dourado2);border-color:rgba(245,197,66,.45)}
 .convite-instalar:active{transform:scale(.98)}
-/* ---- Ouvir o devocional (áudio gravado do dia) ---- */
+/* ---- Ouvir o estudo de hoje (áudio gravado do dia) ---- */
 .ouvir-linha{display:flex;gap:10px;margin-top:16px}
 .btn-ouvir{background:linear-gradient(135deg,#e3ecd2,#cfe0b8);border:1.5px solid var(--salvia);color:var(--salvia2)}
 body.noite .btn-ouvir{background:linear-gradient(135deg,#54684a,#42543a);color:#e6f2d8;border-color:rgba(185,211,168,.5)}
@@ -212,7 +212,7 @@ body.noite .amanhecer-form select{background:#463b55;color:#f7ead9;border-color:
 .amanhecer-form button{border:0;cursor:pointer;border-radius:999px;padding:10px 18px;font:inherit;font-size:14px;font-weight:700;background:linear-gradient(135deg,var(--dourado2),var(--dourado));color:#4a2c14}
 .amanhecer-nota{font-size:12.5px;color:var(--suave);margin-top:6px;min-height:16px}
 body.noite .amanhecer-nota{color:#d9c3ae}
-/* ---- Estudo em família: devocional curtinho da semana ---- */
+/* ---- Estudo em família: estudo curtinho da semana ---- */
 .familia-cartao{background:linear-gradient(160deg,#f2f5e6 0%,#fdf3dc 55%,#fbe3c2 100%);border:1px solid rgba(122,143,106,.38);border-radius:var(--raio);box-shadow:var(--sombra);padding:26px 24px 22px;margin-top:16px;position:relative;overflow:hidden}
 .familia-cartao::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--dourado2),var(--salvia),var(--terracota))}
 body.noite .familia-cartao{background:linear-gradient(160deg,#3d4a3f,#3d3348 55%,#4a3542);color:#f7ead9;border-color:rgba(185,211,168,.35)}
@@ -325,7 +325,7 @@ body.noite .licao-rotulo{color:#b9d3a8}
 <body>
 <div class="wrap">
   <header>
-    <div class="marca">Devocional diário</div>
+    <div class="marca">Estudo bíblico diário</div>
     <h1>Um Dia de Cada Vez</h1>
     <div class="subtitulo">feito com carinho, para começar o dia em paz</div>
     <!-- Sol nascendo atrás das colinas: assinatura visual do app -->
@@ -353,7 +353,7 @@ body.noite .licao-rotulo{color:#b9d3a8}
     <div class="sequencia oculto" id="sequencia" aria-live="polite"></div>
     <div class="amanhecer-destaque oculto" id="amanhecerDestaque" aria-live="polite">
       <div class="titulo-amanhecer" id="tituloAmanhecer"></div>
-      <div class="texto-amanhecer">Seu devocional de hoje está logo abaixo, esperando por você. 🌅</div>
+      <div class="texto-amanhecer">Seu estudo de hoje está logo abaixo, esperando por você. 🌅</div>
     </div>
     <button class="personalizar" id="btnPersonalizar" type="button">Quer seu nome aqui? Toque para personalizar</button>
     <form class="nome-form oculto" id="formNome">
@@ -363,7 +363,7 @@ body.noite .licao-rotulo{color:#b9d3a8}
     <div><a class="convite-instalar oculto" id="conviteInstalar" href="instalar.html">📲&nbsp; Instalar no celular</a></div>
     <div><button class="personalizar" id="btnAmanhecer" type="button">🌅 Meu amanhecer: desligado</button></div>
     <form class="amanhecer-form oculto" id="formAmanhecer">
-      <label for="selectAmanhecer">Hora do meu devocional</label>
+      <label for="selectAmanhecer">Hora do meu estudo</label>
       <select id="selectAmanhecer">
         <option value="">Desligado</option>
         <option value="5">5h</option>
@@ -382,7 +382,7 @@ body.noite .licao-rotulo{color:#b9d3a8}
   <main>
     <section id="tela-hoje">
       <article class="cartao" id="cartaoDia" aria-live="polite">
-        <button class="voltar-hoje oculto" id="btnVoltarHoje" type="button">← Voltar para o devocional de hoje</button>
+        <button class="voltar-hoje oculto" id="btnVoltarHoje" type="button">← Voltar para o estudo de hoje</button>
         <div><span class="tema" id="diaTema"></span></div>
         <h2 class="titulo-dia" id="diaTitulo"></h2>
         <blockquote class="versiculo">
@@ -391,12 +391,12 @@ body.noite .licao-rotulo{color:#b9d3a8}
         </blockquote>
         <p class="reflexao" id="diaReflexao"></p>
         <div class="aplicacao oculto" id="diaAplicacaoBox">
-          <h3>Como aplicar o devocional no dia de hoje?</h3>
+          <h3>Como aplicar o estudo no dia de hoje?</h3>
           <p id="diaAplicacao"></p>
         </div>
         <div class="frase" id="diaFrase"></div>
         <div class="ouvir-linha" id="ouvirLinha">
-          <button class="btn btn-ouvir" id="btnOuvir" type="button">🔊&nbsp; Ouvir o devocional</button>
+          <button class="btn btn-ouvir" id="btnOuvir" type="button">🔊&nbsp; Ouvir o estudo de hoje</button>
           <button class="btn btn-parar oculto" id="btnPararLeitura" type="button">⏹ Parar</button>
           <audio id="audioDevocional" preload="none"></audio>
         </div>
@@ -478,7 +478,7 @@ body.noite .licao-rotulo{color:#b9d3a8}
 
     <section id="tela-familia" class="oculto">
       <h2 class="secao">Estudo em família</h2>
-      <p class="ajuda">Um devocional curtinho da semana para ler junto, com calma — na mesa, no sofá, onde a família estiver.</p>
+      <p class="ajuda">Um estudo curtinho da semana para ler junto, com calma — na mesa, no sofá, onde a família estiver.</p>
       <article class="familia-cartao" aria-live="polite">
         <div class="familia-semana" id="familiaSemana"></div>
         <div><span class="tema" id="familiaTema"></span></div>
@@ -553,7 +553,7 @@ body.noite .licao-rotulo{color:#b9d3a8}
           <span class="visita-ref" id="visitaRef"></span>
         </blockquote>
         <div class="visita-aplicacao">
-          <h3 id="visitaAplicacaoTitulo">Como aplicar o devocional no dia de hoje?</h3>
+          <h3 id="visitaAplicacaoTitulo">Como aplicar o estudo no dia de hoje?</h3>
           <p id="visitaAplicacao"></p>
         </div>
       </article>
@@ -568,13 +568,13 @@ body.noite .licao-rotulo{color:#b9d3a8}
   </main>
 
   <footer>
-    <span class="rodape-titulo">Um Dia de Cada Vez — Devocional autoral desenvolvido por Heliad Ferreira</span>
-    Este devocional não é uma publicação oficial das Testemunhas de Jeová.<br>
+    <span class="rodape-titulo">Um Dia de Cada Vez — Estudo bíblico diário autoral desenvolvido por Heliad Ferreira</span>
+    Este estudo não é uma publicação oficial das Testemunhas de Jeová.<br>
     Todos os versículos citados são da Tradução do Novo Mundo, com referência.
   </footer>
 </div>
 
-<nav aria-label="Navegação do devocional">
+<nav aria-label="Navegação do estudo bíblico diário">
   <div class="linha">
     <button type="button" data-tela="hoje" class="ativo"><span class="icone">☀</span>Hoje</button>
     <button type="button" data-tela="anteriores"><span class="icone">☰</span>Anteriores</button>
@@ -586,7 +586,7 @@ body.noite .licao-rotulo{color:#b9d3a8}
 
 <script>
 "use strict";
-/* 366 dias girando pela data — um devocional para cada dia do ano. Versículos conferidos na
+/* 366 dias girando pela data — um estudo para cada dia do ano. Versículos conferidos na
    redação da Tradução do Novo Mundo (edição brasileira), em citações
    de publicações TJ — não é paráfrase nem outra tradução. */
 const DIAS = [
@@ -3038,7 +3038,7 @@ $("btnVoltarHoje").addEventListener("click", () => {
 function textoCompartilhar(d){
   return "☀️ " + d.titulo + "\n\n" + d.versiculo + "\n— " + d.ref +
     "\n\n" + d.frase +
-    "\n\nUm devocional por dia, feito com carinho. Comece o seu dia em paz.\n— Um Dia de Cada Vez";
+    "\n\nUm estudo bíblico por dia, feito com carinho. Comece o seu dia em paz.\n— Um Dia de Cada Vez";
 }
 function quebrarLinhas(ctx, texto, larguraMax){
   const linhas = [];
@@ -3072,7 +3072,7 @@ function desenharCartao(d){
 
   try{ ctx.letterSpacing = "9px"; }catch(e){}
   ctx.fillStyle = "#c96f4a"; ctx.font = "700 30px -apple-system, 'Segoe UI', Arial, sans-serif";
-  ctx.fillText("DEVOCIONAL DIÁRIO", cx, 128);
+  ctx.fillText("ESTUDO BÍBLICO DIÁRIO", cx, 128);
   try{ ctx.letterSpacing = "0px"; }catch(e){}
   ctx.fillStyle = "#7a2e35"; ctx.font = "600 68px Georgia, 'Times New Roman', serif";
   ctx.fillText("Um Dia de Cada Vez", cx, 208);
@@ -3321,7 +3321,7 @@ function marcarSequencia(){
 marcarSequencia();
 
 
-/* ---- Caixinha de emoção livre: versículo + breve devocional ----
+/* ---- Caixinha de emoção livre: versículo + breve estudo ----
    Versículos na redação da Tradução do Novo Mundo, reaproveitando os
    já conferidos nos 30 dias e citações confirmadas (ex.: Jeremias
    29:11, 12 e Salmo 56:8 em A Sentinela n.º 3 de 2018). */
@@ -3419,7 +3419,7 @@ $("btnOutraEmocao").addEventListener("click", () => {
   if(!instalado) $("conviteInstalar").classList.remove("oculto");
 })();
 
-/* ---- Ouvir o devocional: áudio gravado de cada dia (audio/dia-NNN.mp3) ----
+/* ---- Ouvir o estudo de hoje: áudio gravado de cada dia (audio/dia-NNN.mp3) ----
    A leitura é gravada em levas de 30 dias. Dia ainda sem áudio mostra
    "Áudio deste dia em breve 💛" em vez de falhar calado. */
 let leituraEstado = "parado"; /* parado | carregando | lendo | pausado | embreve */
@@ -3442,8 +3442,8 @@ function atualizarBotaoOuvir(){
     btn.innerHTML = "Áudio deste dia em breve 💛";
     btn.setAttribute("aria-label", "Áudio deste dia em breve");
   } else {
-    btn.innerHTML = "🔊&nbsp; Ouvir o devocional";
-    btn.setAttribute("aria-label", "Ouvir o devocional");
+    btn.innerHTML = "🔊&nbsp; Ouvir o estudo de hoje";
+    btn.setAttribute("aria-label", "Ouvir o estudo de hoje");
   }
   $("btnPararLeitura").classList.toggle("oculto",
     leituraEstado !== "lendo" && leituraEstado !== "pausado" && leituraEstado !== "carregando");
@@ -3701,7 +3701,7 @@ function montarDiario(){
 montarDiario();
 
 
-/* ---- Estudo em família: devocional curtinho da semana ----
+/* ---- Estudo em família: estudo curtinho da semana ----
    Estrutura pronta para 52 semanas; por enquanto as primeiras 8,
    rodando pela semana do ano (passou das 8, volta ao início).
    Versículos completos, sem reticências, na redação da Tradução
@@ -3770,7 +3770,7 @@ function montarEstudoFamilia(){
 montarEstudoFamilia();
 
 /* ---- Amanhecer personalizado: ritual de abertura ----
-   A pessoa escolhe a hora do devocional dela. Ao abrir o app, se já
+   A pessoa escolhe a hora do estudo dela. Ao abrir o app, se já
    passou dessa hora e ela ainda não tinha lido hoje, o app abre
    direto no cartão do dia, com a saudação em destaque. Sem push:
    é o ritual de abertura, guardado só neste aparelho. */
@@ -3824,7 +3824,7 @@ $("formAmanhecer").addEventListener("submit", e => {
   atualizarBotaoAmanhecer();
   $("amanhecerNota").textContent = valor === ""
     ? "Amanhecer personalizado desligado. Você pode ligar quando quiser. 💛"
-    : "Guardado neste aparelho ✓ Ao abrir o app a partir das " + valor + "h, seu devocional te espera em destaque. 🌅";
+    : "Guardado neste aparelho ✓ Ao abrir o app a partir das " + valor + "h, seu estudo te espera em destaque. 🌅";
 });
 aplicarAmanhecer();
 
@@ -3840,7 +3840,7 @@ aplicarAmanhecer();
    Estrutura pronta para crescer em levas: basta acrescentar
    devocionais aos arrays abaixo. */
 const VOLTA_CASA = {
- boasVindas:"Se você chegou até aqui, respira. Esta parte do devocional foi feita pensando em você, sem pressa e sem sermão. Jeová conhece a sua história inteira — e o coração dele continua voltado para quem quer voltar. Aqui você vai encontrar encorajamento para fortalecer a fé e dar, no seu tempo, os passos do caminho de volta: orar, assistir às reuniões e procurar os anciãos, que são quem Jeová usa para ajudar nessa volta. Você não precisa resolver tudo hoje. Um dia de cada vez.",
+ boasVindas:"Se você chegou até aqui, respira. Esta parte do estudo foi feita pensando em você, sem pressa e sem sermão. Jeová conhece a sua história inteira — e o coração dele continua voltado para quem quer voltar. Aqui você vai encontrar encorajamento para fortalecer a fé e dar, no seu tempo, os passos do caminho de volta: orar, assistir às reuniões e procurar os anciãos, que são quem Jeová usa para ajudar nessa volta. Você não precisa resolver tudo hoje. Um dia de cada vez.",
  devocionais:[
   {tema:"O pai que corre", titulo:"O pai que corre ao encontro",
    versiculo:"“Jeová é misericordioso e compassivo, vagaroso em irar-se e cheio de amor leal.”",
@@ -3899,7 +3899,7 @@ function cartaoCaminho(d){
     '<h2 class="titulo-dia"></h2>' +
     '<blockquote class="versiculo"><span class="v"></span><span class="ref"></span></blockquote>' +
     '<p class="reflexao"></p>' +
-    '<div class="aplicacao"><h3>Como aplicar o devocional no dia de hoje?</h3><p></p></div>';
+    '<div class="aplicacao"><h3>Como aplicar o estudo no dia de hoje?</h3><p></p></div>';
   artigo.querySelector(".tema").textContent = d.tema;
   artigo.querySelector(".titulo-dia").textContent = d.titulo;
   artigo.querySelector(".v").textContent = d.versiculo;
@@ -4045,7 +4045,7 @@ function montarVisita(){
   $("visitaVersiculo").textContent = d.versiculo;
   $("visitaRef").textContent = d.ref;
   if(d.aplicacao){
-    $("visitaAplicacaoTitulo").textContent = "Como aplicar o devocional no dia de hoje?";
+    $("visitaAplicacaoTitulo").textContent = "Como aplicar o estudo no dia de hoje?";
     $("visitaAplicacao").textContent = d.aplicacao;
   } else {
     $("visitaAplicacaoTitulo").textContent = "Uma palavra para conversar";
