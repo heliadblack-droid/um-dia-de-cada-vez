@@ -44,6 +44,8 @@ body.noite h1{color:#fbeed3}
 .saudacao{font-family:Georgia,serif;font-size:27px;margin:10px 0 2px;color:var(--vinho)}
 body.noite .saudacao{color:#fbeed3}
 .data{color:var(--suave);font-size:14px;text-transform:capitalize}
+.frase-motivacional{margin:14px auto 2px;max-width:440px;font-family:Georgia,serif;font-style:italic;font-size:16.5px;line-height:1.55;color:var(--vinho);background:linear-gradient(135deg,rgba(245,197,66,.20),rgba(201,111,74,.12));border:1px solid rgba(233,161,59,.30);border-radius:18px;padding:13px 18px}
+body.noite .frase-motivacional{color:var(--dourado2);background:linear-gradient(135deg,rgba(245,197,66,.14),rgba(201,111,74,.16));border-color:rgba(245,197,66,.30)}
 .personalizar{margin-top:8px;border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:700;color:var(--terracota);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px 8px}
 body.noite .personalizar{color:var(--dourado2)}
 .nome-form{margin:10px auto 0;max-width:340px;display:flex;gap:8px}
@@ -152,6 +154,7 @@ body.noite nav button.ativo{background:#4a3d55;color:var(--dourado2)}
     </svg>
     <div class="saudacao" id="saudacao">Bom dia</div>
     <div class="data" id="dataHoje"></div>
+    <div class="frase-motivacional" id="fraseMotivacional" aria-live="polite"></div>
     <button class="personalizar" id="btnPersonalizar" type="button">Quer seu nome aqui? Toque para personalizar</button>
     <form class="nome-form oculto" id="formNome">
       <input id="inputNome" type="text" maxlength="30" autocomplete="given-name" placeholder="Como quer ser chamado?">
@@ -284,6 +287,31 @@ function saudacaoPorHora(){
   const nome = (localStorage.getItem("devocional-nome") || "").trim();
   return nome ? base + ", " + nome : base;
 }
+/* ---- Frases motivacionais: uma diferente a cada entrada no app ---- */
+const FRASES_MOTIVACIONAIS = [
+ "Hoje é um ótimo dia para ir à reunião!",
+ "Você já pensou em como Jeová fica feliz quando você dedica mais tempo a ele?",
+ "Jeová fica muito feliz quando você fala sobre ele para alguém, seja um pioneiro!",
+ "Hoje é um ótimo dia para você retornar a Jeová!",
+ "Hoje é um ótimo dia para confiar em Jeová de todo o coração.",
+ "Você já agradeceu a Jeová por uma coisa boa de hoje?",
+ "Uma oração sincera muda o rumo do dia. Já falou com Jeová hoje?",
+ "Jeová vê o seu esforço, mesmo quando ninguém mais vê.",
+ "Que tal mandar uma mensagem de encorajamento para um irmão hoje?",
+ "O novo mundo está cada vez mais perto. Continue firme!",
+ "Hoje é um ótimo dia para ler um capítulo da Bíblia com calma.",
+ "Você não está sozinho: Jeová segura a sua mão.",
+ "Assim como Jeová está mudando a sua vida, fale dele para alguém hoje.",
+ "Descanse em Jeová: ele cuida de você em todos os momentos."
+];
+function mostrarFraseMotivacional(){
+  const ultima = parseInt(localStorage.getItem("devocional-frase-ultima"), 10);
+  let i;
+  do{ i = Math.floor(Math.random() * FRASES_MOTIVACIONAIS.length); }
+  while(FRASES_MOTIVACIONAIS.length > 1 && i === ultima);
+  localStorage.setItem("devocional-frase-ultima", String(i));
+  $("fraseMotivacional").textContent = FRASES_MOTIVACIONAIS[i];
+}
 function atualizarSaudacao(){
   $("saudacao").textContent = saudacaoPorHora();
   const nome = (localStorage.getItem("devocional-nome") || "").trim();
@@ -351,6 +379,7 @@ function trocarTela(nome){
 }
 
 atualizarSaudacao();
+mostrarFraseMotivacional();
 $("btnPersonalizar").addEventListener("click", () => {
   const form = $("formNome");
   form.classList.toggle("oculto");
