@@ -252,6 +252,74 @@ body.noite .caminho-boasvindas{background:linear-gradient(150deg,rgba(245,197,66
 body.noite .caminho-passo{background:linear-gradient(150deg,rgba(84,104,74,.42),rgba(93,68,56,.42));border-color:rgba(185,211,168,.38)}
 body.noite .caminho-passo h3{color:#b9d3a8}
 body.noite .caminho-passo p{color:#efe0cd}
+
+/* ---- Um dia mais perto do novo mundo (na celebração diária) ---- */
+.jornada-esperanca{font-size:14px;line-height:1.55;margin-top:8px;color:var(--salvia2);font-weight:700}
+body.noite .jornada-esperanca{color:#b9d3a8}
+/* ---- Palavra da madrugada / Modo visita: entradas discretas ---- */
+.btn-madrugada{margin-top:10px;border:1.5px solid rgba(122,143,106,.45);background:linear-gradient(135deg,rgba(122,143,106,.16),rgba(245,197,66,.14));border-radius:999px;padding:9px 18px;font:inherit;font-size:13.5px;font-weight:700;color:var(--salvia2);cursor:pointer}
+body.noite .btn-madrugada{color:#b9d3a8;border-color:rgba(185,211,168,.5)}
+.btn-madrugada:active{transform:scale(.98)}
+.btn-visita{width:100%;margin-top:10px;background:transparent;border:1.5px dashed rgba(122,143,106,.55);color:var(--salvia2)}
+body.noite .btn-visita{color:#b9d3a8;border-color:rgba(185,211,168,.55)}
+/* Tela calma e escura da madrugada */
+.madrugada-cartao{background:linear-gradient(165deg,#2e2a3d,#3d3348 55%,#4a3542);color:#f7ead9;border:1px solid rgba(245,197,66,.30);border-radius:var(--raio);box-shadow:var(--sombra);padding:28px 24px 24px;margin-top:16px;position:relative;overflow:hidden}
+.madrugada-cartao::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,#54684a,var(--dourado2),var(--terracota))}
+.madrugada-cartao .titulo-dia{color:#fbeed3}
+.madrugada-cartao .versiculo{background:linear-gradient(135deg,#54405a,#5d4438);color:#fbeed3;border-color:rgba(245,197,66,.35)}
+.madrugada-cartao .reflexao{color:#efe0cd}
+.madrugada-oracao{margin-top:20px;background:rgba(245,197,66,.10);border:1px solid rgba(245,197,66,.32);border-left:5px solid var(--dourado);border-radius:0 18px 18px 0;padding:16px 18px 14px}
+.madrugada-oracao h3{font-family:Georgia,serif;font-size:18px;color:var(--dourado2);margin:0 0 10px}
+.madrugada-oracao p{margin:0 0 9px;font-family:Georgia,serif;font-style:italic;font-size:16.5px;line-height:1.65;color:#f7ead9}
+.madrugada-oracao p:last-child{margin-bottom:2px}
+.madrugada-nota{font-size:13px;color:#d9c3ae;text-align:center;margin-top:10px;min-height:18px}
+.btn-ouvir-madrugada{background:linear-gradient(135deg,#54684a,#42543a);border:1.5px solid rgba(185,211,168,.55);color:#e6f2d8;width:100%;margin-top:16px}
+/* Modo visita: tela limpa, letra grande, para ler junto */
+.visita-cartao{background:linear-gradient(160deg,#fff8ea,#fdeeda 55%,#fbe3c2);border:1px solid rgba(233,161,59,.30);border-radius:var(--raio);box-shadow:var(--sombra);padding:34px 26px 28px;margin-top:16px;position:relative;overflow:hidden;text-align:center}
+.visita-cartao::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--salvia),var(--dourado2),var(--terracota))}
+body.noite .visita-cartao{background:linear-gradient(160deg,#463a55,#3d3348 55%,#4a3542);color:#f7ead9;border-color:rgba(245,197,66,.26)}
+.visita-titulo{font-family:Georgia,serif;font-size:21px;color:var(--suave);margin:0 0 18px;font-weight:600}
+body.noite .visita-titulo{color:#d9c3ae}
+.visita-versiculo{font-family:Georgia,serif;font-size:27px;line-height:1.6;font-style:italic;color:var(--vinho);margin:0}
+body.noite .visita-versiculo{color:#fbeed3}
+.visita-ref{display:block;margin-top:14px;font-style:normal;font-size:16px;letter-spacing:.06em;color:var(--terracota);font-weight:700}
+body.noite .visita-ref{color:var(--dourado2)}
+.visita-aplicacao{margin-top:28px;text-align:left;background:linear-gradient(150deg,rgba(227,236,210,.75),rgba(253,238,196,.65));border:1px solid rgba(122,143,106,.35);border-left:5px solid var(--salvia);border-radius:0 18px 18px 0;padding:20px 20px 18px}
+.visita-aplicacao h3{font-family:Georgia,serif;font-size:20px;color:var(--salvia2);margin:0 0 10px}
+.visita-aplicacao p{margin:0;font-size:19px;line-height:1.75;color:#5a4436}
+body.noite .visita-aplicacao{background:linear-gradient(150deg,rgba(84,104,74,.42),rgba(93,68,56,.42));border-color:rgba(185,211,168,.38)}
+body.noite .visita-aplicacao h3{color:#b9d3a8}
+body.noite .visita-aplicacao p{color:#efe0cd}
+.visita-sair{width:100%;margin-top:18px;background:transparent;border:1.5px solid var(--dourado);color:var(--vinho)}
+body.noite .visita-sair{color:var(--dourado2)}
+@media (max-width:380px){.visita-versiculo{font-size:24px}.visita-aplicacao p{font-size:17.5px}}
+/* ---- Diário: retrospectiva do mês + o que Jeová me ensinou (só aqui dentro) ---- */
+.diario-opcoes{margin:6px 0 16px;background:linear-gradient(150deg,rgba(245,197,66,.20),rgba(201,111,74,.12));border:1px solid rgba(233,161,59,.32);border-radius:20px;padding:16px 16px 14px}
+body.noite .diario-opcoes{background:linear-gradient(150deg,rgba(245,197,66,.14),rgba(201,111,74,.18));border-color:rgba(245,197,66,.32)}
+.diario-opcoes .linha-mes{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.diario-opcoes label{font-size:13.5px;font-weight:700;color:var(--suave)}
+body.noite .diario-opcoes label{color:#d9c3ae}
+.diario-opcoes select{border:1.5px solid #ecd9ba;border-radius:999px;background:linear-gradient(160deg,#fff8ea,#fdeeda);padding:9px 14px;font:inherit;font-size:14.5px;color:var(--texto);text-transform:capitalize}
+body.noite .diario-opcoes select{background:#463b55;color:#f7ead9;border-color:#5d4f6e}
+.diario-opcoes select:focus{outline:2px solid var(--dourado2);border-color:transparent}
+.diario-opcoes .linha-botoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-diario-opcao{border:1.5px solid var(--dourado);background:linear-gradient(135deg,rgba(245,197,66,.22),rgba(201,111,74,.14));border-radius:16px;padding:13px 10px;font:inherit;font-size:14.5px;font-weight:700;color:var(--vinho);cursor:pointer;line-height:1.35}
+body.noite .btn-diario-opcao{color:var(--dourado2)}
+.btn-diario-opcao:active{transform:scale(.98)}
+.btn-diario-opcao[aria-expanded="true"]{background:linear-gradient(135deg,var(--dourado2),var(--dourado));color:#4a2c14}
+.diario-painel{margin:0 0 16px}
+.diario-painel-cabecalho{text-align:center;margin:4px 0 12px}
+.diario-painel-cabecalho h3{font-family:Georgia,serif;font-size:20px;color:var(--vinho);margin:0 0 4px;text-transform:capitalize}
+body.noite .diario-painel-cabecalho h3{color:#fbeed3}
+.diario-painel-contador{font-family:Georgia,serif;font-style:italic;font-size:14.5px;color:var(--salvia2)}
+body.noite .diario-painel-contador{color:#b9d3a8}
+.diario-fecho{text-align:center;font-family:Georgia,serif;font-style:italic;font-size:15.5px;line-height:1.6;color:var(--vinho);margin:16px 6px 4px}
+body.noite .diario-fecho{color:var(--dourado2)}
+.licao-versiculo{font-family:Georgia,serif;font-style:italic;font-size:15.5px;line-height:1.6;color:#5d4030;background:linear-gradient(135deg,#fdeec4,#fbd98f);border:1px solid rgba(233,161,59,.35);border-left:4px solid var(--dourado);border-radius:0 14px 14px 0;padding:12px 14px;margin:10px 0}
+body.noite .licao-versiculo{background:linear-gradient(135deg,#54405a,#5d4438);color:#fbeed3;border-color:rgba(245,197,66,.35)}
+.licao-versiculo .ref{margin-top:6px}
+.licao-rotulo{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--salvia2);margin-top:10px}
+body.noite .licao-rotulo{color:#b9d3a8}
 </style>
 </head>
 <body>
@@ -308,6 +376,7 @@ body.noite .caminho-passo p{color:#efe0cd}
       <button type="submit">Salvar</button>
     </form>
     <div class="amanhecer-nota" id="amanhecerNota" aria-live="polite"></div>
+    <div><button class="btn-madrugada" id="btnMadrugada" type="button">🌙&nbsp; Palavra da madrugada</button></div>
   </header>
 
   <main>
@@ -344,6 +413,7 @@ body.noite .caminho-passo p{color:#efe0cd}
         <div class="faixa-nota" id="diaFaixa"></div>
         <button class="btn btn-compartilhar" id="btnCompartilhar" type="button">↗&nbsp; Compartilhar este dia</button>
         <div class="compartilhar-nota" id="compartilharNota" aria-live="polite"></div>
+        <button class="btn btn-visita" id="btnVisita" type="button">🤲&nbsp; Modo visita — ler junto com alguém</button>
       </article>
 
       <h2 class="secao" id="tituloSentimentos">Como você está hoje?</h2>
@@ -391,6 +461,18 @@ body.noite .caminho-passo p{color:#efe0cd}
       <h2 class="secao">Meu diário</h2>
       <p class="ajuda">O que Jeová te lembrou, dia após dia — guardado só neste aparelho.</p>
       <div class="diario-contador" id="diarioContador"></div>
+      <div class="diario-opcoes">
+        <div class="linha-mes">
+          <label for="selectMesDiario">Mês</label>
+          <select id="selectMesDiario"></select>
+        </div>
+        <div class="linha-botoes">
+          <button class="btn-diario-opcao" id="btnRetroMes" type="button" aria-expanded="false">📔 Retrospectiva do mês</button>
+          <button class="btn-diario-opcao" id="btnLicoesMes" type="button" aria-expanded="false">🌱 O que Jeová me ensinou</button>
+        </div>
+      </div>
+      <div class="diario-painel oculto" id="painelRetro" aria-live="polite"></div>
+      <div class="diario-painel oculto" id="painelLicoes" aria-live="polite"></div>
       <div class="lista" id="listaDiario"></div>
     </section>
 
@@ -435,6 +517,47 @@ body.noite .caminho-passo p{color:#efe0cd}
         <h3>Um passo de cada vez</h3>
         <p id="trabalhoPasso"></p>
       </div>
+    </section>
+
+
+    <section id="tela-madrugada" class="oculto">
+      <button class="voltar-hoje" type="button" data-voltar-hoje>← Voltar para hoje</button>
+      <h2 class="secao">🌙 Palavra da madrugada</h2>
+      <p class="ajuda">Para a hora em que o coração aperta e o sono não vem. Jeová está acordado com você.</p>
+      <article class="madrugada-cartao" aria-live="polite">
+        <div><span class="tema">Consolo</span></div>
+        <h2 class="titulo-dia" id="madrugadaTitulo"></h2>
+        <blockquote class="versiculo">
+          <span id="madrugadaVersiculo"></span>
+          <span class="ref" id="madrugadaRef"></span>
+        </blockquote>
+        <p class="reflexao" id="madrugadaReflexao"></p>
+        <div class="madrugada-oracao">
+          <h3>Oração guiada 🙏</h3>
+          <div id="madrugadaOracao"></div>
+        </div>
+        <button class="btn btn-ouvir-madrugada" id="btnOuvirMadrugada" type="button">🔊&nbsp; Ouvir esta palavra</button>
+        <audio id="audioMadrugada" preload="none"></audio>
+        <div class="madrugada-nota" id="madrugadaNota" aria-live="polite"></div>
+      </article>
+    </section>
+
+    <section id="tela-visita" class="oculto">
+      <button class="voltar-hoje" type="button" data-voltar-hoje>← Sair do modo visita</button>
+      <h2 class="secao">🤲 Modo visita</h2>
+      <p class="ajuda">Letra grande e tela limpa, para ler junto com quem está fraco ou longe — com calma, um versículo de cada vez.</p>
+      <article class="visita-cartao" aria-live="polite">
+        <p class="visita-titulo" id="visitaTitulo"></p>
+        <blockquote class="visita-versiculo">
+          <span id="visitaVersiculo"></span>
+          <span class="visita-ref" id="visitaRef"></span>
+        </blockquote>
+        <div class="visita-aplicacao">
+          <h3 id="visitaAplicacaoTitulo">Como aplicar o devocional no dia de hoje?</h3>
+          <p id="visitaAplicacao"></p>
+        </div>
+      </article>
+      <button class="btn visita-sair" type="button" data-voltar-hoje>← Sair do modo visita</button>
     </section>
 
     <section id="tela-favoritos" class="oculto">
@@ -2823,7 +2946,7 @@ function montarListas(){
   } else favs.forEach(i => favBox.appendChild(cartaoDia(i)));
 }
 function trocarTela(nome){
-  ["hoje","anteriores","diario","familia","favoritos","volta","trabalho"].forEach(t =>
+  ["hoje","anteriores","diario","familia","favoritos","volta","trabalho","madrugada","visita"].forEach(t =>
     $("tela-"+t).classList.toggle("oculto", t !== nome));
   document.querySelectorAll("nav button").forEach(b =>
     b.classList.toggle("ativo", b.dataset.tela === nome));
@@ -3097,6 +3220,42 @@ const FRASES_VITORIA = [
  "Você chegou até aqui com Jeová. Imagine onde ainda vai chegar.",
  "Um dia de cada vez, com Jeová, você chega lá."
 ];
+
+/* ---- Um dia mais perto: promessas do novo mundo, uma por dia ----
+   Esperança sem data: cada dia lido é um dia mais perto. */
+const PROMESSAS_NOVO_MUNDO = [
+ "Um dia sem dor, sem choro e sem despedidas.",
+ "A terra cheia de paz, como Jeová planejou desde o começo.",
+ "Reencontrar quem dormiu na morte, de braços abertos.",
+ "Nenhum habitante dizendo: estou doente.",
+ "Casas construídas e habitadas por quem as fez, sem medo.",
+ "Comida farta para todos, sem ninguém passar necessidade.",
+ "Animais em paz, sem ferir nem destruir.",
+ "A velhice e a fraqueza ficando para trás, para sempre.",
+ "Trabalho com alegria, vendo o fruto das próprias mãos.",
+ "Famílias unidas, sem separação nem distância.",
+ "A verdade enchendo a terra como as águas cobrem o mar.",
+ "Jovens e idosos com vigor renovado, como nos dias da juventude.",
+ "Nenhuma guerra, nenhuma arma, nenhuma notícia de violência.",
+ "O nome de Jeová conhecido e honrado em toda a terra.",
+ "Jardins florescendo onde hoje há tristeza e ruína.",
+ "Cada lágrima enxugada pela própria mão de Jeová.",
+ "Amizades eternas, sem o medo de perder quem a gente ama.",
+ "Tempo de sobra para aprender, criar e adorar com alegria.",
+ "O paraíso restaurado, do jeitinho que Jeová sonhou para nós.",
+ "Nenhuma noite de insônia por preocupação ou medo.",
+ "Crianças crescendo seguras, cercadas de amor e paz.",
+ "A justiça de Jeová em cada canto da terra.",
+ "Corpos saudáveis, mentes tranquilas, corações leves.",
+ "A congregação reunida para sempre, sem ninguém faltando.",
+ "Águas limpas, ar puro e a criação em harmonia.",
+ "Cada dia melhor que o anterior, por toda a eternidade.",
+ "Abraços que a morte não interrompe mais.",
+ "Jeová morando com a humanidade, perto como um Pai.",
+ "Nenhuma má notícia tirando o sono de ninguém.",
+ "A vida de verdade, aquela que Jeová sempre quis dar.",
+ "Louvor e gratidão enchendo a terra, um dia de cada vez — para sempre."
+];
 const MARCOS_JORNADA = {
  7:"✨ Marco de 7 dias: uma semana inteira de amanheceres com Jeová.",
  30:"✨ Marco de 30 dias: um mês caminhando, um dia de cada vez.",
@@ -3136,6 +3295,11 @@ function marcarSequencia(){
   frase.className = "jornada-frase";
   frase.textContent = FRASES_VITORIA[(total - 1) % FRASES_VITORIA.length];
   caixa.appendChild(frase);
+  const esperanca = document.createElement("div");
+  esperanca.className = "jornada-esperanca";
+  esperanca.textContent = "Um dia mais perto do novo mundo 🌅 — " +
+    PROMESSAS_NOVO_MUNDO[(total - 1) % PROMESSAS_NOVO_MUNDO.length];
+  caixa.appendChild(esperanca);
   if(MARCOS_JORNADA[total]){
     const marco = document.createElement("div");
     marco.className = "jornada-marco";
@@ -3354,16 +3518,16 @@ function iniciarLeitura(){
   $("btnPararLeitura").addEventListener("click", () => pararLeitura());
 })();
 
-/* ---- Meu diário: as anotações diárias viram lembranças guardadas ---- */
+/* ---- Meu diário: as anotações diárias viram lembranças guardadas ----
+   Dentro da aba Diário, sem nada fora dela: a retrospectiva do mês
+   (reler e agradecer) e "O que Jeová me ensinou" (lições do mês com
+   datas e os versículos daqueles dias). Só dados deste aparelho. */
 function indiceDaData(data){
   const inicio = new Date(data.getFullYear(), 0, 0);
   const dia = Math.floor((data - inicio) / 86400000);
   return ((dia - 1) % DIAS.length + DIAS.length) % DIAS.length;
 }
-function montarDiario(){
-  const lista = $("listaDiario");
-  const contador = $("diarioContador");
-  if(!lista || !contador) return;
+function coletarEntradasDiario(){
   const entradas = [];
   for(let i = 0; i < localStorage.length; i++){
     const chave = localStorage.key(i);
@@ -3375,33 +3539,164 @@ function montarDiario(){
     entradas.push({ data, texto });
   }
   entradas.sort((a, b) => b.data - a.data);
+  return entradas;
+}
+function chaveMesDiario(data){
+  return data.getFullYear() + "-" + String(data.getMonth() + 1).padStart(2, "0");
+}
+function rotuloMesDiario(chave){
+  const partes = chave.split("-");
+  const data = new Date(Number(partes[0]), Number(partes[1]) - 1, 1, 12);
+  return data.toLocaleDateString("pt-BR", {month:"long", year:"numeric"});
+}
+function entradasDoMes(entradas, chaveMes){
+  return entradas
+    .filter(e => chaveMesDiario(e.data) === chaveMes)
+    .sort((a, b) => a.data - b.data);
+}
+function cabecalhoPainelDiario(titulo, contador){
+  const cab = document.createElement("div");
+  cab.className = "diario-painel-cabecalho";
+  const h = document.createElement("h3");
+  h.textContent = titulo;
+  const c = document.createElement("div");
+  c.className = "diario-painel-contador";
+  c.textContent = contador;
+  cab.appendChild(h); cab.appendChild(c);
+  return cab;
+}
+function itemDiario(e, comVersiculo){
+  const dia = DIAS[indiceDaData(e.data)];
+  const item = document.createElement("article");
+  item.className = "diario-item";
+  const dataEl = document.createElement("div");
+  dataEl.className = "diario-data";
+  dataEl.textContent = e.data.toLocaleDateString("pt-BR",
+    {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+  item.appendChild(dataEl);
+  if(dia){
+    const tituloEl = document.createElement("h3");
+    tituloEl.textContent = dia.titulo;
+    item.appendChild(tituloEl);
+  }
+  if(comVersiculo && dia){
+    const rotulo = document.createElement("div");
+    rotulo.className = "licao-rotulo";
+    rotulo.textContent = "Versículo daquele dia";
+    item.appendChild(rotulo);
+    const verso = document.createElement("blockquote");
+    verso.className = "licao-versiculo";
+    const v = document.createElement("span");
+    v.textContent = dia.versiculo;
+    const r = document.createElement("span");
+    r.className = "ref";
+    r.textContent = dia.ref;
+    verso.appendChild(v); verso.appendChild(r);
+    item.appendChild(verso);
+    const rotuloNota = document.createElement("div");
+    rotuloNota.className = "licao-rotulo";
+    rotuloNota.textContent = "O que Jeová te lembrou";
+    item.appendChild(rotuloNota);
+  }
+  const textoEl = document.createElement("p");
+  textoEl.className = "diario-texto";
+  textoEl.textContent = e.texto;
+  item.appendChild(textoEl);
+  return item;
+}
+function montarRetroMes(entradas, chaveMes){
+  const painel = $("painelRetro");
+  if(!painel) return;
+  const doMes = entradasDoMes(entradas, chaveMes);
+  painel.innerHTML = "";
+  painel.appendChild(cabecalhoPainelDiario(
+    "Retrospectiva de " + rotuloMesDiario(chaveMes),
+    doMes.length === 0 ? "nenhuma lembrança neste mês ainda"
+      : doMes.length === 1 ? "1 lembrança para reler e agradecer 💛"
+      : doMes.length + " lembranças para reler e agradecer 💛"));
+  if(!doMes.length){
+    const vazio = document.createElement("div");
+    vazio.className = "vazio";
+    vazio.textContent = "Neste mês ainda não há anotações guardadas. Quando você escrever no cartão do dia o que Jeová te lembrou, a retrospectiva nasce aqui — para reler e agradecer. 💛";
+    painel.appendChild(vazio);
+    return;
+  }
+  const lista = document.createElement("div");
+  lista.className = "lista";
+  doMes.forEach(e => lista.appendChild(itemDiario(e, false)));
+  painel.appendChild(lista);
+  const fecho = document.createElement("p");
+  fecho.className = "diario-fecho";
+  fecho.textContent = "Olha quantas vezes Jeová te lembrou do cuidado dele neste mês. Obrigado, Jeová, por cada dia. 🙏";
+  painel.appendChild(fecho);
+}
+function montarLicoesMes(entradas, chaveMes){
+  const painel = $("painelLicoes");
+  if(!painel) return;
+  const doMes = entradasDoMes(entradas, chaveMes);
+  painel.innerHTML = "";
+  painel.appendChild(cabecalhoPainelDiario(
+    "O que Jeová me ensinou — " + rotuloMesDiario(chaveMes),
+    doMes.length === 0 ? "nenhuma lição anotada neste mês ainda"
+      : doMes.length === 1 ? "1 lição guardada neste mês 🌱"
+      : doMes.length + " lições guardadas neste mês 🌱"));
+  if(!doMes.length){
+    const vazio = document.createElement("div");
+    vazio.className = "vazio";
+    vazio.textContent = "Suas lições do mês vão aparecer aqui, com a data e o versículo de cada dia. Comece hoje: anote no cartão do dia o que Jeová te lembrou. 🌱";
+    painel.appendChild(vazio);
+    return;
+  }
+  const lista = document.createElement("div");
+  lista.className = "lista";
+  doMes.forEach((e, i) => {
+    const item = itemDiario(e, true);
+    const rotulo = document.createElement("div");
+    rotulo.className = "licao-rotulo";
+    rotulo.textContent = "Lição " + (i + 1);
+    item.insertBefore(rotulo, item.firstChild);
+    lista.appendChild(item);
+  });
+  painel.appendChild(lista);
+  const fecho = document.createElement("p");
+  fecho.className = "diario-fecho";
+  fecho.textContent = "Você é autor da sua própria história com Jeová — e ele continua ensinando, um dia de cada vez. 🌱";
+  painel.appendChild(fecho);
+}
+function montarOpcoesDiario(entradas){
+  const select = $("selectMesDiario");
+  if(!select) return;
+  const anterior = select.value;
+  const meses = new Set([chaveMesDiario(hoje)]);
+  entradas.forEach(e => meses.add(chaveMesDiario(e.data)));
+  const ordenados = [...meses].sort().reverse();
+  select.innerHTML = "";
+  ordenados.forEach(chave => {
+    const op = document.createElement("option");
+    op.value = chave;
+    op.textContent = rotuloMesDiario(chave);
+    select.appendChild(op);
+  });
+  select.value = ordenados.includes(anterior) ? anterior : chaveMesDiario(hoje);
+  montarRetroMes(entradas, select.value);
+  montarLicoesMes(entradas, select.value);
+}
+function montarDiario(){
+  const lista = $("listaDiario");
+  const contador = $("diarioContador");
+  if(!lista || !contador) return;
+  const entradas = coletarEntradasDiario();
   lista.innerHTML = "";
   if(!entradas.length){
     contador.textContent = "";
     lista.innerHTML = '<div class="vazio">Seu diário ainda está em branco.<br>Escreva hoje, no cartão do dia, o que Jeová te lembrou —<br>e ele fica guardado aqui para reler com carinho. 💛</div>';
-    return;
+  } else {
+    contador.textContent = entradas.length === 1
+      ? "1 lembrança guardada 💛"
+      : entradas.length + " lembranças guardadas 💛";
+    entradas.forEach(e => lista.appendChild(itemDiario(e, false)));
   }
-  contador.textContent = entradas.length === 1
-    ? "1 lembrança guardada 💛"
-    : entradas.length + " lembranças guardadas 💛";
-  entradas.forEach(e => {
-    const dia = DIAS[indiceDaData(e.data)];
-    const item = document.createElement("article");
-    item.className = "diario-item";
-    const dataEl = document.createElement("div");
-    dataEl.className = "diario-data";
-    dataEl.textContent = e.data.toLocaleDateString("pt-BR",
-      {weekday:"long", day:"numeric", month:"long", year:"numeric"});
-    const tituloEl = document.createElement("h3");
-    tituloEl.textContent = dia ? dia.titulo : "";
-    const textoEl = document.createElement("p");
-    textoEl.className = "diario-texto";
-    textoEl.textContent = e.texto;
-    item.appendChild(dataEl);
-    if(dia) item.appendChild(tituloEl);
-    item.appendChild(textoEl);
-    lista.appendChild(item);
-  });
+  montarOpcoesDiario(entradas);
 }
 montarDiario();
 
@@ -3629,6 +3924,139 @@ $("btnVoltaCasa").addEventListener("click", () => abrirCaminho("volta"));
 $("btnDeVoltaTrabalho").addEventListener("click", () => abrirCaminho("trabalho"));
 document.querySelectorAll("[data-voltar-hoje]").forEach(b =>
   b.addEventListener("click", () => abrirCaminho("hoje")));
+
+
+/* ---- Diário: abrir/fechar retro e lições (só dentro da aba) ---- */
+function alternarPainelDiario(idPainel, idBotao, idOutroPainel, idOutroBotao){
+  const painel = $(idPainel), botao = $(idBotao);
+  const abrir = painel.classList.contains("oculto");
+  painel.classList.toggle("oculto", !abrir);
+  botao.setAttribute("aria-expanded", abrir ? "true" : "false");
+  if(abrir){
+    $(idOutroPainel).classList.add("oculto");
+    $(idOutroBotao).setAttribute("aria-expanded", "false");
+    montarDiario();
+    painel.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+}
+$("btnRetroMes").addEventListener("click", () =>
+  alternarPainelDiario("painelRetro", "btnRetroMes", "painelLicoes", "btnLicoesMes"));
+$("btnLicoesMes").addEventListener("click", () =>
+  alternarPainelDiario("painelLicoes", "btnLicoesMes", "painelRetro", "btnRetroMes"));
+$("selectMesDiario").addEventListener("change", () => montarDiario());
+
+/* ---- Palavra da madrugada: consolo para a hora do aperto ----
+   Banco de 14 palavras rodando por noite. Os versículos reaproveitam
+   os já conferidos nos 366 dias (redação da Tradução do Novo Mundo,
+   completos, sem reticências); reflexões e orações autorais.
+   O botão de ouvir usa o áudio gravado daquele dia quando ele já
+   existe nas levas; se ainda não existir, avisa com carinho. */
+const PALAVRAS_MADRUGADA = [
+ {dia:293, reflexao:"A noite pode parecer longa, mas Jeová guarda o seu sono e o seu coração. Deitar em paz também é um ato de fé: você entrega o dia, as preocupações e o amanhã nas mãos dele.",
+  oracao:["Jeová, obrigado por cuidar de mim até aqui.","Entrego nas tuas mãos o que está tirando o meu sono.","Guarda a minha mente e o meu coração nesta noite.","Em nome de Jesus, amém."]},
+ {dia:9, reflexao:"Se o coração está quebrantado nesta madrugada, Jeová não está longe — ele está perto, bem perto. Ele vê a dor que ninguém mais vê e salva quem está com o espírito esmagado.",
+  oracao:["Jeová, meu coração está pesado nesta noite.","Fica perto de mim, como a tua Palavra promete.","Consola-me e renova as minhas forças.","Em nome de Jesus, amém."]},
+ {dia:5, reflexao:"Em vez de ansiedade, oração: é o caminho que Jeová aponta para as noites agitadas. Fale com ele no escuro, com agradecimentos, e deixe a paz dele guardar o seu coração e a sua mente.",
+  oracao:["Jeová, em vez de me preocupar, eu falo contigo.","Obrigado pelo cuidado de hoje, mesmo nos detalhes.","Que a tua paz guarde o meu coração e a minha mente.","Em nome de Jesus, amém."]},
+ {dia:10, reflexao:"A preocupação que aperta de madrugada não precisa ficar nos seus ombros. Jeová convida você a lançar sobre ele toda a ansiedade — porque ele cuida de você de verdade.",
+  oracao:["Jeová, lanço sobre ti a preocupação que me aperta.","Tu cuidas de mim, e eu confio nisso.","Acalma o meu coração para eu descansar.","Em nome de Jesus, amém."]},
+ {dia:8, reflexao:"O medo cresce no escuro, mas a voz de Jeová é maior: não tenha medo, eu estou com você. Ele promete fortalecer, ajudar e segurar você com a mão direita dele — também nesta noite.",
+  oracao:["Jeová, estou com medo, mas tu estás comigo.","Fortalece-me e segura a minha mão.","Que eu descanse sabendo que não estou sozinho.","Em nome de Jesus, amém."]},
+ {dia:7, reflexao:"O fardo que você carrega sozinho pesa o dobro de madrugada. Lance esse peso sobre Jeová: ele promete sustentar você e não deixar você cair.",
+  oracao:["Jeová, este fardo está pesado demais para mim.","Lanço sobre ti o que eu não consigo carregar.","Sustenta-me nesta noite e no dia de amanhã.","Em nome de Jesus, amém."]},
+ {dia:34, reflexao:"A paz que Jesus deixou não depende das circunstâncias — ela guarda o coração mesmo no meio da noite difícil. Receba essa paz agora, sem deixar o coração ficar perturbado nem com medo.",
+  oracao:["Jeová, obrigado pela paz que Jesus deixou.","Que essa paz encha o meu coração agora.","Não quero ficar perturbado nem com medo.","Em nome de Jesus, amém."]},
+ {dia:74, reflexao:"Quando os pensamentos ansiosos se multiplicam, os consolos de Jeová alegram a alma. Ele conhece a mente cansada e sabe exatamente a palavra que acalma por dentro.",
+  oracao:["Jeová, meus pensamentos não param nesta noite.","Que os teus consolos alegrem a minha alma.","Aquieta a minha mente no teu cuidado.","Em nome de Jesus, amém."]},
+ {dia:248, reflexao:"O choro pode durar a noite inteira, mas a manhã traz alegria — é promessa de Jeová. Esta noite difícil não é o fim da história; o amanhecer dele está a caminho.",
+  oracao:["Jeová, esta noite está difícil e eu tenho chorado.","Obrigado pela promessa de que a manhã traz alegria.","Sustenta-me até o amanhecer.","Em nome de Jesus, amém."]},
+ {dia:199, reflexao:"As misericórdias de Jeová se renovam a cada manhã — e já estão a caminho enquanto você lê isto. A grande fidelidade dele não falha, nem na noite mais longa.",
+  oracao:["Jeová, obrigado porque o teu amor leal nunca acaba.","As tuas misericórdias se renovam a cada manhã.","Grande é a tua fidelidade comigo.","Em nome de Jesus, amém."]},
+ {dia:247, reflexao:"Mesmo no vale mais escuro, você não caminha sozinho: Jeová está com você, e a presença dele consola. O vale é passagem, não é morada — ele conduz você até a luz.",
+  oracao:["Jeová, mesmo neste vale escuro, tu estás comigo.","Não vou ter medo, porque a tua presença me consola.","Conduz-me até a luz do amanhecer.","Em nome de Jesus, amém."]},
+ {dia:13, reflexao:"Jeová é refúgio e fortaleza: ajuda prontamente disponível quando a noite aperta. Nele você pode descansar, porque a proteção dele não dorme e o socorro dele não atrasa.",
+  oracao:["Jeová, tu és o meu refúgio e a minha fortaleza.","Escondo-me no teu cuidado nesta noite.","Guarda-me até o dia clarear.","Em nome de Jesus, amém."]},
+ {dia:356, reflexao:"Às vezes o melhor que a gente faz de madrugada é parar de lutar sozinho e se segurar na esperança que Jeová deu: uma âncora segura e firme para a alma, mesmo com o mar agitado por dentro.",
+  oracao:["Jeová, eu me seguro na esperança que tu deste.","Que essa âncora firme o meu coração nesta noite.","Aquieta a minha alma no teu cuidado.","Em nome de Jesus, amém."]},
+ {dia:11, reflexao:"Sentir-se sozinho de madrugada não quer dizer estar abandonado. Jeová promete nunca deixar nem abandonar você — e a palavra dele não falha, em nenhuma noite.",
+  oracao:["Jeová, obrigado por nunca me deixar nem me abandonar.","Mesmo no silêncio, eu sei que tu estás presente.","Fica comigo até o amanhecer.","Em nome de Jesus, amém."]}
+];
+function indicePalavraMadrugada(diaAno, total){
+  return ((diaAno - 1) % total + total) % total;
+}
+let madrugadaAtual = null;
+function montarMadrugada(){
+  madrugadaAtual = PALAVRAS_MADRUGADA[indicePalavraMadrugada(diaDoAno, PALAVRAS_MADRUGADA.length)];
+  const d = DIAS[madrugadaAtual.dia];
+  $("madrugadaTitulo").textContent = d.titulo;
+  $("madrugadaVersiculo").textContent = d.versiculo;
+  $("madrugadaRef").textContent = d.ref;
+  $("madrugadaReflexao").textContent = madrugadaAtual.reflexao;
+  const oracao = $("madrugadaOracao");
+  oracao.innerHTML = "";
+  madrugadaAtual.oracao.forEach(frase => {
+    const p = document.createElement("p");
+    p.textContent = frase;
+    oracao.appendChild(p);
+  });
+  $("madrugadaNota").textContent = "";
+  $("btnOuvirMadrugada").innerHTML = "🔊&nbsp; Ouvir esta palavra";
+}
+$("btnMadrugada").addEventListener("click", () => {
+  montarMadrugada();
+  trocarTela("madrugada");
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+$("btnOuvirMadrugada").addEventListener("click", () => {
+  if(!madrugadaAtual) montarMadrugada();
+  const audio = $("audioMadrugada");
+  const btn = $("btnOuvirMadrugada");
+  if(!audio.paused && audio.src){
+    audio.pause();
+    btn.innerHTML = "▶&nbsp; Continuar";
+    return;
+  }
+  audio.src = arquivoAudioDoDia(madrugadaAtual.dia);
+  btn.innerHTML = "🔊&nbsp; Carregando...";
+  $("madrugadaNota").textContent = "";
+  const promessa = audio.play();
+  if(promessa && promessa.catch){
+    promessa.catch(() => {
+      btn.innerHTML = "🔊&nbsp; Ouvir esta palavra";
+      $("madrugadaNota").textContent = "Áudio desta palavra em breve 💛 Por enquanto, leia com calma — Jeová está ouvindo você.";
+    });
+  }
+});
+$("audioMadrugada").addEventListener("playing", () => {
+  $("btnOuvirMadrugada").innerHTML = "🔊&nbsp; Tocando... (toque para pausar)";
+});
+$("audioMadrugada").addEventListener("ended", () => {
+  $("btnOuvirMadrugada").innerHTML = "🔊&nbsp; Ouvir esta palavra";
+});
+$("audioMadrugada").addEventListener("error", () => {
+  $("btnOuvirMadrugada").innerHTML = "🔊&nbsp; Ouvir esta palavra";
+  $("madrugadaNota").textContent = "Áudio desta palavra em breve 💛 Por enquanto, leia com calma — Jeová está ouvindo você.";
+});
+
+/* ---- Modo visita: tela limpa e letra grande para ler junto ---- */
+function montarVisita(){
+  const d = DIAS[indiceAtual];
+  $("visitaTitulo").textContent = d.titulo;
+  $("visitaVersiculo").textContent = d.versiculo;
+  $("visitaRef").textContent = d.ref;
+  if(d.aplicacao){
+    $("visitaAplicacaoTitulo").textContent = "Como aplicar o devocional no dia de hoje?";
+    $("visitaAplicacao").textContent = d.aplicacao;
+  } else {
+    $("visitaAplicacaoTitulo").textContent = "Uma palavra para conversar";
+    $("visitaAplicacao").textContent = d.reflexao;
+  }
+}
+$("btnVisita").addEventListener("click", () => {
+  montarVisita();
+  trocarTela("visita");
+  window.scrollTo({top:0, behavior:"smooth"});
+});
 
 /* ---- Offline: guarda o app para ler sem internet ---- */
 if("serviceWorker" in navigator){
