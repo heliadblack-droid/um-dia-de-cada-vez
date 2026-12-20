@@ -456,7 +456,7 @@ $('#grupos').innerHTML=GRUPOS.map(function(g){
  var comFoto=g.servicos.filter(function(s){return s[2]}), semFoto=g.servicos.filter(function(s){return !s[2]});
  var cards=comFoto.map(function(s){
   return '<button type="button" class="card serv" data-servico="'+esc(s[0])+'" aria-pressed="false">'+
-   '<span class="foto"><img src="assets/'+s[2]+'.webp" alt="'+esc(s[0])+' em clínica clara, atendimento profissional" loading="lazy" width="880" height="880"></span>'+
+   '<span class="foto"><img src="'+(window.__ASSETS__['assets/'+s[2]+'.webp']||('assets/'+s[2]+'.webp'))+'" alt="'+esc(s[0])+' em clínica clara, atendimento profissional" loading="lazy" width="880" height="880"></span>'+
    '<span class="corpo"><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p>'+
    '<span class="rodape"><span class="preco">R$ '+PRECO+'<small>'+DURACAO+'</small></span>'+
    '<span class="escolher">Quero este</span></span></span></button>';
@@ -558,7 +558,7 @@ var CENAS=[
 ];
 var cenaAtual=0, cenaTimer=null;
 $('#cenaFoto').innerHTML=CENAS.map(function(c,i){
- return '<img src="assets/'+c.img+'.webp" alt="'+esc(c.nome)+' em clínica clara" class="'+(i===0?'ativa':'')+'" '+(i===0?'fetchpriority="high"':'loading="lazy"')+' width="880" height="880">';
+ return '<img src="'+(window.__ASSETS__['assets/'+c.img+'.webp']||('assets/'+c.img+'.webp'))+'" alt="'+esc(c.nome)+' em clínica clara" class="'+(i===0?'ativa':'')+'" '+(i===0?'fetchpriority="high"':'loading="lazy"')+' width="880" height="880">';
 }).join('');
 $('#cenaPontos').innerHTML=CENAS.map(function(c,i){
  return '<button type="button" data-cena="'+i+'" aria-pressed="'+(i===0)+'" aria-label="'+esc(c.nome)+'"><i></i></button>';
