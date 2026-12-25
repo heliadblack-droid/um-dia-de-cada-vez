@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="app-version" content="4.0.7">
+<meta name="app-version" content="4.0.8">
 <meta name="description" content="RK Fisioterapia — Dr. Rodrigo Siqueira. Saúde, movimento e qualidade de vida. Atendimento domiciliar e na clínica. Agende sua avaliação.">
 <meta name="theme-color" content="#043b36">
 <meta name="mobile-web-app-capable" content="yes">
@@ -46,12 +46,12 @@ button,a,input,summary{min-height:44px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
 main{overflow-x:clip}
-section[id],.hero[id]{scroll-margin-top:74px}
+section[id],.hero[id]{scroll-margin-top:calc(74px + env(safe-area-inset-top,0px))}
 ::selection{background:var(--gold2);color:var(--petrol)}
 
 /* top bar */
 .topbar{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(3,46,42,.88);backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid rgba(227,199,102,.25)}
-.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:9px}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:calc(9px + env(safe-area-inset-top,0px)) 9px}
 .brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-family:var(--font-display);font-weight:400;font-size:28px;letter-spacing:.04em;line-height:1.02;white-space:nowrap}
 .brand small{display:block;font-family:var(--font-body);font-weight:500;font-size:10.5px;letter-spacing:.27em;text-transform:uppercase;color:#cfe8df;margin-top:3px}
 .brand-logo{flex:none;width:46px;height:46px;border-radius:13px;border:1px solid rgba(227,199,102,.65);animation:brandGlow 3.2s ease-in-out infinite}
@@ -74,7 +74,7 @@ section[id],.hero[id]{scroll-margin-top:74px}
 .pulsing{animation:pulseCta .55s ease 3}
 
 /* ============ HERO CINEMATOGRÁFICO ============ */
-.hero{position:relative;color:#fff;overflow:hidden;padding:104px 0 74px;
+.hero{position:relative;color:#fff;overflow:hidden;padding:calc(104px + env(safe-area-inset-top,0px)) 0 74px;
   background:radial-gradient(1000px 560px at 92% -12%,rgba(11,133,119,.85) 0%,transparent 55%),
              radial-gradient(700px 480px at -12% 108%,rgba(201,162,39,.32) 0%,transparent 55%),
              linear-gradient(158deg,#02231f 0%,var(--petrol) 52%,#065f57 135%)}
@@ -397,7 +397,7 @@ dialog::backdrop{background:rgba(3,46,42,.66)}
   .fan-card{width:380px;margin-left:-190px}
 }
 @media (min-width:961px){
-  .hero{padding:132px 0 92px}
+  .hero{padding:calc(132px + env(safe-area-inset-top,0px)) 0 92px}
   .hero-grid{grid-template-columns:1.02fr .98fr;align-items:center;gap:44px}
   .stage{min-height:560px}
   .portal{inset:0 96px 0 0}
@@ -410,7 +410,7 @@ dialog::backdrop{background:rgba(3,46,42,.66)}
 }
 @media (max-width:480px){
   .pill{font-size:10.5px;letter-spacing:.13em;padding:8px 14px;white-space:nowrap}
-  .hero{padding:92px 0 64px}
+  .hero{padding:calc(92px + env(safe-area-inset-top,0px)) 0 64px}
   .hero-grid{gap:24px}
   .hero h1{font-size:55px;margin-top:16px}
   .slogan{font-size:21px}
@@ -682,7 +682,7 @@ dialog::backdrop{background:rgba(3,46,42,.66)}
 @media (max-width:520px){.brand small{display:none}.brand{font-size:27px;gap:9px}.brand-logo{width:40px;height:40px}.update-btn{padding:7px 10px;font-size:11px;letter-spacing:.08em}}
 .pro{position:fixed;inset:0;z-index:70;background:var(--paper);overflow-y:auto;overscroll-behavior:contain}
 .pro[hidden]{display:none}
-.pro-head{position:relative;color:#fff;overflow:hidden;padding:26px 0 30px;
+.pro-head{position:relative;color:#fff;overflow:hidden;padding:calc(18px + env(safe-area-inset-top,0px)) 0 30px;
   background:radial-gradient(700px 380px at 95% -20%,rgba(11,133,119,.9),transparent 55%),
              radial-gradient(500px 320px at -10% 115%,rgba(201,162,39,.35),transparent 55%),
              linear-gradient(158deg,#02231f,var(--petrol) 55%,#065f57 140%)}
@@ -780,7 +780,7 @@ dialog::backdrop{background:rgba(3,46,42,.66)}
 .pro-lock:hover,.pro-lock:focus-visible{opacity:1;color:var(--gold2)}
 .pro-lock:active{transform:scale(.9)}
 /* tela de senha da área restrita */
-.pin-gate{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;overscroll-behavior:contain;
+.pin-gate{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:calc(20px + env(safe-area-inset-top,0px)) 20px 20px;overscroll-behavior:contain;
   background:radial-gradient(700px 420px at 92% -10%,rgba(11,133,119,.85),transparent 55%),
              radial-gradient(520px 360px at -10% 112%,rgba(201,162,39,.32),transparent 55%),
              linear-gradient(158deg,#02231f,var(--petrol) 55%,#065f57 140%)}
