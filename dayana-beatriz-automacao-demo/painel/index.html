@@ -62,10 +62,10 @@ font-family:inherit;font-size:14.5px;cursor:pointer;padding:8px 10px;color:var(-
 </head>
 <body>
 <div class="wrap">
- <span class="demo">Demonstração</span>
+ <span class="demo">Demonstração — nenhum pagamento real</span>
  <div class="topo"><h1>Sua agenda, Dayana</h1>
   <button class="btn btn-linha" id="sair" hidden>Fechar o painel</button></div>
- <p class="lead">Quem marca no seu app aparece aqui na hora. Você libera e bloqueia as vagas do seu jeito — e a cliente só vê o que está livre de verdade.</p>
+ <p class="lead">Quem marca no seu app aparece aqui na hora, com o sinal registrado. Você libera e bloqueia as vagas do seu jeito — e a cliente só vê o que está livre de verdade.</p>
 
  <section class="card" id="telaLogin">
   <h2 id="loginTitulo">Entrar no seu painel</h2>
@@ -96,6 +96,25 @@ font-family:inherit;font-size:14.5px;cursor:pointer;padding:8px 10px;color:var(-
    <h2>Próximos 7 dias</h2>
    <p class="sub">Tudo que já está marcado na sua semana.</p>
    <div id="listaSemana"></div>
+  </section>
+
+  <section class="card">
+   <h2>Sinais e auditoria</h2>
+   <p class="sub">Cada sinal confirmado, recusado ou liberado fica registrado aqui, transação por transação. Nesta demonstração nenhum dinheiro real se move; na versão oficial, o sinal cai direto na sua conta e este registro confere com o extrato do provedor.</p>
+   <div class="numeros" style="margin-top:0">
+    <div class="numero"><b id="sinaisHoje">R$ 0</b><span>sinais confirmados hoje</span></div>
+    <div class="numero"><b id="sinaisTotal">R$ 0</b><span>sinais confirmados no total</span></div>
+   </div>
+   <div id="listaAuditoria" style="margin-top:14px"></div>
+   <label for="sinalPercentual">Sinal para garantir o horário (regra sua)</label>
+   <div style="display:flex;gap:10px">
+    <select id="sinalPercentual" style="flex:1">
+     <option value="30">30% do atendimento</option>
+     <option value="50">50% do atendimento</option>
+    </select>
+    <button class="btn btn-vinho" id="salvarSinal">Salvar sinal</button>
+   </div>
+   <p class="aviso" id="sinalAviso" role="alert"></p>
   </section>
 
   <section class="card">
@@ -146,32 +165,79 @@ font-family:inherit;font-size:14.5px;cursor:pointer;padding:8px 10px;color:var(-
  </main>
 </div>
 <script>
-/* Motor de agenda Dayana — fonte unica da verdade dos dois lados.
+/* Motor de agenda + pagamentos Dayana — fonte unica da verdade.
    Demonstracao: estado compartilhado neste aparelho (localStorage) com
    trava real entre abas/telas (Web Locks) e aviso instantaneo
-   (BroadcastChannel + storage). Producao: mesmo contrato no servidor
-   (Cloudflare Worker + D1, ver dayana-motor-servidor/), onde a trava
-   vale entre aparelhos diferentes. */
+   (BroadcastChannel + storage). O provedor de pagamento aqui e SIMULADO:
+   nenhum dinheiro real, nenhuma conta, nenhum dado de cartao.
+   Producao: mesmo contrato no servidor (Worker + D1 + provedor real),
+   onde valor, assinatura do aviso e consulta ao provedor sao
+   conferidos fora do aparelho da cliente. */
 (function(global){
 'use strict';
 var CHAVE='dayana-agenda-v2';
 var MANHA=['08:00','09:15','10:30'],TARDE=['13:00','14:15','15:30','16:45'];
+/* Tabela de precos DO MOTOR (na producao, do servidor): a tela nunca
+   manda preco. Sessao de 60min R$ 150 no catalogo dela. Sinal
+   demonstrativo de 30% — percentual real e regra dela a confirmar. */
+var PRECOS={};
+['Massagem Relaxante','Aromaterapia','Shiatsu','Spa dos Pés','Spa das Mãos',
+ 'Reflexologia','Massagem para Gestantes','Massagem Terapêutica','Pedras Quentes',
+ 'Massagem com Pindas','Ventosaterapia','Liberação Miofascial','Drenagem Linfática',
+ 'Massagem Clínica','Detox Corporal','Top Corpus','Limpeza de Pele','Argiloterapia',
+ 'Dermaplaning','Massagem Facial','Revitalização Facial e Corporal',
+ 'Depilação Corporal e Facial','Clareamento Íntimo','Skincare Íntimo',
+ 'Esfoliação Corporal','Day Spa'].forEach(function(n){PRECOS[n]=15000;});
+var SEGREDO_DEMO='segredo-do-provedor-simulado'; /* producao: cofre no servidor */
 function padrao(){return{
  config:{
   semana:{0:[],1:MANHA.concat(TARDE),2:MANHA.concat(TARDE),3:MANHA.concat(TARDE),
           4:MANHA.concat(TARDE),5:MANHA.concat(TARDE),6:MANHA.slice()},
   tetoPadrao:7,tetoDia:{},bloqueios:{},diasFechados:[],encaixes:{},
-  antecedenciaH:2,janelaDias:14},
- reservas:[]};}
+  antecedenciaH:2,janelaDias:14,
+  pagamento:{sinalPercentual:30,retencaoMin:10}},
+ reservas:[],retencoes:[],cobrancas:[],provedorSimulado:{},
+ eventosProcessados:[],auditoria:[]};}
+function migrar(s){
+ var d=padrao();
+ if(!s.config.pagamento)s.config.pagamento=d.config.pagamento;
+ ['retencoes','cobrancas','eventosProcessados','auditoria'].forEach(function(k){
+  if(!Array.isArray(s[k]))s[k]=[];});
+ if(!s.provedorSimulado)s.provedorSimulado={};
+ return s;}
 function ler(){try{var s=JSON.parse(localStorage.getItem(CHAVE)||'null');
- if(s&&s.config&&s.reservas)return s;}catch(e){}return padrao();}
+ if(s&&s.config&&s.reservas)return migrar(s);}catch(e){}return padrao();}
+var canal=null;try{canal=new BroadcastChannel('dayana-agenda');}catch(e){}
 function gravar(s){localStorage.setItem(CHAVE,JSON.stringify(s));
  try{canal&&canal.postMessage({tipo:'mudou',em:Date.now()});}catch(e){}}
-var canal=null;try{canal=new BroadcastChannel('dayana-agenda');}catch(e){}
 function comTrava(fn){
  if(global.navigator&&navigator.locks&&navigator.locks.request)
   return navigator.locks.request('dayana-agenda-trava',fn);
  return Promise.resolve().then(fn);}
+function aleatorio(n){var abc='ABCDEFGHJKMNPQRSTUVWXYZ23456789',out='';
+ var a=new Uint8Array(n);crypto.getRandomValues(a);
+ a.forEach(function(x){out+=abc[x%abc.length];});return out;}
+function codigo(){return 'DB-'+aleatorio(6);}
+function agoraISO(){return new Date().toISOString();}
+function auditar(s,tipo,dados){
+ var e={id:'EV-'+aleatorio(8),em:agoraISO(),tipo:tipo};
+ Object.keys(dados||{}).forEach(function(k){e[k]=dados[k];});
+ s.auditoria.push(e);if(s.auditoria.length>300)s.auditoria=s.auditoria.slice(-300);
+ return e;}
+/* Retencao vencida cai e a vaga volta para a grade de todo mundo. */
+function limparExpiradas(s){
+ var agora=Date.now(),mudou=false;
+ s.retencoes.forEach(function(r){
+  if(r.status==='ativa'&&r.expiraEm<=agora){
+   r.status='expirada';mudou=true;
+   var c=s.cobrancas.filter(function(x){return x.id===r.cobrancaId;})[0];
+   if(c&&c.status==='pendente')c.status='expirada';
+   auditar(s,'retencao-expirada',{cobrancaId:r.cobrancaId,nome:r.nome,
+    servico:r.servico,dia:r.dia,hora:r.hora,metodo:c?c.metodo:null,
+    valorCentavos:c?c.valorCentavos:null,
+    motivo:'Sinal não confirmado no prazo; vaga liberada.'});}});
+ return mudou;}
+function lerLimpo(){var s=ler();if(limparExpiradas(s))gravar(s);return s;}
 function gradeDoDia(s,dia){
  var sem=new Date(dia+'T12:00:00').getDay();
  if(s.config.diasFechados.indexOf(dia)>=0)return{fechado:true,horas:[]};
@@ -183,40 +249,224 @@ function slots(s,dia){
  var g=gradeDoDia(s,dia);
  var teto=s.config.tetoDia[dia]!=null?s.config.tetoDia[dia]:s.config.tetoPadrao;
  var doDia=s.reservas.filter(function(r){return r.dia===dia;});
- var lotado=doDia.length>=teto;
+ var retidas=s.retencoes.filter(function(r){return r.dia===dia&&r.status==='ativa';});
+ var lotado=(doDia.length+retidas.length)>=teto;
  var limite=Date.now()+s.config.antecedenciaH*3600*1000;
  var bloq=s.config.bloqueios[dia]||[];
  return{fechado:g.fechado,lotado:lotado,teto:teto,reservadas:doDia.length,
+  retidas:retidas.length,
   slots:g.horas.map(function(hora){
    var ocupada=doDia.some(function(r){return r.hora===hora;});
+   var retida=retidas.some(function(r){return r.hora===hora;});
    var bloqueada=bloq.indexOf(hora)>=0;
    var passou=new Date(dia+'T'+hora+':00').getTime()<limite;
-   return{hora:hora,livre:!ocupada&&!bloqueada&&!passou&&!lotado,
-    ocupada:ocupada,bloqueada:bloqueada};})};}
-function codigo(){var abc='ABCDEFGHJKMNPQRSTUVWXYZ23456789',out='';
- var a=new Uint8Array(6);crypto.getRandomValues(a);
- a.forEach(function(n){out+=abc[n%abc.length];});return 'DB-'+out;}
+   return{hora:hora,livre:!ocupada&&!retida&&!bloqueada&&!passou&&!lotado,
+    ocupada:ocupada,retida:retida,bloqueada:bloqueada};})};}
+function assinar(ev){
+ var base=[SEGREDO_DEMO,ev.eventoId,ev.cobrancaId,ev.status,ev.valorCentavos].join('|');
+ var h1=0x811c9dc5,h2=5381;
+ for(var i=0;i<base.length;i++){var c=base.charCodeAt(i);
+  h1=Math.imul(h1^c,0x01000193);h2=(Math.imul(h2,33)^c);}
+ return ('0000000'+(h1>>>0).toString(16)).slice(-8)+
+        ('0000000'+(h2>>>0).toString(16)).slice(-8);}
+function cobrancaPublica(s,c){
+ var r=s.retencoes.filter(function(x){return x.id===c.retencaoId;})[0];
+ return{id:c.id,retencaoId:c.retencaoId,metodo:c.metodo,
+  valorCentavos:c.valorCentavos,precoCentavos:c.precoCentavos,
+  sinalPercentual:c.sinalPercentual,status:c.status,
+  dia:r?r.dia:null,hora:r?r.hora:null,servico:r?r.servico:null,
+  nome:r?r.nome:null,expiraEm:r?r.expiraEm:null,
+  reservaCodigo:c.reservaCodigo||null};}
 global.MotorDayana={
- estado:function(){return ler();},
- slotsDoDia:function(dia){return slots(ler(),dia);},
- reservar:function(p){return comTrava(function(){
-  var s=ler(),info=slots(s,p.dia);
+ estado:function(){return lerLimpo();},
+ slotsDoDia:function(dia){return slots(lerLimpo(),dia);},
+ /* Etapa pagamento 1: segurar o horario e criar a cobranca.
+    O valor nasce AQUI, da tabela do motor — qualquer valor que a
+    tela mande e ignorado. */
+ segurarHorario:function(p){return comTrava(function(){
+  var s=ler();limparExpiradas(s);
+  var chave=String(p.chaveIdempotencia||'').slice(0,80);
+  if(chave){
+   var existente=s.retencoes.filter(function(r){
+    return r.chaveIdempotencia===chave&&r.status==='ativa';})[0];
+   if(existente){
+    if(existente.dia!==p.dia||existente.hora!==p.hora){
+     gravar(s);return{ok:false,motivo:'conflito',
+      mensagem:'Essa tentativa já segura outro horário. Conclua ou libere aquele primeiro.'};}
+    var c0=s.cobrancas.filter(function(x){return x.id===existente.cobrancaId;})[0];
+    gravar(s);return{ok:true,duplicada:true,cobranca:cobrancaPublica(s,c0)};}}
+  var preco=PRECOS[p.servico];
+  if(!preco){gravar(s);return{ok:false,motivo:'servico-invalido',
+   mensagem:'Escolha um cuidado da lista para garantir o horário.'};}
+  var nome=String(p.nome||'').trim().slice(0,60);
+  if(nome.length<2){gravar(s);return{ok:false,motivo:'nome',
+   mensagem:'Falta só o seu nome para garantir o horário.'};}
+  var ativasDaCliente=s.retencoes.filter(function(r){
+   return r.status==='ativa'&&r.nome.toLowerCase()===nome.toLowerCase();});
+  if(ativasDaCliente.length>=3){gravar(s);return{ok:false,motivo:'limite',
+   mensagem:'Você já tem horários segurados. Conclua um deles para garantir outro.'};}
+  var info=slots(s,p.dia);
   var slot=info.slots.filter(function(x){return x.hora===p.hora;})[0];
-  if(info.fechado||!slot)return{ok:false,motivo:'indisponivel',
-   mensagem:'Esse dia não está aberto para marcação. Escolha outro dia aqui em cima.'};
-  if(!slot.livre)return{ok:false,motivo:'acabou-de-fechar',
-   mensagem:'Esse horário acabou de fechar. Escolha outro horário livre aqui em cima.'};
-  var r={codigo:codigo(),dia:p.dia,hora:p.hora,servico:String(p.servico||'').slice(0,80),
-   local:String(p.local||'').slice(0,40),nome:String(p.nome||'').slice(0,60),
-   criado:new Date().toISOString()};
-  s.reservas.push(r);gravar(s);return{ok:true,reserva:r};});},
+  if(info.fechado||!slot){gravar(s);return{ok:false,motivo:'indisponivel',
+   mensagem:'Esse dia não está aberto para marcação. Escolha outro dia aqui em cima.'};}
+  if(!slot.livre){gravar(s);return{ok:false,motivo:'acabou-de-fechar',
+   mensagem:'Esse horário acabou de fechar. Escolha outro horário livre aqui em cima.'};}
+  var pct=s.config.pagamento.sinalPercentual;
+  var sinal=Math.round(preco*pct/100);
+  var metodo=p.metodo==='cartao'?'cartao':'pix';
+  var ret={id:'RET-'+aleatorio(8),chaveIdempotencia:chave||('auto-'+aleatorio(8)),
+   dia:p.dia,hora:p.hora,servico:p.servico,
+   local:String(p.local||'').slice(0,40),nome:nome,status:'ativa',
+   criadoEm:Date.now(),
+   expiraEm:Date.now()+s.config.pagamento.retencaoMin*60*1000};
+  var cob={id:'COB-'+aleatorio(10),retencaoId:ret.id,metodo:metodo,
+   precoCentavos:preco,sinalPercentual:pct,valorCentavos:sinal,
+   status:'pendente',criado:agoraISO(),reservaCodigo:null};
+  ret.cobrancaId=cob.id;
+  s.retencoes.push(ret);s.cobrancas.push(cob);
+  s.provedorSimulado[cob.id]={status:'pending',valorCentavos:sinal,
+   metodo:metodo,atualizado:agoraISO()};
+  auditar(s,'retencao-criada',{cobrancaId:cob.id,nome:nome,servico:p.servico,
+   dia:p.dia,hora:p.hora,metodo:metodo,valorCentavos:sinal,
+   motivo:'Horário segurado aguardando o sinal.'});
+  gravar(s);return{ok:true,cobranca:cobrancaPublica(s,cob)};});},
+ cobranca:function(id){var s=lerLimpo();
+  var c=s.cobrancas.filter(function(x){return x.id===id;})[0];
+  return c?cobrancaPublica(s,c):null;},
+ /* Provedor SIMULADO: na producao isto acontece na pagina do provedor,
+    fora do nosso sistema. Aqui so gera o aviso assinado que o motor
+    vai conferir — a tela nunca confirma pagamento por conta propria. */
+ simularPagamentoProvedor:function(cobrancaId,resultado,metodo){
+  return comTrava(function(){
+   var s=ler();limparExpiradas(s);
+   var c=s.cobrancas.filter(function(x){return x.id===cobrancaId;})[0];
+   if(!c){gravar(s);return{ok:false,motivo:'cobranca-inexistente'};}
+   if(c.status==='confirmada'){gravar(s);
+    return{ok:true,jaConfirmada:true,cobranca:cobrancaPublica(s,c)};}
+   if(metodo==='pix'||metodo==='cartao')c.metodo=metodo;
+   var status=resultado==='rejected'?'rejected':
+              resultado==='pending'?'pending':'approved';
+   s.provedorSimulado[c.id]={status:status,valorCentavos:c.valorCentavos,
+    metodo:c.metodo,atualizado:agoraISO()};
+   var ev={eventoId:'EVT-'+aleatorio(10),cobrancaId:c.id,status:status,
+    valorCentavos:c.valorCentavos};
+   ev.assinatura=assinar(ev);
+   gravar(s);return{ok:true,evento:ev};});},
+ /* Etapa pagamento 2: o aviso do provedor (webhook simulado).
+    Confere assinatura E consulta o provedor E o valor — so entao
+    o horario trava de verdade. Aviso repetido nao marca duas vezes. */
+ processarAvisoPagamento:function(ev){return comTrava(function(){
+  var s=ler();limparExpiradas(s);
+  function rejeitar(motivo,mensagem){
+   auditar(s,'aviso-rejeitado',{cobrancaId:ev&&ev.cobrancaId||null,
+    valorCentavos:ev&&ev.valorCentavos!=null?ev.valorCentavos:null,
+    motivo:motivo});
+   gravar(s);return{ok:false,motivo:motivo,mensagem:mensagem};}
+  if(!ev||!ev.eventoId||!ev.cobrancaId)
+   return rejeitar('aviso-invalido','Não foi possível confirmar o sinal. Tente de novo.');
+  if(s.eventosProcessados.indexOf(ev.eventoId)>=0){
+   gravar(s);
+   var cDup=s.cobrancas.filter(function(x){return x.id===ev.cobrancaId;})[0];
+   var rDup=cDup&&cDup.reservaCodigo?s.reservas.filter(function(r){
+    return r.codigo===cDup.reservaCodigo;})[0]:null;
+   return{ok:!!rDup,duplicado:true,reserva:rDup||null,
+    mensagem:rDup?'Sinal já confirmado. Seu horário está garantido.':
+     'Esse aviso já foi processado.'};}
+  if(ev.assinatura!==assinar(ev))
+   return rejeitar('assinatura-invalida',
+    'Não foi possível confirmar o sinal. Tente de novo.');
+  var c=s.cobrancas.filter(function(x){return x.id===ev.cobrancaId;})[0];
+  if(!c)return rejeitar('cobranca-inexistente',
+   'Não foi possível confirmar o sinal. Tente de novo.');
+  var ret=s.retencoes.filter(function(x){return x.id===c.retencaoId;})[0];
+  /* segunda checagem: consultar o provedor, nao confiar no aviso */
+  var noProvedor=s.provedorSimulado[c.id];
+  if(!noProvedor||noProvedor.status!==ev.status||
+     noProvedor.valorCentavos!==ev.valorCentavos)
+   return rejeitar('provedor-nao-confirma',
+    'O sinal ainda não aparece confirmado. Aguarde um instante e tente de novo.');
+  if(ev.valorCentavos!==c.valorCentavos)
+   return rejeitar('valor-divergente',
+    'O valor do sinal não confere. Nenhuma marcação foi feita.');
+  s.eventosProcessados.push(ev.eventoId);
+  if(ev.status==='rejected'){
+   c.status='recusada';
+   auditar(s,'pagamento-recusado',{cobrancaId:c.id,nome:ret?ret.nome:null,
+    servico:ret?ret.servico:null,dia:ret?ret.dia:null,hora:ret?ret.hora:null,
+    metodo:c.metodo,valorCentavos:c.valorCentavos,
+    motivo:'Pagamento recusado; horário segue segurado até o prazo.'});
+   gravar(s);return{ok:false,motivo:'recusado',
+    mensagem:'O pagamento não foi aprovado. Seu horário continua segurado por alguns minutos — tente de outro jeito.'};}
+  if(ev.status!=='approved'){gravar(s);
+   return{ok:false,motivo:'pendente',
+    mensagem:'Sinal em confirmação. Seu horário continua segurado.'};}
+  if(!ret||ret.status!=='ativa'||ret.expiraEm<=Date.now()){
+   c.status='expirada';
+   auditar(s,'pagamento-sem-retencao',{cobrancaId:c.id,
+    valorCentavos:c.valorCentavos,
+    motivo:'Pagamento chegou sem retenção válida; na produção, estorno automático.'});
+   gravar(s);return{ok:false,motivo:'retencao-expirada',
+    mensagem:'O prazo desse horário acabou antes da confirmação. Escolha outro horário livre.'};}
+  if(s.reservas.some(function(r){return r.dia===ret.dia&&r.hora===ret.hora;})){
+   gravar(s);return{ok:false,motivo:'acabou-de-fechar',
+    mensagem:'Esse horário acabou de fechar. Escolha outro horário livre aqui em cima.'};}
+  var reserva={codigo:codigo(),dia:ret.dia,hora:ret.hora,servico:ret.servico,
+   local:ret.local,nome:ret.nome,criado:agoraISO(),
+   pagamento:{metodo:c.metodo,valorCentavos:c.valorCentavos,
+    precoCentavos:c.precoCentavos,cobrancaId:c.id,
+    status:'sinal-confirmado-demo',confirmadoEm:agoraISO()}};
+  ret.status='convertida';c.status='confirmada';c.reservaCodigo=reserva.codigo;
+  s.reservas.push(reserva);
+  auditar(s,'sinal-confirmado',{cobrancaId:c.id,reservaCodigo:reserva.codigo,
+   nome:ret.nome,servico:ret.servico,dia:ret.dia,hora:ret.hora,
+   metodo:c.metodo,valorCentavos:c.valorCentavos,
+   motivo:'Sinal confirmado pelo provedor; horário travado.'});
+  gravar(s);return{ok:true,reserva:reserva};});},
+ /* Reconciliacao: aviso atrasado/perdido -> consulta o provedor. */
+ reconciliarCobranca:function(cobrancaId){
+  /* consulta fora da trava; quem confirma e o processador, que
+     reconfere tudo dentro da trava (sem aninhar a mesma trava) */
+  var s=lerLimpo();
+  var c=s.cobrancas.filter(function(x){return x.id===cobrancaId;})[0];
+  if(!c)return Promise.resolve({ok:false,motivo:'cobranca-inexistente'});
+  if(c.status==='confirmada')
+   return Promise.resolve({ok:true,jaConfirmada:true,cobranca:cobrancaPublica(s,c)});
+  var noProvedor=s.provedorSimulado[c.id];
+  if(!noProvedor||noProvedor.status!=='approved')
+   return Promise.resolve({ok:false,motivo:'nao-aprovado-no-provedor'});
+  var ev={eventoId:'EVT-REC-'+aleatorio(8),cobrancaId:c.id,
+   status:'approved',valorCentavos:noProvedor.valorCentavos};
+  ev.assinatura=assinar(ev);
+  return this.processarAvisoPagamento(ev);},
+ liberarRetencao:function(cobrancaId){return comTrava(function(){
+  var s=ler();limparExpiradas(s);
+  var c=s.cobrancas.filter(function(x){return x.id===cobrancaId;})[0];
+  if(!c){gravar(s);return{ok:false};}
+  var ret=s.retencoes.filter(function(x){return x.id===c.retencaoId;})[0];
+  if(ret&&ret.status==='ativa'){
+   ret.status='liberada';
+   if(c.status==='pendente'||c.status==='recusada')c.status='cancelada';
+   auditar(s,'retencao-liberada',{cobrancaId:c.id,nome:ret.nome,
+    servico:ret.servico,dia:ret.dia,hora:ret.hora,metodo:c.metodo,
+    valorCentavos:c.valorCentavos,motivo:'Cliente liberou o horário.'});}
+  gravar(s);return{ok:true};});},
  cancelar:function(cod){return comTrava(function(){
-  var s=ler(),antes=s.reservas.length;
-  s.reservas=s.reservas.filter(function(r){return r.codigo!==cod;});
-  if(s.reservas.length===antes)return{ok:false};
+  var s=ler();limparExpiradas(s);
+  var r=s.reservas.filter(function(x){return x.codigo===cod;})[0];
+  if(!r){gravar(s);return{ok:false};}
+  s.reservas=s.reservas.filter(function(x){return x.codigo!==cod;});
+  if(r.pagamento){
+   var c=s.cobrancas.filter(function(x){
+    return x.id===r.pagamento.cobrancaId;})[0];
+   if(c)c.status='estornada-demo';
+   auditar(s,'estorno-simulado',{cobrancaId:r.pagamento.cobrancaId,
+    reservaCodigo:cod,nome:r.nome,servico:r.servico,dia:r.dia,hora:r.hora,
+    metodo:r.pagamento.metodo,valorCentavos:r.pagamento.valorCentavos,
+    motivo:'Reserva cancelada; na produção, estorno pelo provedor conforme a regra dela.'});}
   gravar(s);return{ok:true};});},
  salvarConfig:function(mutador){return comTrava(function(){
-  var s=ler();mutador(s.config);gravar(s);return{ok:true,config:s.config};});},
+  var s=ler();limparExpiradas(s);mutador(s.config);gravar(s);
+  return{ok:true,config:s.config};});},
  aoMudar:function(cb){
   if(canal)canal.onmessage=function(){cb();};
   global.addEventListener('storage',function(e){if(e.key===CHAVE)cb();});}
@@ -282,7 +532,10 @@ function linhaReserva(r,comDia){
  return '<div class="reserva"><div class="hora">'+esc(r.hora)+'</div>'+
   '<div class="quem"><b>'+esc(r.nome||'Cliente')+'</b><small>'+
   (comDia?fmt(r.dia)+' · ':'')+esc(r.servico)+' · '+esc(r.local)+
-  ' · código '+esc(r.codigo)+'</small></div>'+
+  ' · código '+esc(r.codigo)+
+  (r.pagamento?' · sinal '+(r.pagamento.metodo==='cartao'?'cartão':'Pix')+' '+
+   fmtReais(r.pagamento.valorCentavos)+' confirmado (demonstração)':'')+
+  '</small></div>'+
   '<button class="btn btn-linha" data-cancelar="'+esc(r.codigo)+'">Cancelar</button></div>';}
 function renderListas(){
  var hoje=iso(new Date()),semana=[];
@@ -307,10 +560,10 @@ function renderVagas(){
  $('#gradeVagas').innerHTML=info.fechado
   ?'<p class="vazio">Este dia está fechado: a cliente não vê vaga nenhuma aqui.</p>'
   :info.slots.map(function(s){
-    var classe=s.ocupada?'ocupada':s.bloqueada?'bloqueada':'livre';
-    var rotulo=s.ocupada?'marcada':s.bloqueada?'bloqueada':'livre';
+    var classe=s.ocupada?'ocupada':s.retida?'ocupada':s.bloqueada?'bloqueada':'livre';
+    var rotulo=s.ocupada?'marcada':s.retida?'segurada':s.bloqueada?'bloqueada':'livre';
     return '<button class="vaga '+classe+'" data-vaga="'+s.hora+'" '+
-     (s.ocupada?'disabled':'')+'>'+s.hora+'<small>'+rotulo+'</small></button>';}).join('');
+     ((s.ocupada||s.retida)?'disabled':'')+'>'+s.hora+'<small>'+rotulo+'</small></button>';}).join('');
  document.querySelectorAll('[data-vaga]').forEach(function(b){
   b.addEventListener('click',function(){
    var hora=b.dataset.vaga;
@@ -373,7 +626,36 @@ $('#salvarTetoPadrao').addEventListener('click',function(){
  if(isNaN(n)||n<0){$('#semanaAviso').textContent='Informe um número de clientes.';return}
  MotorDayana.salvarConfig(function(c){c.tetoPadrao=n;})
   .then(function(){$('#semanaAviso').textContent='Regra geral salva: no máximo '+n+' clientes por dia.';renderTudo();});});
-function renderTudo(){renderListas();renderVagas();renderSemana();}
+function fmtReais(cent){return 'R$ '+(cent/100).toFixed(2).replace('.',',')}
+var ROTULO_AUDITORIA={'sinal-confirmado':'Sinal confirmado','pagamento-recusado':'Pagamento recusado',
+ 'retencao-criada':'Horário segurado','retencao-expirada':'Prazo acabou, vaga liberada',
+ 'retencao-liberada':'Horário liberado','estorno-simulado':'Estorno do sinal (demonstração)',
+ 'aviso-rejeitado':'Tentativa de confirmação recusada','pagamento-sem-retencao':'Pagamento sem horário válido'};
+function renderAuditoria(){
+ var s=MotorDayana.estado(),hoje=iso(new Date());
+ var confirmados=s.auditoria.filter(function(e){return e.tipo==='sinal-confirmado';});
+ var deHoje=confirmados.filter(function(e){return e.em&&iso(new Date(e.em))===hoje;});
+ function soma(lista){return lista.reduce(function(a,e){return a+(e.valorCentavos||0);},0);}
+ $('#sinaisHoje').textContent=fmtReais(soma(deHoje));
+ $('#sinaisTotal').textContent=fmtReais(soma(confirmados));
+ $('#sinalPercentual').value=String(s.config.pagamento.sinalPercentual);
+ var ultimos=s.auditoria.slice(-12).reverse();
+ $('#listaAuditoria').innerHTML=ultimos.length?ultimos.map(function(e){
+  return '<div class="reserva"><div class="hora" style="font-size:16px">'+
+   esc(e.em?new Date(e.em).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'')+'</div><div class="quem"><b>'+
+   esc(ROTULO_AUDITORIA[e.tipo]||e.tipo)+
+   (e.valorCentavos!=null?' · '+fmtReais(e.valorCentavos):'')+'</b><small>'+
+   esc([e.nome,e.servico,e.dia?fmt(e.dia):null,e.hora,
+        e.metodo?(e.metodo==='cartao'?'cartão':'Pix'):null,
+        e.reservaCodigo?'código '+e.reservaCodigo:null]
+       .filter(Boolean).join(' · '))+'</small></div></div>';}).join('')
+  :'<p class="vazio">Nenhum sinal ainda. Quando uma cliente garantir um horário, o registro aparece aqui na hora.</p>';}
+$('#salvarSinal').addEventListener('click',function(){
+ var n=parseInt($('#sinalPercentual').value,10);
+ MotorDayana.salvarConfig(function(c){c.pagamento.sinalPercentual=n;})
+  .then(function(){$('#sinalAviso').textContent='Regra salva: sinal de '+n+'% para garantir o horário.';
+   renderTudo();});});
+function renderTudo(){renderListas();renderAuditoria();renderVagas();renderSemana();}
 $('#diaVagas').value=iso(new Date());
 /* sincronizacao ao vivo: cliente marcou/cancelou -> painel refaz na hora */
 MotorDayana.aoMudar(function(){if(!$('#painel').hidden)renderTudo();});
