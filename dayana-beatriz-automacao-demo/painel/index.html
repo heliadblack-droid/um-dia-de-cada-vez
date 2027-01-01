@@ -219,6 +219,27 @@ function aleatorio(n){var abc='ABCDEFGHJKMNPQRSTUVWXYZ23456789',out='';
  a.forEach(function(x){out+=abc[x%abc.length];});return out;}
 function codigo(){return 'DB-'+aleatorio(6);}
 function agoraISO(){return new Date().toISOString();}
+/* Telefone com DDD obrigatorio (ordem 01/01/2027: emergencia).
+   Celular brasileiro: DDD valido + 9 digitos comecando em 9.
+   Normaliza para +55DDD9XXXXXXXX. Retorna null se invalido. */
+var DDDS=[11,12,13,14,15,16,17,18,19,21,22,24,27,28,31,32,33,34,35,37,38,
+ 41,42,43,44,45,46,47,48,49,51,53,54,55,61,62,63,64,65,66,67,68,69,
+ 71,73,74,75,77,79,81,82,83,84,85,86,87,88,89,91,92,93,94,95,96,97,98,99];
+function normalizarTelefone(v){
+ var d=String(v||'').replace(/\D/g,'');
+ if(d.length===13&&d.indexOf('55')===0)d=d.slice(2);
+ if(d.length===12&&d.indexOf('55')===0)d=d.slice(2);
+ if(d.length!==11)return null;
+ var ddd=parseInt(d.slice(0,2),10);
+ if(DDDS.indexOf(ddd)<0)return null;
+ if(d.charAt(2)!=='9')return null;
+ if(/^(\d)\1{10}$/.test(d))return null;
+ return '+55'+d;}
+function formatarTelefone(t){
+ var d=String(t||'').replace(/\D/g,'');
+ if(d.length===13&&d.indexOf('55')===0)d=d.slice(2);
+ if(d.length!==11)return String(t||'');
+ return '('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7);}
 function auditar(s,tipo,dados){
  var e={id:'EV-'+aleatorio(8),em:agoraISO(),tipo:tipo};
  Object.keys(dados||{}).forEach(function(k){e[k]=dados[k];});
@@ -278,6 +299,8 @@ function cobrancaPublica(s,c){
   nome:r?r.nome:null,expiraEm:r?r.expiraEm:null,
   reservaCodigo:c.reservaCodigo||null};}
 global.MotorDayana={
+ validarTelefone:normalizarTelefone,
+ formatarTelefone:formatarTelefone,
  estado:function(){return lerLimpo();},
  slotsDoDia:function(dia){return slots(lerLimpo(),dia);},
  /* Etapa pagamento 1: segurar o horario e criar a cobranca.
@@ -301,6 +324,11 @@ global.MotorDayana={
   var nome=String(p.nome||'').trim().slice(0,60);
   if(nome.length<2){gravar(s);return{ok:false,motivo:'nome',
    mensagem:'Falta só o seu nome para garantir o horário.'};}
+  var telefone=normalizarTelefone(p.telefone);
+  if(!telefone){gravar(s);return{ok:false,motivo:'telefone',
+   mensagem:'Confira o seu telefone com DDD — é por ele que a Dayana fala com você se houver uma emergência. Seu horário continua escolhido.'};}
+  if(p.consentimentoContato!==true){gravar(s);return{ok:false,motivo:'consentimento',
+   mensagem:'Marque a autorização de contato para a Dayana poder falar com você sobre este horário.'};}
   var ativasDaCliente=s.retencoes.filter(function(r){
    return r.status==='ativa'&&r.nome.toLowerCase()===nome.toLowerCase();});
   if(ativasDaCliente.length>=3){gravar(s);return{ok:false,motivo:'limite',
@@ -316,7 +344,10 @@ global.MotorDayana={
   var metodo=p.metodo==='cartao'?'cartao':'pix';
   var ret={id:'RET-'+aleatorio(8),chaveIdempotencia:chave||('auto-'+aleatorio(8)),
    dia:p.dia,hora:p.hora,servico:p.servico,
-   local:String(p.local||'').slice(0,40),nome:nome,status:'ativa',
+   local:String(p.local||'').slice(0,40),nome:nome,telefone:telefone,
+   consentimentoContato:{aceitoEm:agoraISO(),
+    finalidade:'contato sobre o agendamento e emergencia'},
+   status:'ativa',
    criadoEm:Date.now(),
    expiraEm:Date.now()+s.config.pagamento.retencaoMin*60*1000};
   var cob={id:'COB-'+aleatorio(10),retencaoId:ret.id,metodo:metodo,
@@ -411,7 +442,8 @@ global.MotorDayana={
    gravar(s);return{ok:false,motivo:'acabou-de-fechar',
     mensagem:'Esse horário acabou de fechar. Escolha outro horário livre aqui em cima.'};}
   var reserva={codigo:codigo(),dia:ret.dia,hora:ret.hora,servico:ret.servico,
-   local:ret.local,nome:ret.nome,criado:agoraISO(),
+   local:ret.local,nome:ret.nome,telefone:ret.telefone||null,
+   consentimentoContato:ret.consentimentoContato||null,criado:agoraISO(),
    pagamento:{metodo:c.metodo,valorCentavos:c.valorCentavos,
     precoCentavos:c.precoCentavos,cobrancaId:c.id,
     status:'sinal-confirmado-demo',confirmadoEm:agoraISO()}};
@@ -450,7 +482,7 @@ global.MotorDayana={
     servico:ret.servico,dia:ret.dia,hora:ret.hora,metodo:c.metodo,
     valorCentavos:c.valorCentavos,motivo:'Cliente liberou o horário.'});}
   gravar(s);return{ok:true};});},
- cancelar:function(cod){return comTrava(function(){
+ cancelar:function(cod,origem){return comTrava(function(){
   var s=ler();limparExpiradas(s);
   var r=s.reservas.filter(function(x){return x.codigo===cod;})[0];
   if(!r){gravar(s);return{ok:false};}
@@ -462,7 +494,12 @@ global.MotorDayana={
    auditar(s,'estorno-simulado',{cobrancaId:r.pagamento.cobrancaId,
     reservaCodigo:cod,nome:r.nome,servico:r.servico,dia:r.dia,hora:r.hora,
     metodo:r.pagamento.metodo,valorCentavos:r.pagamento.valorCentavos,
-    motivo:'Reserva cancelada; na produção, estorno pelo provedor conforme a regra dela.'});}
+    motivo:'Reserva cancelada por '+(origem==='painel'?'Dayana (painel)':'cliente')+
+     '; horário devolvido à grade. Na produção, estorno pelo provedor conforme a regra dela.'});}
+  else auditar(s,'reserva-cancelada',{reservaCodigo:cod,nome:r.nome,
+   servico:r.servico,dia:r.dia,hora:r.hora,
+   motivo:'Reserva cancelada por '+(origem==='painel'?'Dayana (painel)':'cliente')+
+    '; horário devolvido à grade.'});
   gravar(s);return{ok:true};});},
  salvarConfig:function(mutador){return comTrava(function(){
   var s=ler();limparExpiradas(s);mutador(s.config);gravar(s);
@@ -535,6 +572,8 @@ function linhaReserva(r,comDia){
   ' · código '+esc(r.codigo)+
   (r.pagamento?' · sinal '+(r.pagamento.metodo==='cartao'?'cartão':'Pix')+' '+
    fmtReais(r.pagamento.valorCentavos)+' confirmado (demonstração)':'')+
+  (r.telefone?'<br><a href="tel:'+esc(r.telefone)+'">Ligar: '+
+   esc(MotorDayana.formatarTelefone(r.telefone))+'</a>':'')+
   '</small></div>'+
   '<button class="btn btn-linha" data-cancelar="'+esc(r.codigo)+'">Cancelar</button></div>';}
 function renderListas(){
@@ -550,7 +589,11 @@ function renderListas(){
   :'<p class="vazio">Semana livre por enquanto.</p>';
  document.querySelectorAll('[data-cancelar]').forEach(function(b){
   b.addEventListener('click',function(){
-   MotorDayana.cancelar(b.dataset.cancelar).then(renderTudo);});});}
+   if(b.dataset.confirmando!=='1'){
+    b.dataset.confirmando='1';b.textContent='Confirmar cancelamento?';
+    setTimeout(function(){b.dataset.confirmando='';b.textContent='Cancelar';},5000);
+    return;}
+   MotorDayana.cancelar(b.dataset.cancelar,'painel').then(renderTudo);});});}
 /* ===== vagas do dia ===== */
 function renderVagas(){
  var dia=$('#diaVagas').value||iso(new Date());
@@ -630,7 +673,8 @@ function fmtReais(cent){return 'R$ '+(cent/100).toFixed(2).replace('.',',')}
 var ROTULO_AUDITORIA={'sinal-confirmado':'Sinal confirmado','pagamento-recusado':'Pagamento recusado',
  'retencao-criada':'Horário segurado','retencao-expirada':'Prazo acabou, vaga liberada',
  'retencao-liberada':'Horário liberado','estorno-simulado':'Estorno do sinal (demonstração)',
- 'aviso-rejeitado':'Tentativa de confirmação recusada','pagamento-sem-retencao':'Pagamento sem horário válido'};
+ 'aviso-rejeitado':'Tentativa de confirmação recusada','pagamento-sem-retencao':'Pagamento sem horário válido',
+ 'reserva-cancelada':'Reserva cancelada — horário devolvido'};
 function renderAuditoria(){
  var s=MotorDayana.estado(),hoje=iso(new Date());
  var confirmados=s.auditoria.filter(function(e){return e.tipo==='sinal-confirmado';});
